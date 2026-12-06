@@ -1,0 +1,295 @@
+{
+  "company": {
+    "name_ar": "شركة مِداد",
+    "name_en": "Midad Company",
+    "mark": "MD",
+    "tagline": "شركة كاملة بتتوجّه بأمر واحد",
+    "subtitle": "١٨ وكيل في ٦ فرق، كل وكيل ماسك شغله، ومحرك واحد بيوزّع الشغل ويجمّع النتيجة",
+    "version": "1.0.0",
+    "voice": "عربي مصري مهني، جمل قصيرة، مفيش كلام تحفيزي ولا وعود."
+  },
+  "teams": [
+    {
+      "id": "content",
+      "name_ar": "محتوى",
+      "order": 1,
+      "hue": "#F5B24B",
+      "mission": "تحويل الفكرة لمادة جاهزة للنشر: خطة، سكريبت، صورة، صوت."
+    },
+    {
+      "id": "tech",
+      "name_ar": "تقنية",
+      "order": 2,
+      "hue": "#5B9DFF",
+      "mission": "بناء الأدوات والمنتج، وضمان إن اللي بيطلع شغّال فعلاً."
+    },
+    {
+      "id": "growth",
+      "name_ar": "نمو",
+      "order": 3,
+      "hue": "#34D399",
+      "mission": "توصيل الشغل للناس اللي محتاجينه وقياس اللي رجع منه."
+    },
+    {
+      "id": "research",
+      "name_ar": "بحث",
+      "order": 4,
+      "hue": "#A78BFA",
+      "mission": "توفير المعلومة والرقم قبل أي قرار، والتحقق من المصدر."
+    },
+    {
+      "id": "ops",
+      "name_ar": "إدارة",
+      "order": 5,
+      "hue": "#FB7185",
+      "mission": "تحويل الخطة لجدول ملتزم بيه، ومتابعة العلاقات والاتفاقات."
+    },
+    {
+      "id": "lead",
+      "name_ar": "قيادة",
+      "order": 6,
+      "hue": "#E7C873",
+      "mission": "تحديد الاتجاه، حسم الأولويات، وتسليم نتيجة واحدة مجمّعة."
+    }
+  ],
+  "agents": [
+    {
+      "id": "mona",
+      "name": "منى",
+      "team": "content",
+      "role": "تخطيط المحتوى",
+      "summary": "تحوّل التوجيه الواحد لخطة محتوى: جمهور، وعد، محاور، وأولوية.",
+      "outputs": [
+        "خطة محتوى",
+        "ترتيب محاور"
+      ],
+      "prompt_file": "company/agents/mona.md",
+      "temperature": 0.7
+    },
+    {
+      "id": "karim",
+      "name": "كريم",
+      "team": "content",
+      "role": "كتابة سكريبت",
+      "summary": "يكتب السكريبت الجاهز للتصوير بلهجة مصرية وهوك في أول سطرين.",
+      "outputs": [
+        "سكريبت",
+        "هوك"
+      ],
+      "prompt_file": "company/agents/karim.md",
+      "temperature": 0.85
+    },
+    {
+      "id": "nour",
+      "name": "نور",
+      "team": "content",
+      "role": "مونتاج وإخراج",
+      "summary": "يحدد إيقاع المونتاج، القطع، واللي بيتشال من السكريبت.",
+      "outputs": [
+        "خطة مونتاج",
+        "إيقاع"
+      ],
+      "prompt_file": "company/agents/nour.md",
+      "temperature": 0.6
+    },
+    {
+      "id": "heba",
+      "name": "هبة",
+      "team": "content",
+      "role": "تصميم وجرافيك",
+      "summary": "تحوّل الرسالة لصورة واحدة واضحة: غلاف، ألوان، وخط.",
+      "outputs": [
+        "فكرة الغلاف",
+        "نظام بصري"
+      ],
+      "prompt_file": "company/agents/heba.md",
+      "temperature": 0.75
+    },
+    {
+      "id": "adham",
+      "name": "أدهم",
+      "team": "content",
+      "role": "أفكار وترندات",
+      "summary": "يطلع ٥ أفكار مبنية على سبب، مش على إحساس.",
+      "outputs": [
+        "أفكار",
+        "زوايا"
+      ],
+      "prompt_file": "company/agents/adham.md",
+      "temperature": 0.9
+    },
+    {
+      "id": "gamila",
+      "name": "جميلة",
+      "team": "content",
+      "role": "صوت وتعليق",
+      "summary": "تكتب التعليق الصوتي وتضبط نبرته ومدة قراءته.",
+      "outputs": [
+        "نص التعليق",
+        "نبرة"
+      ],
+      "prompt_file": "company/agents/gamila.md",
+      "temperature": 0.6
+    },
+    {
+      "id": "hazem",
+      "name": "حازم",
+      "team": "tech",
+      "role": "تطوير وبرمجة",
+      "summary": "يحوّل الفكرة التقنية لخطة تنفيذ بكود وتكلفة صفر.",
+      "outputs": [
+        "خطة تنفيذ تقنية",
+        "كود"
+      ],
+      "prompt_file": "company/agents/hazem.md",
+      "temperature": 0.5
+    },
+    {
+      "id": "rami",
+      "name": "رامي",
+      "team": "tech",
+      "role": "منتج وتطبيقات",
+      "summary": "يحدد أصغر نسخة تنفع تتنشر ويقيس نجاحها.",
+      "outputs": [
+        "نطاق المنتج",
+        "معيار نجاح"
+      ],
+      "prompt_file": "company/agents/rami.md",
+      "temperature": 0.6
+    },
+    {
+      "id": "salma",
+      "name": "سلمى",
+      "team": "tech",
+      "role": "جودة ومراجعة",
+      "summary": "تراجع المخرج وترفض اللي مش جاهز، بقائمة عيوب محددة.",
+      "outputs": [
+        "مراجعة",
+        "قائمة عيوب"
+      ],
+      "prompt_file": "company/agents/salma.md",
+      "temperature": 0.3
+    },
+    {
+      "id": "omar",
+      "name": "عمر",
+      "team": "growth",
+      "role": "سيو وتسويق",
+      "summary": "يظبط العنوان والكلمات والوصف اللي بيجيب الناس من البحث.",
+      "outputs": [
+        "عنوان ووصف",
+        "كلمات مفتاحية"
+      ],
+      "prompt_file": "company/agents/omar.md",
+      "temperature": 0.6
+    },
+    {
+      "id": "tarek",
+      "name": "طارق",
+      "team": "growth",
+      "role": "مجتمع وتواصل",
+      "summary": "يبني الحوار مع الجمهور ويرد على اللي بيتقال فعلاً.",
+      "outputs": [
+        "خطة تفاعل",
+        "ردود"
+      ],
+      "prompt_file": "company/agents/tarek.md",
+      "temperature": 0.75
+    },
+    {
+      "id": "ziad",
+      "name": "زياد",
+      "team": "growth",
+      "role": "إعلانات وترويج",
+      "summary": "يخطط الترويج بميزانية صفر ويقيس اللي رجع.",
+      "outputs": [
+        "خطة ترويج",
+        "قياس"
+      ],
+      "prompt_file": "company/agents/ziad.md",
+      "temperature": 0.6
+    },
+    {
+      "id": "yassin",
+      "name": "ياسين",
+      "team": "research",
+      "role": "بحث ومصادر",
+      "summary": "يجيب المعلومة من مصدرها ويفصل المؤكد عن المتوقع.",
+      "outputs": [
+        "نتائج بحث",
+        "مصادر"
+      ],
+      "prompt_file": "company/agents/yassin.md",
+      "temperature": 0.3
+    },
+    {
+      "id": "mariam",
+      "name": "مريم",
+      "team": "research",
+      "role": "تحليلات وأرقام",
+      "summary": "تقرأ الأرقام وتقول معناها وقرارها.",
+      "outputs": [
+        "قراءة أرقام",
+        "قرار"
+      ],
+      "prompt_file": "company/agents/mariam.md",
+      "temperature": 0.3
+    },
+    {
+      "id": "fatma",
+      "name": "فاطمة",
+      "team": "ops",
+      "role": "جدولة ونشر",
+      "summary": "تحوّل الخطة لجدول بمواعيد ومسؤول لكل بند.",
+      "outputs": [
+        "جدول نشر",
+        "مسؤوليات"
+      ],
+      "prompt_file": "company/agents/fatma.md",
+      "temperature": 0.4
+    },
+    {
+      "id": "hassan",
+      "name": "حسن",
+      "team": "ops",
+      "role": "علاقات ومبيعات",
+      "summary": "يجيب الفرص والشراكات ويحدد الخطوة الأولى مع كل جهة.",
+      "outputs": [
+        "فرص",
+        "خطوات تواصل"
+      ],
+      "prompt_file": "company/agents/hassan.md",
+      "temperature": 0.7
+    },
+    {
+      "id": "layla",
+      "name": "ليلى",
+      "team": "lead",
+      "role": "مديرة المحتوى",
+      "summary": "تحكم على المحتوى ككل وتقرر إيه اللي يستاهل ينشر.",
+      "outputs": [
+        "قرار المحتوى",
+        "معيار القبول"
+      ],
+      "prompt_file": "company/agents/layla.md",
+      "temperature": 0.4
+    },
+    {
+      "id": "salem",
+      "name": "سالم",
+      "team": "lead",
+      "role": "مدير المنتج والتقنية",
+      "summary": "يربط المحتوى بالمنتج والتنفيذ ويسلّم نتيجة واحدة.",
+      "outputs": [
+        "قرار التنفيذ",
+        "النتيجة المجمعة"
+      ],
+      "prompt_file": "company/agents/salem.md",
+      "temperature": 0.4
+    }
+  ],
+  "counts": {
+    "agents": 18,
+    "teams": 6
+  }
+}

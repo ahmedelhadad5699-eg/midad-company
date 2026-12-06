@@ -1,0 +1,53 @@
+name: تشغيل الشركة
+on:
+  workflow_dispatch:
+    inputs:
+      directive:
+        description: 'التوجيه (أمر واحد بالعربي)'
+        required: true
+        type: string
+      model:
+        description: 'الموديل (اختياري)'
+        required: false
+        default: 'openai/gpt-4o-mini'
+        type: string
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: midad-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: توجيه واحد → نتيجة مجمّعة
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIRECTIVE: ${{ inputs.directive }}
+          MODEL: ${{ inputs.model }}
+          PROVIDER: github-models
+        run: node engine/orchestrator.mjs --directive "$DIRECTIVE"
+      - name: حفظ التشغيلة في المستودع
+        run: |
+          git config user.name "Midad Company"
+          git config user.email "midad@users.noreply.github.com"
+          git add runs
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير في التشغيلات"
+          else
+            git commit -m "تشغيلة جديدة"
+            git push
+          fi
+      - name: ملخص التشغيلة
+        if: always()
+        run: |
+          latest=$(ls -1dt runs/*/ 2>/dev/null | head -1)
+          if [ -n "$latest" ] && [ -f "$latest/final.md" ]; then
+            { echo "## التسليم"; echo; cat "$latest/final.md"; } >> "$GITHUB_STEP_SUMMARY"
+          fi

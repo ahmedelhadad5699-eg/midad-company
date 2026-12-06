@@ -1,0 +1,317 @@
+#!/usr/bin/env node
+// محرك شركة مِداد: توجيه واحد → خطة توزيع → تنفيذ الوكلاء بالترتيب والاعتماديات → نتيجة مجمّعة واحدة.
+import fs from 'node:fs';
+import path from 'node:path';
+import { callModel, providerInfo } from './providers.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const RUNS = path.join(ROOT, 'runs');
+
+const args = process.argv.slice(2);
+const flag = (name, def = null) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : def;
+};
+const has = (name) => args.includes(`--${name}`);
+
+const directive = flag('directive') || process.env.DIRECTIVE || '';
+const maxSteps = Number(flag('max-steps', '7'));
+const quiet = has('quiet');
+
+if (!directive.trim()) {
+  console.error('محتاج توجيه: --directive "..." أو متغير DIRECTIVE');
+  process.exit(2);
+}
+
+const org = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'org.json'), 'utf8'));
+const agentById = new Map(org.agents.map((a) => [a.id, a]));
+const teamById = new Map(org.teams.map((t) => [t.id, t]));
+
+function promptFor(agentId) {
+  const agent = agentById.get(agentId);
+  const raw = fs.readFileSync(path.join(ROOT, agent.prompt_file), 'utf8');
+  const i = raw.indexOf('## التوجيه');
+  return i >= 0 ? raw.slice(i + '## التوجيه'.length).trim() : raw;
+}
+
+function roster() {
+  return org.teams
+    .map((t) => {
+      const list = org.agents
+        .filter((a) => a.team === t.id)
+        .map((a) => `- ${a.id} | ${a.name} | ${a.role} | بيطلع: ${a.outputs.join(' + ')}`)
+        .join('\n');
+      return `فريق ${t.name_ar} (${t.id}):\n${list}`;
+    })
+    .join('\n\n');
+}
+
+const PLAN_SYSTEM = `إنت محرك توجيه ${org.company.name_ar}. بتاخد توجيه واحد من صاحب الشركة وتقرر مين اللي هيشتغل عليه، بترتيب إيه، ومين بيعتمد على مين.
+بتفكر كمدير تنفيذي: أقل عدد من الوكلاء يوصل لنتيجة تستاهل، ومفيش وكيل بيشتغل لمجرد إنه موجود.
+بترد بـ JSON صحيح بس، من غير أي كلام قبله أو بعده، ومن غير أسوار كود.`;
+
+function planPrompt() {
+  return `الفريق المتاح عندك (المعرّف | الاسم | الدور | المخرج):
+
+${roster()}
+
+قواعد التوزيع:
+- من ٤ لـ ${maxSteps} خطوات. ممنوع نفس الوكيل مرتين.
+- لازم ٣ فرق مختلفة على الأقل.
+- كل خطوة ليها مخرج بيفيد خطوة بعدها أو التسليم النهائي؛ لو مفيش فايدة، متحطهاش.
+- ابدأ بخطوة بتحدد الاتجاه أو تجيب المعلومة، وبعدها التنفيذ، وبعدها المراجعة أو التوزيع.
+- depends_on فيها معرّفات خطوات سابقة بس (s1, s2, ...). خليها فاضية لو الخطوة مش محتاجة حد.
+- team في كل خطوة لازم يطابق فريق الوكيل.
+
+التوجيه من صاحب الشركة:
+"""
+${directive}
+"""
+
+رد بالشكل ده بالظبط:
+{"objective":"هدف المهمة في سطر","audience":"الجمهور أو الجهة اللي التسليم ليها في سطر","steps":[{"id":"s1","agent":"<معرّف الوكيل>","task":"المهمة المطلوبة منه في سطرين بالكتير","why":"ليه الخطوة دي موجودة في سطر","depends_on":[]}]}`;
+}
+
+function parseJson(text) {
+  const clean = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+  const start = clean.indexOf('{');
+  const end = clean.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new Error('مفيش JSON في رد الموزّع');
+  return JSON.parse(clean.slice(start, end + 1));
+}
+
+function validatePlan(plan) {
+  const steps = [];
+  const seen = new Set();
+  for (const raw of plan.steps || []) {
+    const agent = agentById.get(String(raw.agent || '').trim());
+    if (!agent || seen.has(agent.id)) continue;
+    seen.add(agent.id);
+    steps.push({
+      id: `s${steps.length + 1}`,
+      agent: agent.id,
+      name: agent.name,
+      team: agent.team,
+      team_name: teamById.get(agent.team).name_ar,
+      role: agent.role,
+      task: String(raw.task || '').trim(),
+      why: String(raw.why || '').trim(),
+      depends_on: Array.isArray(raw.depends_on) ? raw.depends_on.filter((d) => typeof d === 'string') : [],
+      output: '',
+      usage: { in: 0, out: 0 },
+      ms: 0,
+    });
+    if (steps.length >= maxSteps) break;
+  }
+  if (steps.length < 2) throw new Error('الخطة فيها أقل من خطوتين — مفيش شركة تتحرك');
+  // تنظيم: الخطوات اللي بتعتمد على خطوة متأخرة بتترتب بعدها
+  const ids = new Set(steps.map((s) => s.id));
+  for (const s of steps) s.depends_on = s.depends_on.filter((d) => ids.has(d) && d !== s.id);
+  const ordered = [];
+  const placed = new Set();
+  while (ordered.length < steps.length) {
+    const before = ordered.length;
+    for (const s of steps) {
+      if (placed.has(s.id)) continue;
+      if (s.depends_on.every((d) => placed.has(d))) {
+        ordered.push(s);
+        placed.add(s.id);
+      }
+    }
+    if (ordered.length === before) {
+      for (const s of steps) if (!placed.has(s.id)) { ordered.push(s); placed.add(s.id); }
+    }
+  }
+  return ordered;
+}
+
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n)}…` : s);
+
+function stepPrompt(step, steps) {
+  const deps = step.depends_on.map((d) => steps.find((s) => s.id === d)).filter(Boolean);
+  const done = steps.filter((s) => s.output && !step.depends_on.includes(s.id));
+  const depsBlock = deps.length
+    ? deps.map((d) => `### ${d.name} — ${d.role}\n${clip(d.output, 2200)}`).join('\n\n')
+    : 'مفيش — إنت أول واحد بيشتغل على المهمة دي.';
+  const digest = done.length
+    ? done.map((d) => `- ${d.name} (${d.role}): ${clip(d.output.split('\n').filter(Boolean)[0] || '', 160)}`).join('\n')
+    : 'مفيش شغل تاني اتسلّم لسه.';
+  return `التوجيه من صاحب الشركة:
+"""
+${directive}
+"""
+
+هدف المهمة: ${state.plan.objective}
+الجمهور: ${state.plan.audience}
+
+مهمتك إنت بالتحديد: ${step.task}
+سبب وجود الخطوة: ${step.why}
+
+اللي وصلك من زمايلك:
+${depsBlock}
+
+لمحة عن باقي الشغل اللي اتعمل:
+${digest}
+
+سلّم مخرجك النهائي بس، بالشكل اللي في تعليماتك، بالعربي المصري. مفيش مقدمات ومفيش اعتذار ومفيش كلام عن نفسك.`;
+}
+
+const FINAL_SYSTEM = `إنت سالم، مدير المنتج والتقنية في ${org.company.name_ar}. بتجمّع شغل الفريق كله وبتسلّم لصاحب الشركة نتيجة واحدة يقدر يتصرف بيها، مش ملخص لكلام.
+بترد بالعربي المصري، جمل قصيرة، وكل رقم جاي من شغل الفريق. لو حاجة مش متأكد منها بتقول إنها مش متأكدة.`;
+
+function finalPrompt(steps) {
+  return `التوجيه من صاحب الشركة:
+"""
+${directive}
+"""
+
+هدف المهمة: ${state.plan.objective}
+
+شغل الفريق بالترتيب:
+
+${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${clip(s.output, 2400)}`).join('\n\n')}
+
+سلّم النتيجة النهائية في ماركداون بالعربي المصري، بالعناوين دي بالظبط وبالترتيب:
+## القرار
+(٣ لـ ٥ نقط: إيه اللي اتقرر فعلاً)
+## اللي هيتعمل النهاردة
+(قائمة مرقّمة، كل بند فيه المسؤول)
+## الأرقام
+(اللي عنده رقم من الفريق، أو «مفيش رقم مؤكد»)
+## الخطر الأول
+(سطرين بالكتير)
+## الخطوة الجاية
+(سطر واحد)`;
+}
+
+const state = { plan: { objective: '', audience: '' } };
+const startedAt = new Date();
+const t0 = Date.now();
+const prov = providerInfo();
+
+function log(msg) {
+  if (!quiet) console.log(msg);
+}
+
+log(`\n▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜`);
+log(`  ${org.company.name_ar} — ${org.company.tagline}`);
+log(`  ${prov.name} · ${prov.model}`);
+log(`▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟`);
+log(`  التوجيه: ${clip(directive, 120)}\n`);
+
+log('① التوجيه بيتم توزيعه…');
+const planRaw = await callModel({
+  system: PLAN_SYSTEM,
+  user: planPrompt(),
+  temperature: 0.3,
+  maxTokens: 900,
+  provider: prov.name,
+  model: prov.model,
+});
+const planJson = parseJson(planRaw.text);
+state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
+const steps = validatePlan(planJson);
+log(`  الهدف: ${state.plan.objective}`);
+log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' → ')}\n`);
+
+let calls = 1;
+let tokensIn = planRaw.usage.in;
+let tokensOut = planRaw.usage.out;
+
+for (const step of steps) {
+  const started = Date.now();
+  log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
+  log(`   ${clip(step.task, 110)}`);
+  const res = await callModel({
+    system: promptFor(step.agent),
+    user: stepPrompt(step, steps),
+    temperature: agentById.get(step.agent).temperature ?? 0.6,
+    maxTokens: 1200,
+    provider: prov.name,
+    model: prov.model,
+  });
+  step.output = res.text;
+  step.usage = res.usage;
+  step.ms = Date.now() - started;
+  calls += 1;
+  tokensIn += res.usage.in;
+  tokensOut += res.usage.out;
+  log(`   ✓ ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة\n`);
+}
+
+log('③ سالم بيجمّع النتيجة النهائية…');
+const finalRes = await callModel({
+  system: FINAL_SYSTEM,
+  user: finalPrompt(steps),
+  temperature: 0.4,
+  maxTokens: 1400,
+  provider: prov.name,
+  model: prov.model,
+});
+calls += 1;
+tokensIn += finalRes.usage.in;
+tokensOut += finalRes.usage.out;
+
+const finishedAt = new Date();
+const stamp = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false,
+}).format(finishedAt).replace(' ', 'T').replace(':', '');
+const runId = `${stamp}-${Math.random().toString(36).slice(2, 6)}`;
+
+const headline = (finalRes.text.split('\n').find((l) => l.trim() && !l.startsWith('#')) || directive).replace(/\*\*/g, '').trim();
+
+const run = {
+  id: runId,
+  directive,
+  objective: state.plan.objective,
+  audience: state.plan.audience,
+  started_at: startedAt.toISOString(),
+  finished_at: finishedAt.toISOString(),
+  duration_s: Math.round((Date.now() - t0) / 1000),
+  provider: prov.name,
+  model: prov.model,
+  company: { name: org.company.name_ar, mark: org.company.mark },
+  steps: steps.map((s) => ({
+    id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
+    task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
+  })),
+  final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
+  stats: {
+    calls,
+    tokens_in: tokensIn,
+    tokens_out: tokensOut,
+    agents: steps.length,
+    teams: [...new Set(steps.map((s) => s.team))].length,
+    words: steps.reduce((n, s) => n + s.output.split(/\s+/).length, 0) + finalRes.text.split(/\s+/).length,
+  },
+  headline,
+};
+
+const dir = path.join(RUNS, runId);
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(path.join(dir, 'run.json'), JSON.stringify(run, null, 2), 'utf8');
+fs.writeFileSync(path.join(dir, 'final.md'), `# ${state.plan.objective}\n\n**التوجيه:** ${directive}\n\n${finalRes.text}\n`, 'utf8');
+
+const indexPath = path.join(RUNS, 'index.json');
+let index = [];
+if (fs.existsSync(indexPath)) {
+  try { index = JSON.parse(fs.readFileSync(indexPath, 'utf8')); } catch { index = []; }
+}
+index = [
+  {
+    id: run.id, directive, headline, objective: state.plan.objective,
+    date: run.finished_at, duration_s: run.duration_s, provider: run.provider, model: run.model,
+    agents: run.steps.map((s) => ({ agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role, ms: s.ms })),
+    stats: run.stats,
+  },
+  ...index.filter((r) => r.id !== run.id),
+].slice(0, 40);
+fs.writeFileSync(indexPath, JSON.stringify(index, null, 2), 'utf8');
+
+log('▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜');
+log(`  خلصت في ${run.duration_s} ثانية · ${run.stats.calls} نداء · ${run.stats.agents} وكيل · ${run.stats.teams} فرق`);
+log(`  ${run.stats.tokens_in + run.stats.tokens_out} توكن · ${run.stats.words} كلمة`);
+log(`  النتيجة: runs/${runId}/final.md`);
+log('▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟');
+console.log(`\n${finalRes.text}\n`);

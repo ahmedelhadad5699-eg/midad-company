@@ -1,0 +1,13 @@
+{
+  "name": "midad-company",
+  "version": "1.0.0",
+  "description": "شركة مِداد: ١٨ وكيل في ٦ فرق، محرك واحد بيوزّع الشغل ويجمّع نتيجة واحدة",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "run": "node engine/orchestrator.mjs",
+    "dry": "PROVIDER=echo node engine/orchestrator.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
