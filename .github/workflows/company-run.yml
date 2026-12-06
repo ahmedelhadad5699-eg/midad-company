@@ -42,6 +42,7 @@ jobs:
             echo "مفيش تغيير في التشغيلات"
           else
             git commit -m "تشغيلة جديدة"
+            git pull --rebase --autostash origin main
             git push
           fi
       - name: ملخص التشغيلة
