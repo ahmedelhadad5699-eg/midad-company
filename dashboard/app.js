@@ -1,238 +1,416 @@
-/* لوحة شركة مِداد — بيانات ثابتة من المستودع، من غير سيرفر. */
+/* ================= شركة مِداد — تطبيق اللوحة ================= */
 const $ = (s, r = document) => r.querySelector(s);
-const ar = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
-const state = { org: null, runs: [], run: null, playing: false, lit: 0 };
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const view = $('#view');
+const S = { org: null, agents: [], latest: {}, runs: [], stats: null, cache: new Map() };
 
-async function json(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res.json();
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const secs = (n) => (n >= 60 ? `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}` : `${Math.round(n)}s`);
+const hueOf = (teamId) => (S.org?.teams.find((t) => t.id === teamId)?.hue) || '#E9B44C';
+
+function dateAr(iso) {
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+}
+
+async function getJSON(path) {
+  if (S.cache.has(path)) return S.cache.get(path);
+  const res = await fetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  const data = await res.json();
+  S.cache.set(path, data);
+  return data;
 }
 
 function toast(msg) {
-  const el = $('#toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ---------- markdown صغير: عناوين، قوائم، جداول، تأكيد ---------- */
+/* ---------- ماركداون صغير ---------- */
 function md(src) {
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const inline = (s) =>
-    esc(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|\s)\*([^*]+)\*/g, '$1<em>$2</em>');
-  const lines = src.replace(/\r/g, '').split('\n');
-  let out = [], list = null, i = 0;
-  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
-  while (i < lines.length) {
-    const line = lines[i];
-    const t = line.trim();
-    if (!t) { closeList(); i++; continue; }
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const lines = String(src || '').replace(/\r/g, '').split('\n');
+  const out = [];
+  let list = null;
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (!t) { close(); continue; }
     if (/^\|/.test(t) && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
-      closeList();
+      close();
       const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       const head = cells(t);
       i += 2;
-      let body = [];
+      const body = [];
       while (i < lines.length && /^\|/.test(lines[i].trim())) { body.push(cells(lines[i])); i++; }
-      out.push(`<table><thead><tr>${head.map((h) => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${
-        body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+      out.push(`<table><thead><tr>${head.map((h) => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
       continue;
     }
     const h = t.match(/^(#{1,4})\s+(.*)$/);
-    if (h) { closeList(); out.push(`<h${Math.min(h[1].length + 1, 4)}>${inline(h[2])}</h${Math.min(h[1].length + 1, 4)}>`); i++; continue; }
-    if (/^(---|\*\*\*|___)$/.test(t)) { closeList(); out.push('<hr>'); i++; continue; }
-    if (/^>\s?/.test(t)) { closeList(); out.push(`<blockquote>${inline(t.replace(/^>\s?/, ''))}</blockquote>`); i++; continue; }
+    if (h) { close(); const lv = Math.min(h[1].length + 1, 4); out.push(`<h${lv}>${inline(h[2])}</h${lv}>`); continue; }
+    if (/^(---|\*\*\*|___)$/.test(t)) { close(); out.push('<hr>'); continue; }
+    if (/^>\s?/.test(t)) { close(); out.push(`<blockquote>${inline(t.replace(/^>\s?/, ''))}</blockquote>`); continue; }
     const ul = t.match(/^[-*•]\s+(.*)$/);
     const ol = t.match(/^\d+[.)]\s+(.*)$/);
     if (ul || ol) {
       const kind = ul ? 'ul' : 'ol';
-      if (list !== kind) { closeList(); out.push(`<${kind}>`); list = kind; }
+      if (list !== kind) { close(); out.push(`<${kind}>`); list = kind; }
       out.push(`<li>${inline((ul || ol)[1])}</li>`);
-      i++; continue;
+      continue;
     }
-    closeList();
+    close();
     out.push(`<p>${inline(t)}</p>`);
-    i++;
   }
-  closeList();
+  close();
   return out.join('');
 }
 
+/* ---------- مكوّنات ---------- */
+const agentChip = (a) => `
+  <button class="agent" data-agent="${a.id}" style="--hue:${hueOf(a.team)}">
+    <span class="avatar">${esc(a.name.slice(0, 1))}</span>
+    <span class="agent-txt"><span class="agent-name">${esc(a.name)}</span><span class="agent-role">${esc(a.role)}</span></span>
+    ${a.runs_used ? `<span class="agent-meta">${a.runs_used}×</span>` : ''}
+  </button>`;
+
+const statCard = (value, label, accent = false) => `<div class="stat${accent ? ' accent' : ''}"><b>${value}</b><span>${label}</span></div>`;
+
+function runRow(r) {
+  const d = new Date(r.date);
+  return `<a class="run-row" href="#/run/${r.id}">
+    <span class="run-date">${new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: '2-digit', month: 'short' }).format(d)}<br>${new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }).format(d)}</span>
+    <span><span class="run-title">${esc(r.directive)}</span>
+      <span class="run-chips">${r.agents.map((a) => `<span class="mini hue" style="--hue:${hueOf(a.team)}">${esc(a.name)} · ${esc(a.team_name)}</span>`).join('')}</span></span>
+    <span class="run-nums"><span><b>${secs(r.duration_s)}</b> وقت</span><span><b>${num(r.stats.calls)}</b> نداء</span><span><b>${num(r.stats.words)}</b> كلمة</span></span>
+  </a>`;
+}
+
+/* ---------- نظرة عامة ---------- */
+function viewOverview() {
+  const st = S.stats;
+  const latest = S.runs[0];
+  const avg = st.runs ? Math.round(st.seconds / st.runs) : 0;
+  const toolsTeam = S.org.teams.find((t) => t.id === 'tools');
+
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">${num(st.agents)} وكيل · ${num(st.teams)} فرق · محرك واحد</p>
+        <h1>شركة كاملة<br /><span class="grad">بتتوجّه بأمر واحد</span></h1>
+        <p class="lede">توجيه واحد بيدخل المحرك. المحرك بيقرا الـ ${num(st.agents)} وكيل، بيختار مين يشتغل وبالترتيب إيه،
+        بيمرّر مخرج كل وكيل لللي بعده، والقيادة بتسلّم نتيجة واحدة. مجاناً بالكامل، من غير سيرفر ولا كارت.</p>
+        <div class="hero-actions">
+          ${latest ? `<a class="btn primary" href="#/run/${latest.id}">شوف آخر تشغيلة</a>` : ''}
+          <a class="btn" href="#/map">خريطة الشركة</a>
+          <a class="btn ghost" href="#/how">إزاي بتشتغل</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p class="k">آخر توجيه دخل الشركة</p>
+        <p class="q">${esc(latest ? latest.directive : 'لسه مفيش تشغيلة')}</p>
+        ${latest ? `<div class="row">
+          <span>${latest.agents.length} وكلاء</span>
+          <span>${new Set(latest.agents.map((a) => a.team)).size} فرق</span>
+          <span>${secs(latest.duration_s)}</span>
+          <span>${num(latest.stats.words)} كلمة</span>
+        </div>` : ''}
+      </div>
+    </section>
+
+    <div class="stats">
+      ${statCard(num(st.agents), 'وكيل بشخصية ودور')}
+      ${statCard(num(st.teams), 'فرق متخصّصة')}
+      ${statCard(num(st.runs), 'تشغيلة محفوظة', true)}
+      ${statCard(num(st.calls), 'نداء نموذج')}
+      ${statCard(num(st.words), 'كلمة مكتوبة')}
+      ${statCard(avg ? secs(avg) : '—', 'متوسط التشغيلة')}
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">01</span> مسار التوجيه</h2><p>ثلاث مراحل ثابتة في كل تشغيلة، من الأمر الواحد للتسليم الواحد.</p></div>
+      <div class="pipeline">
+        <div class="pipe"><div class="n">١</div><h3>توزيع</h3><p>المحرك بيقرا الـ ${num(st.agents)} وكيل والتوجيه، ويرجّع خطة: مين يشتغل، بترتيب إيه، ومين بيعتمد على مين.</p></div>
+        <div class="pipe"><div class="n">٢</div><h3>تنفيذ</h3><p>كل وكيل بياخد التوجيه ومهمته ومخرجات اللي قبله، وبيسلّم مخرجه النهائي بس — من غير مقدمات.</p></div>
+        <div class="pipe"><div class="n">٣</div><h3>تجميع</h3><p>القيادة بتقرا شغل الفريق كله وتسلّم نتيجة واحدة: القرار، اللي هيتعمل، الأرقام، والخطر.</p></div>
+      </div>
+    </section>
+
+    ${toolsTeam ? `<section class="section">
+      <div class="section-head"><h2><span class="idx">02</span> فريق الأدوات</h2><p>مسؤول عن البحث في جيت هاب، وتقييم المستودعات، وتوظيفها جوه الشركة — ببيانات حقيقية من GitHub API، مش تخمين.</p></div>
+      <div class="team" style="--hue:${toolsTeam.hue}">
+        <div class="team-head"><span class="team-name"><i></i>${esc(toolsTeam.name_ar)}</span><span class="team-count">${num(S.agents.filter((a) => a.team === 'tools').length)} وكلاء</span><span class="team-mission">${esc(toolsTeam.mission)}</span></div>
+        <div class="agents">${S.agents.filter((a) => a.team === 'tools').map(agentChip).join('')}</div>
+      </div>
+    </section>` : ''}
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">03</span> الفرق</h2><p>اضغط على أي وكيل تشوف دوره وتعليماته الكاملة.</p></div>
+      <div class="agents" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        ${S.org.teams.filter((t) => t.id !== 'tools').map((t) => {
+          const list = S.agents.filter((a) => a.team === t.id);
+          return `<div class="team" style="--hue:${t.hue}">
+            <div class="team-head"><span class="team-name"><i></i>${esc(t.name_ar)}</span><span class="team-count">${num(list.length)} وكلاء</span></div>
+            <p style="font-size:12px;color:var(--dim);line-height:1.7;margin-bottom:12px">${esc(t.mission)}</p>
+            <div style="display:flex;flex-direction:column;gap:6px">${list.map(agentChip).join('')}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">04</span> آخر التشغيلات</h2><a class="btn sm ghost" href="#/runs">كل التشغيلات</a></div>
+      <div class="runs">${S.runs.slice(0, 4).map(runRow).join('') || '<div class="empty">لسه مفيش تشغيلات محفوظة.</div>'}</div>
+    </section>
+  </div>`;
+  wire();
+}
+
 /* ---------- الخريطة ---------- */
-function renderTeams() {
-  const { teams, agents } = state.org;
-  const box = $('#teams');
-  box.innerHTML = teams.map((t) => {
-    const list = agents.filter((a) => a.team === t.id);
-    return `<section class="team" style="--hue:${t.hue}">
-      <div class="team-head">
-        <span class="team-name"><span class="team-dot"></span>${t.name_ar}</span>
-        <span class="team-count">${ar(list.length)} وكلاء</span>
-        <span class="team-mission">${t.mission}</span>
+function viewMap() {
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:34px">
+      <div class="section-head"><h2><span class="idx">الخريطة</span> شركة مِداد</h2><p>محرك واحد، وسبع فرق حواليه. كل وكيل ماسك جزء محدد، ومخرجاته مكتوبة قبل ما يشتغل.</p></div>
+      <div class="orgchart">
+        <div class="engine">
+          <span class="pulse"></span>
+          <div><strong>المحرك</strong><p>بياخد توجيه واحد، يوزّع، يمرّر، ويجمّع</p></div>
+          <span class="tag">directive → result</span>
+        </div>
+        ${S.org.teams.map((t) => {
+          const list = S.agents.filter((a) => a.team === t.id);
+          return `<section class="team" style="--hue:${t.hue}">
+            <div class="team-head">
+              <span class="team-name"><i></i>${esc(t.name_ar)}</span>
+              <span class="team-count">${num(list.length)} وكلاء</span>
+              <span class="team-mission">${esc(t.mission)}</span>
+            </div>
+            <div class="agents">${list.map(agentChip).join('')}</div>
+          </section>`;
+        }).join('')}
       </div>
-      <div class="agents">
-        ${list.map((a) => `<div class="agent" data-agent="${a.id}" style="--hue:${t.hue}" title="${a.summary}">
-          <span class="avatar">${a.name.slice(0, 1)}</span>
-          <span class="agent-txt"><span class="agent-name">${a.name}</span><span class="agent-role">${a.role}</span></span>
-        </div>`).join('')}
-      </div>
-    </section>`;
-  }).join('');
-  $('#s-agents').textContent = ar(agents.length);
-  $('#s-teams').textContent = ar(teams.length);
-}
-
-function highlightAgent(agentId, on = true) {
-  document.querySelectorAll(`.agent[data-agent="${agentId}"]`).forEach((el) => el.classList.toggle('active', on));
-}
-
-/* ---------- المسار ---------- */
-function renderFlow(run) {
-  const box = $('#flow-steps');
-  const total = run.steps.reduce((n, s) => n + s.ms, 0) || 1;
-  $('#flow-fill').innerHTML = run.steps
-    .map((s) => `<div class="flow-seg" data-seg="${s.id}" style="width:${(s.ms / total) * 100}%;background:${
-      state.org.teams.find((t) => t.id === s.team).hue}"></div>`).join('');
-  box.innerHTML = run.steps.map((s, i) => {
-    const hue = state.org.teams.find((t) => t.id === s.team).hue;
-    return `<article class="step" data-step="${s.id}" data-agent="${s.agent}" style="--hue:${hue}">
-      <div class="step-head">
-        <span class="step-num">${ar(i + 1)}</span>
-        <span class="step-main">
-          <span class="step-title">${s.name}<span class="chip">${s.team_name}</span>
-            <span style="font-size:12px;color:var(--dim2);font-weight:400">${s.role}</span></span>
-          <span class="step-task">${s.task}</span>
-        </span>
-        <span class="step-ms">${(s.ms / 1000).toFixed(1)}s</span>
-      </div>
-      <div class="step-body">
-        ${s.why ? `<p class="step-why">${s.why}</p>` : ''}
-        <div class="md">${md(s.output)}</div>
-      </div>
-    </article>`;
-  }).join('');
-  box.querySelectorAll('.step').forEach((el) => {
-    el.querySelector('.step-head').addEventListener('click', () => el.classList.toggle('open'));
-    el.addEventListener('mouseenter', () => highlightAgent(el.dataset.agent, true));
-    el.addEventListener('mouseleave', () => highlightAgent(el.dataset.agent, false));
-  });
-  state.lit = 0;
-  setLit(0);
-}
-
-function setLit(n) {
-  state.lit = n;
-  const run = state.run;
-  const total = run.steps.reduce((s, x) => s + x.ms, 0) || 1;
-  let acc = 0;
-  run.steps.forEach((s, i) => {
-    const on = i < n;
-    const step = document.querySelector(`.step[data-step="${s.id}"]`);
-    if (step) step.classList.toggle('lit', on);
-    const seg = document.querySelector(`.flow-seg[data-seg="${s.id}"]`);
-    if (seg) seg.classList.toggle('on', on);
-    if (on) acc += s.ms;
-  });
-  const pct = n === 0 ? 0 : n >= run.steps.length ? 100 : (acc / total) * 100;
-  document.querySelectorAll('.flow-seg').forEach((seg, i) => {
-    seg.style.opacity = i < n ? 1 : 0.32;
-  });
-  $('#flow-clock').textContent = `${(acc / 1000).toFixed(1)}s`;
-  document.querySelectorAll('.agent').forEach((el) => el.classList.remove('active'));
-  run.steps.slice(0, n).forEach((s) => highlightAgent(s.agent, true));
-}
-
-function replay() {
-  if (!state.run) return toast('مفيش تشغيلة لسه — شغّل الشركة من GitHub Actions');
-  const run = state.run;
-  if (state.playing) return;
-  state.playing = true;
-  setLit(0);
-  const per = Math.max(420, Math.min(1400, 7000 / run.steps.length));
-  let i = 0;
-  const tick = () => {
-    if (!state.playing) return;
-    i += 1;
-    setLit(i);
-    if (i < run.steps.length) setTimeout(tick, per);
-    else state.playing = false;
-  };
-  setTimeout(tick, 320);
-}
-
-/* ---------- التسليم ---------- */
-function renderDeliver(run) {
-  $('#deliver-body').innerHTML = md(run.final.output);
-  $('#deliver-name').textContent = run.final.name;
-  $('#deliver-role').textContent = run.final.role;
-  $('#deliver-avatar').textContent = run.final.name.slice(0, 1);
-  $('#deliver-avatar').style.setProperty('--hue', state.org.teams.find((t) => t.id === 'lead').hue);
+    </section>
+  </div>`;
+  wire();
 }
 
 /* ---------- التشغيلات ---------- */
-function renderRuns() {
-  const box = $('#runs-list');
-  if (!state.runs.length) {
-    box.innerHTML = '<p class="muted">مفيش تشغيلات محفوظة لسه. أول توجيه بيتشغّل من صفحة Actions في المستودع.</p>';
-    return;
-  }
-  box.innerHTML = state.runs.map((r) => {
-    const d = new Date(r.date);
-    const when = `${ar(d.getDate())}/${ar(d.getMonth() + 1)} · ${ar(String(d.getHours()).padStart(2, '0'))}:${ar(String(d.getMinutes()).padStart(2, '0'))}`;
-    return `<div class="run" data-run="${r.id}">
-      <span class="run-date">${when}</span>
-      <span class="run-txt">
-        <span class="run-title">${r.headline || r.directive}</span>
-        <span class="run-agents">${r.agents.map((a) => `${a.name} · ${a.team_name}`).join('  —  ')}</span>
-      </span>
-      <span class="run-meta">${r.duration_s}s · ${ar(r.stats.agents)} وكلاء</span>
-    </div>`;
-  }).join('');
-  box.querySelectorAll('.run').forEach((el) => {
-    el.addEventListener('click', () => selectRun(el.dataset.run));
-  });
+function viewRuns() {
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:34px">
+      <div class="section-head"><h2><span class="idx">${num(S.runs.length)}</span> التشغيلات</h2><p>كل تشغيلة محفوظة بالكامل: التوجيه، توزيع المحرك، مخرج كل وكيل، والتسليم النهائي.</p></div>
+      <div class="runs">${S.runs.map(runRow).join('') || '<div class="empty">لسه مفيش تشغيلات محفوظة. أول توجيه بيتشغّل من صفحة Actions في المستودع.</div>'}</div>
+    </section>
+  </div>`;
 }
 
-async function selectRun(id) {
-  const run = await json(`data/runs/${id}/run.json`);
-  state.run = run;
-  document.querySelectorAll('.run').forEach((el) => el.classList.toggle('active', el.dataset.run === id));
-  $('#hero-directive').textContent = run.directive;
-  $('#hero-when').textContent = new Date(run.finished_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
-  $('#hero-model').textContent = `${run.provider} · ${run.model}`;
-  $('#hero-duration').textContent = `${run.duration_s}s`;
-  $('#hero-agents').textContent = `${ar(run.steps.length)} وكلاء · ${ar(new Set(run.steps.map((s) => s.team)).size)} فرق`;
-  renderFlow(run);
-  renderDeliver(run);
-  replay();
+/* ---------- تفاصيل تشغيلة ---------- */
+async function viewRun(id) {
+  view.innerHTML = `<div class="wrap"><section class="section" style="padding-top:34px"><div class="skeleton" style="width:40%;margin-bottom:12px"></div><div class="skeleton" style="width:70%"></div></section></div>`;
+  let r;
+  try { r = await getJSON(`data/runs/${id}.json`); }
+  catch { view.innerHTML = `<div class="wrap"><div class="empty">مش لاقي التشغيلة دي.</div></div>`; return; }
+
+  const nameOf = Object.fromEntries(r.steps.map((s) => [s.id, s.name]));
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:26px">
+      <a class="backlink" href="#/runs">→ كل التشغيلات</a>
+      <div class="run-head">
+        <p class="eyebrow">${esc(dateAr(r.finished_at))} · ${esc(r.provider_actual || r.provider)}</p>
+        <h1>${esc(r.objective || r.headline || 'تشغيلة')}</h1>
+        <div class="directive">${esc(r.directive)}</div>
+        <div class="run-meta">
+          <span class="k">الجمهور <b>${esc(r.audience || '—')}</b></span>
+          <span class="k">الوكلاء <b>${num(r.steps.length)}</b></span>
+          <span class="k">الفرق <b>${num(new Set(r.steps.map((s) => s.team)).size)}</b></span>
+          <span class="k">الوقت <b>${secs(r.duration_s)}</b></span>
+          <span class="k">النداءات <b>${num(r.stats.calls)}</b></span>
+          <span class="k">التوكن <b>${num(r.stats.tokens_in + r.stats.tokens_out)}</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">01</span> مسار الشغل</h2><button class="btn sm" id="play">شغّل المسار</button></div>
+      <div class="track" id="track">
+        ${r.steps.map((s, i) => `${i ? '<span class="arrow">←</span>' : ''}
+          <div class="node" data-step="${s.id}" style="--hue:${hueOf(s.team)}">
+            <div class="nm">${esc(s.name)} <span class="mini hue" style="--hue:${hueOf(s.team)}">${esc(s.team_name)}</span></div>
+            <div class="rl">${esc(s.role)}</div>
+            <div class="ms">${(s.ms / 1000).toFixed(1)}s${s.depends_on?.length ? ' · بعد ' + s.depends_on.map((d) => nameOf[d] || d).join('، ') : ' · البداية'}</div>
+          </div>`).join('')}
+        <span class="arrow">←</span>
+        <div class="node" style="--hue:${hueOf('lead')}"><div class="nm">التسليم</div><div class="rl">نتيجة واحدة مجمّعة</div><div class="ms">القيادة</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">02</span> مخرج كل وكيل</h2><p>اللي كل وكيل سلّمه فعلاً، بالترتيب اللي اشتغل بيه.</p></div>
+      <div id="steps">
+        ${r.steps.map((s, i) => `
+        <article class="step" data-step="${s.id}" style="--hue:${hueOf(s.team)}">
+          <div class="step-head">
+            <span class="step-n">${i + 1}</span>
+            <span class="step-t"><span class="ttl">${esc(s.name)} <span class="mini hue" style="--hue:${hueOf(s.team)}">${esc(s.team_name)}</span> <span style="font-size:11.5px;color:var(--dim-2);font-weight:400">${esc(s.role)}</span></span>
+              <span class="task">${esc(s.task)}</span></span>
+            <span class="step-ms">${(s.ms / 1000).toFixed(1)}s</span>
+          </div>
+          <div class="step-body">
+            ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
+            ${s.tool_data ? `<p class="tagline" style="margin-top:14px">بيانات حقيقية من GitHub</p><div class="out-list">${s.tool_data.repos.slice(0, 6).map((x) => `<span>${esc(x.full_name)} · ★${num(x.stars)}</span>`).join('')}</div>` : ''}
+            <div class="md">${md(s.output)}</div>
+          </div>
+        </article>`).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">03</span> التسليم</h2><p>النتيجة الواحدة اللي وصلت لصاحب الشركة.</p></div>
+      <article class="deliver">
+        <div class="deliver-head">
+          <span class="avatar" style="--hue:${hueOf('lead')}">${esc((r.final.name || 'س').slice(0, 1))}</span>
+          <div class="who"><strong>${esc(r.final.name)}</strong><em>${esc(r.final.role)}</em></div>
+          <span class="badge">النتيجة المجمّعة</span>
+        </div>
+        <div class="md">${md(r.final.output)}</div>
+      </article>
+    </section>
+  </div>`;
+  wire();
+
+  $$('.step').forEach((el) => el.querySelector('.step-head').addEventListener('click', () => el.classList.toggle('open')));
+  $$('.node[data-step]').forEach((n) => n.addEventListener('click', () => {
+    const step = $(`.step[data-step="${n.dataset.step}"]`);
+    if (step) { step.classList.add('open'); step.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }));
+  $('#play')?.addEventListener('click', () => playRun());
 }
 
-async function boot() {
+function playRun() {
+  const nodes = $$('.node[data-step]');
+  nodes.forEach((n) => n.classList.remove('lit'));
+  const per = Math.max(380, Math.min(1200, 6000 / Math.max(nodes.length, 1)));
+  nodes.forEach((n, i) => setTimeout(() => n.classList.add('lit'), 260 + i * per));
+}
+
+/* ---------- كيف بتشتغل ---------- */
+function viewHow() {
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:34px">
+      <div class="section-head"><h2><span class="idx">كيف</span> إزاي الشركة بتشتغل</h2><p>القواعد مش نصايح في برومبت — دي شروط مكتوبة في المحرك، والخطة بتترفض لو خالفتها.</p></div>
+      <div class="pipeline" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="pipe"><div class="n">١</div><h3>الخطة</h3><p>المحرك بيقرا الـ ${num(S.stats.agents)} وكيل بمعرّفاتهم وأدوارهم ومخرجاتهم، ويرجّع JSON: هدف، جمهور، وخطوات.</p></div>
+        <div class="pipe"><div class="n">٢</div><h3>القواعد</h3><p>من ٤ لـ ٧ خطوات · ٣ فرق مختلفة على الأقل · ممنوع نفس الوكيل مرتين · ممنوع خطوة من غير سبب · الاعتماديات بتترتب قبل التنفيذ.</p></div>
+        <div class="pipe"><div class="n">٣</div><h3>التمرير</h3><p>كل وكيل بياخد التوجيه، هدف المهمة، مخرجات الخطوات اللي بيعتمد عليها بالنص، ولمحة عن باقي الشغل.</p></div>
+        <div class="pipe"><div class="n">٤</div><h3>أدوات حقيقية</h3><p>لما التوجيه يحتاج أداة أو مستودع، فريق الأدوات بياخد نتائج بحث فعلية من GitHub API (نجوم، رخصة، آخر تحديث) قبل ما يقيّم.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">تكلفة</span> المسارات المجانية</h2><p>مفيش كارت ولا اشتراك في أي مسار.</p></div>
+      <div class="md">
+        <table>
+          <thead><tr><th>المسار</th><th>محتاج إيه</th><th>التكلفة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GitHub Actions</strong></td><td>مفيش أي مفتاح — التوكن بيتولّد لوحده</td><td>مجاني للمستودعات العامة</td></tr>
+            <tr><td><strong>Pollinations</strong> (احتياطي تلقائي)</td><td>مفيش مفتاح ولا تسجيل</td><td>مجاني، برد واحد كل ٤٥ ثانية</td></tr>
+            <tr><td><strong>Google AI Studio</strong></td><td>مفتاح من طبقة مجانية</td><td>مجاني بحدود</td></tr>
+            <tr><td><strong>GitHub API</strong> (بحث المستودعات)</td><td>مفيش مفتاح للبحث العام</td><td>مجاني بحد ٦٠ طلب/ساعة</td></tr>
+          </tbody>
+        </table>
+        <h3>حدود بصراحة</h3>
+        <ul>
+          <li>المسار الاحتياطي بيشتغل بإيقاع ٤٥ ثانية بين كل نداء، فالتشغيلة بتاخد دقايق مش ثواني.</li>
+          <li>التسليم نص، مش تنفيذ: الوكلاء بيسلّموا خطط وسكريبتات وقرارات، والتنفيذ بيتنفّذ بمراجعة.</li>
+          <li>كل تشغيلة بتتخزن في المستودع نفسه، عشان اللوحة تشتغل من غير قاعدة بيانات.</li>
+        </ul>
+      </div>
+    </section>
+  </div>`;
+}
+
+/* ---------- لوحة الوكيل ---------- */
+function openAgent(id) {
+  const a = S.agents.find((x) => x.id === id);
+  if (!a) return;
+  const latest = S.latest[id];
+  const used = S.stats.per_agent.find((p) => p.agent === id);
+  const av = $('#drawer-avatar');
+  av.textContent = a.name.slice(0, 1);
+  av.style.setProperty('--hue', hueOf(a.team));
+  $('#drawer-name').textContent = a.name;
+  $('#drawer-role').textContent = `${a.role} · فريق ${a.team_name}`;
+  $('#drawer-body').innerHTML = `
+    <p style="font-size:13.5px;color:var(--txt-2);line-height:1.85;margin-bottom:16px">${esc(a.summary)}</p>
+    <div class="dl">
+      <div><b>${num(used?.runs || 0)}</b><span>مرة اشتغل</span></div>
+      <div><b>${a.outputs.length}</b><span>مخرجات</span></div>
+      <div><b>${a.temperature ?? '—'}</b><span>حرارة</span></div>
+    </div>
+    <p class="tagline">بيسلّم</p>
+    <div class="out-list">${a.outputs.map((o) => `<span>${esc(o)}</span>`).join('')}</div>
+    <p class="tagline">تعليماته الكاملة</p>
+    <div class="prompt">${esc(a.prompt)}</div>
+    ${latest ? `<p class="tagline">آخر مخرج له · ${esc(dateAr(latest.at))}</p>
+      <div class="md" style="border:1px solid var(--line);border-radius:11px;padding:14px;background:rgba(0,0,0,.22)">${md(latest.output)}</div>` : ''}
+  `;
+  $('#drawer').setAttribute('aria-hidden', 'false');
+  if (!location.hash.startsWith('#/agent/')) history.replaceState(null, '', `#/agent/${id}`);
+}
+
+function closeAgent() {
+  const d = $('#drawer');
+  if (d.getAttribute('aria-hidden') === 'true') return;
+  d.setAttribute('aria-hidden', 'true');
+  if (location.hash.startsWith('#/agent/')) history.replaceState(null, '', '#/map');
+}
+
+/* ---------- ربط ---------- */
+function wire() {
+  $$('[data-agent]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openAgent(el.dataset.agent); }));
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAgent(); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeAgent(); });
+
+function setNav(name) { $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === name)); }
+
+async function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [seg, arg] = h.split('/');
+  window.scrollTo({ top: 0 });
+  if (!h || seg === '') { setNav('overview'); viewOverview(); return; }
+  if (seg === 'map' || seg === 'agent') { setNav('map'); viewMap(); if (seg === 'agent') openAgent(arg); return; }
+  if (seg === 'runs') { setNav('runs'); viewRuns(); return; }
+  if (seg === 'run') { setNav('runs'); await viewRun(arg); return; }
+  if (seg === 'how') { setNav('how'); viewHow(); return; }
+  setNav('overview'); viewOverview();
+}
+
+(async function boot() {
   try {
-    state.org = await json('data/org.json');
-    renderTeams();
-    try { state.runs = await json('data/runs/index.json'); } catch { state.runs = []; }
-    $('#s-runs').textContent = ar(state.runs.length);
-    renderRuns();
-    if (state.runs.length) await selectRun(state.runs[0].id);
+    const [org, agentsData, runs, stats] = await Promise.all([
+      getJSON('data/org.json'), getJSON('data/agents.json'), getJSON('data/runs/index.json'), getJSON('data/stats.json'),
+    ]);
+    S.org = org;
+    S.latest = agentsData.latest || {};
+    S.agents = agentsData.agents.map((a) => ({ ...a, runs_used: stats.per_agent.find((p) => p.agent === a.id)?.runs || 0 }));
+    S.runs = runs;
+    S.stats = stats;
+    $('#meta-runs').textContent = num(stats.runs);
+    window.addEventListener('hashchange', route);
+    await route();
   } catch (err) {
     console.error(err);
-    toast('مش قادر أقرأ بيانات الشركة');
+    view.innerHTML = `<div class="wrap"><div class="empty">مش قادر أقرأ بيانات الشركة. (${esc(err.message)})</div></div>`;
   }
-}
-
-$('#play').addEventListener('click', replay);
-$('#replay').addEventListener('click', replay);
-document.querySelectorAll('.agent').forEach((el) => {});
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('.agent');
-  if (!a) return;
-  const agent = state.org.agents.find((x) => x.id === a.dataset.agent);
-  toast(`${agent.name} — ${agent.role}: ${agent.summary}`);
-});
-boot();
+})();

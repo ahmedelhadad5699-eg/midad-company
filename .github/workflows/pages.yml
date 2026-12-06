@@ -6,6 +6,7 @@ on:
       - 'dashboard/**'
       - 'company/**'
       - 'runs/**'
+      - 'scripts/build-data.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -20,18 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: تجهيز الموقع
-        run: |
-          mkdir -p _site/data
-          cp -r dashboard/. _site/
-          cp company/org.json _site/data/org.json
-          cp -r runs _site/data/runs
-          cp -r company _site/company
-          touch _site/.nojekyll
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: بناء بيانات اللوحة من المستودع
+        run: node scripts/build-data.mjs
+      - run: touch dashboard/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dashboard
   deploy:
     needs: build
     runs-on: ubuntu-latest

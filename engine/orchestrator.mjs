@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { callModel, providerInfo } from './providers.mjs';
+import { scoutTools, toolBlock } from './toolscout.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const RUNS = path.join(ROOT, 'runs');
@@ -62,6 +63,7 @@ ${roster()}
 - ابدأ بخطوة بتحدد الاتجاه أو تجيب المعلومة، وبعدها التنفيذ، وبعدها المراجعة أو التوزيع.
 - depends_on فيها معرّفات خطوات سابقة بس (s1, s2, ...). خليها فاضية لو الخطوة مش محتاجة حد.
 - team في كل خطوة لازم يطابق فريق الوكيل.
+- لو التوجيه محتاج أداة أو مستودع أو حل جاهز من جيت هاب، لازم تدخل وكيل من فريق أدوات (tools) في الخطة، وتحط في tool_query كلمات بحث إنجليزي قصيرة (٢-٤ كلمات) للمستودعات. لو مش محتاج، سيب tool_query فاضية.
 
 التوجيه من صاحب الشركة:
 """
@@ -69,7 +71,7 @@ ${directive}
 """
 
 رد بالشكل ده بالظبط:
-{"objective":"هدف المهمة في سطر","audience":"الجمهور أو الجهة اللي التسليم ليها في سطر","steps":[{"id":"s1","agent":"<معرّف الوكيل>","task":"المهمة المطلوبة منه في سطرين بالكتير","why":"ليه الخطوة دي موجودة في سطر","depends_on":[]}]}`;
+{"objective":"هدف المهمة في سطر","audience":"الجمهور أو الجهة اللي التسليم ليها في سطر","tool_query":"كلمات بحث إنجليزي لمستودعات جيت هاب أو \"\"","steps":[{"id":"s1","agent":"<معرّف الوكيل>","task":"المهمة المطلوبة منه في سطرين بالكتير","why":"ليه الخطوة دي موجودة في سطر","depends_on":[]}]}`;
 }
 
 function parseJson(text) {
@@ -147,7 +149,7 @@ ${directive}
 مهمتك إنت بالتحديد: ${step.task}
 سبب وجود الخطوة: ${step.why}
 
-اللي وصلك من زمايلك:
+${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}اللي وصلك من زمايلك:
 ${depsBlock}
 
 لمحة عن باقي الشغل اللي اتعمل:
@@ -213,6 +215,17 @@ const planRaw = await callModel({
 const planJson = parseJson(planRaw.text);
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 const steps = validatePlan(planJson);
+
+// فريق الأدوات بيشتغل على بيانات حقيقية: بننفّذ بحث GitHub هنا ونمرّره للوكيل
+let toolSearch = null;
+const needsTools = steps.some((s) => s.team === 'tools');
+if (needsTools) {
+  const q = String(planJson.tool_query || '').trim() || 'developer tools';
+  log(`  ⇢ بحث حقيقي في جيت هاب: "${q}"`);
+  toolSearch = await scoutTools(q, { limit: 8 });
+  log(`    ${toolSearch.repos.length} مستودع مرشّح${toolSearch.note ? ' · ' + toolSearch.note : ''}`);
+  for (const s of steps) if (s.team === 'tools') s.tool_data = toolSearch;
+}
 log(`  الهدف: ${state.plan.objective}`);
 log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' → ')}\n`);
 
@@ -282,9 +295,11 @@ const run = {
   provider_actual: [...servedBy].join(' → '),
   model: prov.model,
   company: { name: org.company.name_ar, mark: org.company.mark },
+  tool_search: toolSearch ? { query: toolSearch.query, total: toolSearch.total, repos: toolSearch.repos } : null,
   steps: steps.map((s) => ({
     id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
+    tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
   })),
   final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
   stats: {
