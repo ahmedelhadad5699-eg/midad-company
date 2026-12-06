@@ -202,16 +202,16 @@ log(`▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 log(`  التوجيه: ${clip(directive, 120)}\n`);
 
 log('① التوجيه بيتم توزيعه…');
+const servedBy = new Set();
 const planRaw = await callModel({
   system: PLAN_SYSTEM,
   user: planPrompt(),
   temperature: 0.3,
   maxTokens: 900,
-  provider: [...servedBy].join(' → '),
-  provider_planned: prov.name,
-  provider_actual: [...servedBy].join(' → '),
+  provider: prov.name,
   model: prov.model,
 });
+servedBy.add(planRaw.provider || prov.name);
 const planJson = parseJson(planRaw.text);
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 const steps = validatePlan(planJson);
@@ -232,7 +232,6 @@ log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' �
 let calls = 1;
 let tokensIn = planRaw.usage.in;
 let tokensOut = planRaw.usage.out;
-const servedBy = new Set([planRaw.provider || prov.name]);
 
 for (const step of steps) {
   const started = Date.now();
