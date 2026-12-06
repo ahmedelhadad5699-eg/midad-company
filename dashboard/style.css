@@ -93,9 +93,9 @@ h1 span{background:linear-gradient(100deg,#FFD79B,var(--amber) 45%,#E58B3C);-web
 .avatar{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:600;font-size:15px;
   background:color-mix(in srgb,var(--hue) 22%,#0E141F);color:color-mix(in srgb,var(--hue) 85%,white);
   border:1px solid color-mix(in srgb,var(--hue) 40%,transparent);flex:0 0 auto}
-.agent-txt{min-width:0;display:flex;flex-direction:column;line-height:1.35}
-.agent-name{font-size:14px;font-weight:600}
-.agent-role{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agent-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;direction:rtl;text-align:right}
+.agent-name{font-size:14px;font-weight:600;width:100%;text-align:right}
+.agent-role{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:right}
 
 /* ---------- flow ---------- */
 .flow-bar{display:flex;align-items:center;gap:16px;margin-bottom:18px}
