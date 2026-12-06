@@ -313,7 +313,7 @@ function jobCard(j) {
     <div class="team-head">
       <span class="team-name"><i></i>${esc(j.name)}</span>
       <span class="team-count mono">${esc(j.cadence)}</span>
-      <span class="team-mission mono" style="font-size:11px;color:var(--dim-2)">${esc(j.cron)}</span>
+      <span class="team-mission mono" style="font-size:11px;color:var(--dim-2);direction:ltr">${esc(j.cron)}</span>
     </div>
     <p style="font-size:13px;color:var(--txt-2);line-height:1.8;margin-bottom:12px">${esc(j.directive)}</p>
     <div class="run-chips">
@@ -330,7 +330,7 @@ function viewJobs() {
     <section class="section" style="padding-top:34px">
       <div class="section-head"><h2><span class="idx">${num(S.jobs.length)}</span> المهام الدورية</h2><p>الشركة بتشتغل لوحدها على مواعيد: كل مهمة ليها أمر ثابت، بتتنفّذ في GitHub Actions، وبتسيب أثرها في التشغيلات والذاكرة.</p></div>
       <div class="runs">${S.jobs.map(jobCard).join('') || '<div class="empty">مفيش مهام معرّفة.</div>'}</div>
-      <div class="section-head" style="margin-top:34px"><h2><span class="idx">?</span> إزاي بتتنفّذ</h2><p>جدولة GitHub Actions مجانية للمستودعات العامة. المهمة اليومية الساعة ٨ الصبح بتوقيت القاهرة، والبحث الساعة ٤ العصر، ورصد الأدوات كل اتنين.</p></div>
+      <div class="section-head" style="margin-top:34px"><h2><span class="idx">جدولة</span> إزاي بتتنفّذ</h2><p>جدولة GitHub Actions مجانية للمستودعات العامة. المهمة اليومية الساعة ٨ الصبح بتوقيت القاهرة، والبحث الساعة ٤ العصر، ورصد الأدوات كل اتنين.</p></div>
     </section>
   </div>`;
 }
