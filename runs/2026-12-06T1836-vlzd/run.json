@@ -6,7 +6,7 @@
   "started_at": "2026-12-06T16:32:46.665Z",
   "finished_at": "2026-12-06T16:36:42.658Z",
   "duration_s": 236,
-  "provider": "github-models",
+  "provider": "pollinations (احتياطي مجاني)",
   "model": "openai/gpt-4o-mini",
   "company": {
     "name": "شركة مِداد",
@@ -28,7 +28,8 @@
         "in": 473,
         "out": 191
       },
-      "ms": 44078
+      "ms": 44078,
+      "provider": "pollinations"
     },
     {
       "id": "s2",
@@ -47,7 +48,8 @@
         "in": 655,
         "out": 387
       },
-      "ms": 47694
+      "ms": 47694,
+      "provider": "pollinations"
     },
     {
       "id": "s3",
@@ -66,7 +68,8 @@
         "in": 567,
         "out": 518
       },
-      "ms": 46554
+      "ms": 46554,
+      "provider": "pollinations"
     },
     {
       "id": "s4",
@@ -85,7 +88,8 @@
         "in": 572,
         "out": 593
       },
-      "ms": 45348
+      "ms": 45348,
+      "provider": "pollinations"
     }
   ],
   "final": {
@@ -102,5 +106,7 @@
     "teams": 3,
     "words": 1142
   },
-  "headline": "- نعتمد خطة مبدئية لمدة أسبوعين، بثلاث منشورات أسبوعيًا: الأحد والثلاثاء والخميس."
+  "headline": "- نعتمد خطة مبدئية لمدة أسبوعين، بثلاث منشورات أسبوعيًا: الأحد والثلاثاء والخميس.",
+  "provider_planned": "github-models",
+  "provider_actual": "pollinations"
 }

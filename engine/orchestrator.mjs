@@ -205,7 +205,9 @@ const planRaw = await callModel({
   user: planPrompt(),
   temperature: 0.3,
   maxTokens: 900,
-  provider: prov.name,
+  provider: [...servedBy].join(' → '),
+  provider_planned: prov.name,
+  provider_actual: [...servedBy].join(' → '),
   model: prov.model,
 });
 const planJson = parseJson(planRaw.text);
@@ -217,6 +219,7 @@ log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' �
 let calls = 1;
 let tokensIn = planRaw.usage.in;
 let tokensOut = planRaw.usage.out;
+const servedBy = new Set([planRaw.provider || prov.name]);
 
 for (const step of steps) {
   const started = Date.now();
@@ -232,6 +235,8 @@ for (const step of steps) {
   });
   step.output = res.text;
   step.usage = res.usage;
+  step.provider = res.provider || prov.name;
+  servedBy.add(step.provider);
   step.ms = Date.now() - started;
   calls += 1;
   tokensIn += res.usage.in;
@@ -245,10 +250,13 @@ const finalRes = await callModel({
   user: finalPrompt(steps),
   temperature: 0.4,
   maxTokens: 1400,
-  provider: prov.name,
+  provider: [...servedBy].join(' → '),
+  provider_planned: prov.name,
+  provider_actual: [...servedBy].join(' → '),
   model: prov.model,
 });
 calls += 1;
+servedBy.add(finalRes.provider || prov.name);
 tokensIn += finalRes.usage.in;
 tokensOut += finalRes.usage.out;
 
@@ -269,7 +277,9 @@ const run = {
   started_at: startedAt.toISOString(),
   finished_at: finishedAt.toISOString(),
   duration_s: Math.round((Date.now() - t0) / 1000),
-  provider: prov.name,
+  provider: [...servedBy].join(' → '),
+  provider_planned: prov.name,
+  provider_actual: [...servedBy].join(' → '),
   model: prov.model,
   company: { name: org.company.name_ar, mark: org.company.mark },
   steps: steps.map((s) => ({
