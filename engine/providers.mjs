@@ -1,5 +1,6 @@
 // مزوّدات النماذج: كلها مسارات مجانية، من غير كارت.
 // github-models  → GITHUB_TOKEN (شغال جوه GitHub Actions بصلاحية models: read)
+// pollinations   → مفيش مفتاح خالص (مسار مجاني احتياطي)
 // gemini         → GEMINI_API_KEY (Google AI Studio، طبقة مجانية)
 // openai-compat  → OPENAI_BASE_URL + OPENAI_API_KEY (أي مزوّد متوافق)
 // echo           → تشغيل جاف للاختبار: بيرجّع نص ثابت ومش بيتظاهر إنه نموذج
@@ -21,6 +22,8 @@ function details(name) {
       return { model: process.env.MODEL || 'openai/gpt-4o-mini', note: 'GitHub Models — مجاني بصلاحية models: read من التوكن' };
     case 'gemini':
       return { model: process.env.MODEL || 'gemini-2.0-flash', note: 'Google AI Studio — طبقة مجانية بمفتاح' };
+    case 'pollinations':
+      return { model: process.env.MODEL || 'openai', note: 'Pollinations — مجاني من غير مفتاح' };
     case 'openai-compat':
       return { model: process.env.MODEL || 'gpt-4o-mini', note: 'أي مزوّد متوافق مع OpenAI' };
     default:
@@ -28,24 +31,35 @@ function details(name) {
   }
 }
 
-export async function callModel({ system, user, temperature = 0.6, maxTokens = 1400, provider, model }) {
-  const p = provider || providerInfo().name;
-  const m = model || providerInfo().model;
-  const body = { system, user, temperature, maxTokens, model: m };
+export async function callModel(opts) {
+  const primary = opts.provider || providerInfo().name;
+  try {
+    return await attempt(primary, opts);
+  } catch (err) {
+    const canFallback = primary !== 'pollinations' && process.env.NO_FALLBACK !== '1';
+    if (!canFallback) throw err;
+    console.error(`  … ${primary} مش شغّال (${String(err.message).slice(0, 70)}). تحويل على المسار المجاني الاحتياطي`);
+    const res = await attempt('pollinations', { ...opts, provider: 'pollinations', model: process.env.FALLBACK_MODEL || 'openai' });
+    return { ...res, fallback: primary, provider: 'pollinations' };
+  }
+}
 
-  if (p === 'echo') return echo(body);
+async function attempt(p, opts) {
+  const model = opts.model && !opts.fallback ? opts.model : details(p).model;
+  const body = { ...opts, model: p === 'pollinations' ? (process.env.FALLBACK_MODEL || 'openai') : model };
+  if (p === 'echo') return { ...(await echo(body)), provider: p };
 
   let lastErr;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let n = 1; n <= 3; n++) {
     try {
-      const res = p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : await githubModels(body);
-      return res;
+      const res = p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
+      return { ...res, provider: p };
     } catch (err) {
       lastErr = err;
       const retriable = err.status === 429 || (err.status >= 500 && err.status < 600) || err.status === undefined;
-      if (!retriable || attempt === 3) break;
-      const wait = err.retryAfter ? err.retryAfter * 1000 : attempt === 1 ? 4000 : 12000;
-      console.error(`  … محاولة ${attempt} فشلت (${err.status || 'شبكة'}): ${err.message}. هستنى ${Math.round(wait / 1000)} ثانية`);
+      if (!retriable || n === 3) break;
+      const wait = err.retryAfter ? err.retryAfter * 1000 : n === 1 ? 4000 : 12000;
+      console.error(`  … محاولة ${n} فشلت (${err.status || 'شبكة'}): ${String(err.message).slice(0, 90)}. هستنى ${Math.round(wait / 1000)} ثانية`);
       await sleep(wait);
     }
   }
@@ -67,7 +81,37 @@ async function githubModels({ system, user, temperature, maxTokens, model }) {
   });
   const text = await res.text();
   if (!res.ok) throw httpErr(res, text);
-  const data = JSON.parse(text);
+  const data = parseBody(text);
+  return {
+    text: (data.choices?.[0]?.message?.content || '').trim(),
+    usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 },
+  };
+}
+
+function parseBody(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    const err = new Error(`رد غير متوقع من المزوّد: ${text.slice(0, 80).replace(/\s+/g, ' ')}`);
+    err.status = 400; // مش خطأ مؤقت: مفيش فايدة من إعادة المحاولة
+    throw err;
+  }
+}
+
+async function pollinations({ system, user, temperature, maxTokens, model }) {
+  const res = await fetch('https://text.pollinations.ai/openai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: model || 'openai',
+      temperature,
+      max_tokens: maxTokens,
+      messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+    }),
+  });
+  const text = await res.text();
+  if (!res.ok) throw httpErr(res, text);
+  const data = parseBody(text);
   return {
     text: (data.choices?.[0]?.message?.content || '').trim(),
     usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 },
