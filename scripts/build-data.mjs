@@ -79,6 +79,17 @@ const stats = {
 fs.writeFileSync(path.join(OUT, 'org.json'), JSON.stringify(org, null, 2), 'utf8');
 fs.writeFileSync(path.join(OUT, 'agents.json'), JSON.stringify({ agents, latest: Object.fromEntries(latestOutput) }, null, 2), 'utf8');
 fs.writeFileSync(path.join(OUT, 'runs', 'index.json'), JSON.stringify(index, null, 2), 'utf8');
+// ---------- المهام الدورية والذاكرة ----------
+const jobsFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'jobs.json'), 'utf8'));
+const jobs = (jobsFile.jobs || []).map((j) => {
+  const last = runs.find((r) => r.job && r.job.id === j.id) || null;
+  return { ...j, last: last ? { id: last.id, at: last.finished_at, objective: last.objective, duration_s: last.duration_s } : null, count: runs.filter((r) => r.job && r.job.id === j.id).length };
+});
+let memory = { entries: [], topics: [], tools: [] };
+try { memory = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'memory', 'ledger.json'), 'utf8')); } catch {}
+
+fs.writeFileSync(path.join(OUT, 'jobs.json'), JSON.stringify(jobs, null, 2), 'utf8');
+fs.writeFileSync(path.join(OUT, 'memory.json'), JSON.stringify(memory, null, 2), 'utf8');
 fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify(stats, null, 2), 'utf8');
 
 console.log(`بيانات اللوحة: ${agents.length} وكيل · ${runs.length} تشغيلة · ${calls} نداء · ${words} كلمة`);

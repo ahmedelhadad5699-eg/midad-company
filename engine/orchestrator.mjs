@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { callModel, providerInfo } from './providers.mjs';
 import { scoutTools, toolBlock } from './toolscout.mjs';
+import { loadMemory, memoryDigest, saveRun } from './memory.mjs';
+import { fetchHeadlines, feedBlock } from './feeds.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const RUNS = path.join(ROOT, 'runs');
@@ -15,9 +17,22 @@ const flag = (name, def = null) => {
 };
 const has = (name) => args.includes(`--${name}`);
 
-const directive = flag('directive') || process.env.DIRECTIVE || '';
-const maxSteps = Number(flag('max-steps', '7'));
+let directive = flag('directive') || process.env.DIRECTIVE || '';
+let maxSteps = Number(flag('max-steps', '7'));
 const quiet = has('quiet');
+const jobId = flag('job') || process.env.JOB || '';
+let job = null;
+
+if (jobId) {
+  const jobsFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'jobs.json'), 'utf8'));
+  job = (jobsFile.jobs || []).find((j) => j.id === jobId);
+  if (!job) {
+    console.error(`مفيش مهمة بالمعرّف: ${jobId}`);
+    process.exit(2);
+  }
+  directive = job.directive;
+  maxSteps = Number(job.max_steps || maxSteps);
+}
 
 if (!directive.trim()) {
   console.error('محتاج توجيه: --directive "..." أو متغير DIRECTIVE');
@@ -27,6 +42,9 @@ if (!directive.trim()) {
 const org = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'org.json'), 'utf8'));
 const agentById = new Map(org.agents.map((a) => [a.id, a]));
 const teamById = new Map(org.teams.map((t) => [t.id, t]));
+
+const memory = loadMemory();
+const memoryBlock = memoryDigest(memory);
 
 function promptFor(agentId) {
   const agent = agentById.get(agentId);
@@ -65,10 +83,14 @@ ${roster()}
 - team في كل خطوة لازم يطابق فريق الوكيل.
 - لو التوجيه محتاج أداة أو مستودع أو حل جاهز من جيت هاب، لازم تدخل وكيل من فريق أدوات (tools) في الخطة، وتحط في tool_query كلمات بحث إنجليزي قصيرة (٢-٤ كلمات) للمستودعات. لو مش محتاج، سيب tool_query فاضية.
 
+${memoryBlock}
+
 التوجيه من صاحب الشركة:
 """
 ${directive}
 """
+
+قواعد الذاكرة: لو موضوع اتغطى قبل كده، الزاوية الجديدة لازم تختلف عنه. ولو فيه بند مفتوح من تشغيلة سابقة، ابدأ بيه لو يخدم التوجيه.
 
 رد بالشكل ده بالظبط:
 {"objective":"هدف المهمة في سطر","audience":"الجمهور أو الجهة اللي التسليم ليها في سطر","tool_query":"كلمات بحث إنجليزي لمستودعات جيت هاب أو \"\"","steps":[{"id":"s1","agent":"<معرّف الوكيل>","task":"المهمة المطلوبة منه في سطرين بالكتير","why":"ليه الخطوة دي موجودة في سطر","depends_on":[]}]}`;
@@ -146,10 +168,12 @@ ${directive}
 هدف المهمة: ${state.plan.objective}
 الجمهور: ${state.plan.audience}
 
+${memoryBlock}
+
 مهمتك إنت بالتحديد: ${step.task}
 سبب وجود الخطوة: ${step.why}
 
-${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}اللي وصلك من زمايلك:
+${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}اللي وصلك من زمايلك:
 ${depsBlock}
 
 لمحة عن باقي الشغل اللي اتعمل:
@@ -168,6 +192,8 @@ ${directive}
 """
 
 هدف المهمة: ${state.plan.objective}
+
+${memoryBlock}
 
 شغل الفريق بالترتيب:
 
@@ -199,6 +225,7 @@ log(`\n▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀�
 log(`  ${org.company.name_ar} — ${org.company.tagline}`);
 log(`  ${prov.name} · ${prov.model}`);
 log(`▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟`);
+if (job) log(`  مهمة دورية: ${job.name} (${job.id})`);
 log(`  التوجيه: ${clip(directive, 120)}\n`);
 
 log('① التوجيه بيتم توزيعه…');
@@ -225,6 +252,16 @@ if (needsTools) {
   toolSearch = await scoutTools(q, { limit: 8 });
   log(`    ${toolSearch.repos.length} مستودع مرشّح${toolSearch.note ? ' · ' + toolSearch.note : ''}`);
   for (const s of steps) if (s.team === 'tools') s.tool_data = toolSearch;
+}
+
+// فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
+let feed = null;
+if (steps.some((s) => s.team === 'monitor')) {
+  const topic = (job && job.feed_topic) || 'الاقتصاد المصري';
+  log(`  ⇢ رصد المصادر: "${topic}"`);
+  feed = await fetchHeadlines(topic, 8);
+  log(`    ${feed.items.length} عنوان${feed.note ? ' · ' + feed.note : ''}`);
+  for (const s of steps) if (s.team === 'monitor') s.feed_data = feed;
 }
 log(`  الهدف: ${state.plan.objective}`);
 log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' → ')}\n`);
@@ -283,6 +320,7 @@ const headline = (finalRes.text.split('\n').find((l) => l.trim() && !l.startsWit
 
 const run = {
   id: runId,
+  job: job ? { id: job.id, name: job.name } : null,
   directive,
   objective: state.plan.objective,
   audience: state.plan.audience,
@@ -294,11 +332,13 @@ const run = {
   provider_actual: [...servedBy].join(' → '),
   model: prov.model,
   company: { name: org.company.name_ar, mark: org.company.mark },
+  feed: feed ? { topic: feed.topic, items: feed.items } : null,
   tool_search: toolSearch ? { query: toolSearch.query, total: toolSearch.total, repos: toolSearch.repos } : null,
   steps: steps.map((s) => ({
     id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
+    feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
   })),
   final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
   stats: {
@@ -311,6 +351,8 @@ const run = {
   },
   headline,
 };
+
+saveRun(run);
 
 const dir = path.join(RUNS, runId);
 fs.mkdirSync(dir, { recursive: true });

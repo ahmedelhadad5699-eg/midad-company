@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
-const S = { org: null, agents: [], latest: {}, runs: [], stats: null, cache: new Map() };
+const S = { org: null, agents: [], latest: {}, runs: [], stats: null, jobs: [], memory: { entries: [] }, cache: new Map() };
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const num = (n) => Number(n || 0).toLocaleString('en-US');
@@ -151,7 +151,12 @@ function viewOverview() {
     </section>` : ''}
 
     <section class="section">
-      <div class="section-head"><h2><span class="idx">03</span> الفرق</h2><p>اضغط على أي وكيل تشوف دوره وتعليماته الكاملة.</p></div>
+      <div class="section-head"><h2><span class="idx">03</span> المهام الدورية</h2><a class="btn sm ghost" href="#/jobs">كل المهام</a></div>
+      <div class="runs">${(S.jobs || []).map(jobCard).join('') || '<div class="empty">مفيش مهام معرّفة.</div>'}</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">04</span> الفرق</h2><p>اضغط على أي وكيل تشوف دوره وتعليماته الكاملة.</p></div>
       <div class="agents" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         ${S.org.teams.filter((t) => t.id !== 'tools').map((t) => {
           const list = S.agents.filter((a) => a.team === t.id);
@@ -165,7 +170,7 @@ function viewOverview() {
     </section>
 
     <section class="section">
-      <div class="section-head"><h2><span class="idx">04</span> آخر التشغيلات</h2><a class="btn sm ghost" href="#/runs">كل التشغيلات</a></div>
+      <div class="section-head"><h2><span class="idx">05</span> آخر التشغيلات</h2><a class="btn sm ghost" href="#/runs">كل التشغيلات</a></div>
       <div class="runs">${S.runs.slice(0, 4).map(runRow).join('') || '<div class="empty">لسه مفيش تشغيلات محفوظة.</div>'}</div>
     </section>
   </div>`;
@@ -302,6 +307,58 @@ function playRun() {
   nodes.forEach((n, i) => setTimeout(() => n.classList.add('lit'), 260 + i * per));
 }
 
+/* ---------- المهام الدورية ---------- */
+function jobCard(j) {
+  return `<div class="team" style="--hue:#E9B44C">
+    <div class="team-head">
+      <span class="team-name"><i></i>${esc(j.name)}</span>
+      <span class="team-count mono">${esc(j.cadence)}</span>
+      <span class="team-mission mono" style="font-size:11px;color:var(--dim-2)">${esc(j.cron)}</span>
+    </div>
+    <p style="font-size:13px;color:var(--txt-2);line-height:1.8;margin-bottom:12px">${esc(j.directive)}</p>
+    <div class="run-chips">
+      ${j.last ? `<a class="mini hue" style="--hue:#3DDC97" href="#/run/${j.last.id}">آخر تشغيل · ${esc(dateAr(j.last.at))}</a>` : '<span class="mini">لسه ما اشتغلتش</span>'}
+      <span class="mini">${num(j.count)} تشغيل</span>
+      <span class="mini mono">${esc(j.id)}</span>
+    </div>
+  </div>`;
+}
+
+function viewJobs() {
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:34px">
+      <div class="section-head"><h2><span class="idx">${num(S.jobs.length)}</span> المهام الدورية</h2><p>الشركة بتشتغل لوحدها على مواعيد: كل مهمة ليها أمر ثابت، بتتنفّذ في GitHub Actions، وبتسيب أثرها في التشغيلات والذاكرة.</p></div>
+      <div class="runs">${S.jobs.map(jobCard).join('') || '<div class="empty">مفيش مهام معرّفة.</div>'}</div>
+      <div class="section-head" style="margin-top:34px"><h2><span class="idx">?</span> إزاي بتتنفّذ</h2><p>جدولة GitHub Actions مجانية للمستودعات العامة. المهمة اليومية الساعة ٨ الصبح بتوقيت القاهرة، والبحث الساعة ٤ العصر، ورصد الأدوات كل اتنين.</p></div>
+    </section>
+  </div>`;
+}
+
+/* ---------- الذاكرة ---------- */
+function viewMemory() {
+  const mem = S.memory || { entries: [] };
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:34px">
+      <div class="section-head"><h2><span class="idx">${num(mem.entries.length)}</span> ذاكرة الشركة</h2><p>كل تشغيلة بتسيب قرار وبند مفتوح. التشغيلة الجديدة بتقرا اللي قبلها قبل ما توزّع الشغل، فالشركة بتبني مش بتبدأ من الصفر.</p></div>
+      ${mem.entries.length ? `<div class="runs">${mem.entries.map((e) => `
+        <div class="run-row" style="grid-template-columns:110px 1fr auto;cursor:default">
+          <span class="run-date">${esc(dateAr(e.at))}${e.job ? `<br><span class="mini" style="margin-top:6px;display:inline-block">${esc(e.job.name || e.job)}</span>` : ''}</span>
+          <span>
+            <span class="run-title">${esc(e.objective || e.directive)}</span>
+            ${(e.decisions || []).length ? `<span style="display:block;font-size:12.5px;color:var(--txt-2);margin-top:6px">القرار: ${esc((e.decisions || []).join(' · '))}</span>` : ''}
+            ${(e.open || []).length ? `<span style="display:block;font-size:12px;color:var(--dim);margin-top:4px">مفتوح: ${esc((e.open || []).join(' · '))}</span>` : ''}
+            <span class="run-chips" style="margin-top:8px">${(e.teams || []).map((t) => `<span class="mini">${esc(t)}</span>`).join('')}</span>
+          </span>
+          <a class="mini" href="#/run/${e.run}">التشغيلة ←</a>
+        </div>`).join('')}</div>`
+      : '<div class="empty">الذاكرة فاضية: أول تشغيلة بتكتب أول سطر فيها.</div>'}
+      ${mem.topics?.length ? `<div class="section-head" style="margin-top:34px"><h2><span class="idx">${num(mem.topics.length)}</span> مواضيع اتغطت</h2><p>المواضيع دي متسجلة عشان محدش يعيد نفس الزاوية.</p></div><div class="out-list">${mem.topics.slice(0, 24).map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    </section>
+  </div>`;
+}
+
 /* ---------- كيف بتشتغل ---------- */
 function viewHow() {
   view.innerHTML = `
@@ -391,6 +448,8 @@ async function route() {
   if (!h || seg === '') { setNav('overview'); viewOverview(); return; }
   if (seg === 'map' || seg === 'agent') { setNav('map'); viewMap(); if (seg === 'agent') openAgent(arg); return; }
   if (seg === 'runs') { setNav('runs'); viewRuns(); return; }
+  if (seg === 'jobs') { setNav('jobs'); viewJobs(); return; }
+  if (seg === 'memory') { setNav('memory'); viewMemory(); return; }
   if (seg === 'run') { setNav('runs'); await viewRun(arg); return; }
   if (seg === 'how') { setNav('how'); viewHow(); return; }
   setNav('overview'); viewOverview();
@@ -398,14 +457,17 @@ async function route() {
 
 (async function boot() {
   try {
-    const [org, agentsData, runs, stats] = await Promise.all([
+    const [org, agentsData, runs, stats, jobs, memory] = await Promise.all([
       getJSON('data/org.json'), getJSON('data/agents.json'), getJSON('data/runs/index.json'), getJSON('data/stats.json'),
+      getJSON('data/jobs.json').catch(() => []), getJSON('data/memory.json').catch(() => ({ entries: [] })),
     ]);
     S.org = org;
     S.latest = agentsData.latest || {};
     S.agents = agentsData.agents.map((a) => ({ ...a, runs_used: stats.per_agent.find((p) => p.agent === a.id)?.runs || 0 }));
     S.runs = runs;
     S.stats = stats;
+    S.jobs = jobs || [];
+    S.memory = memory || { entries: [] };
     $('#meta-runs').textContent = num(stats.runs);
     window.addEventListener('hashchange', route);
     await route();

@@ -1,0 +1,64 @@
+name: مهام دورية
+on:
+  schedule:
+    - cron: '0 6 * * *'    # خطة محتوى يومية — ٨ الصبح بتوقيت القاهرة
+    - cron: '0 14 * * *'   # بحث لقناة — ٤ العصر بتوقيت القاهرة
+    - cron: '0 6 * * 1'    # رصد أدوات — كل اتنين
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'معرّف المهمة (tools-scout / content-plan / channel-research)'
+        required: true
+        default: 'content-plan'
+        type: string
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: midad-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: تحديد المهمة
+        id: pick
+        run: |
+          if [ -n "${{ inputs.job }}" ]; then echo "job=${{ inputs.job }}" >> $GITHUB_OUTPUT; exit 0; fi
+          case "${{ github.event.schedule }}" in
+            "0 14 * * *") echo "job=channel-research" >> $GITHUB_OUTPUT ;;
+            "0 6 * * 1") echo "job=tools-scout" >> $GITHUB_OUTPUT ;;
+            *) echo "job=content-plan" >> $GITHUB_OUTPUT ;;
+          esac
+      - name: تشغيل المهمة
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROVIDER: github-models
+        run: node engine/orchestrator.mjs --job "${{ steps.pick.outputs.job }}" --max-steps 5
+      - name: حفظ التشغيلة والذاكرة
+        run: |
+          git config user.name "Midad Company"
+          git config user.email "midad@users.noreply.github.com"
+          git add runs company/memory
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير"
+          else
+            git commit -m "مهمة دورية: ${{ steps.pick.outputs.job }}"
+            git pull --rebase --autostash origin main
+            git push
+          fi
+      - name: تحديث اللوحة
+        if: always()
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches -d '{"ref":"main"}'
+      - name: ملخص
+        if: always()
+        run: |
+          latest=$(ls -1dt runs/*/ 2>/dev/null | head -1)
+          if [ -n "$latest" ] && [ -f "$latest/final.md" ]; then { echo "## التسليم"; echo; cat "$latest/final.md"; } >> "$GITHUB_STEP_SUMMARY"; fi
