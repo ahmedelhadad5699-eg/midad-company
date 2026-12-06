@@ -4,7 +4,7 @@
     "name_en": "Midad Company",
     "mark": "MD",
     "tagline": "شركة كاملة بتتوجّه بأمر واحد",
-    "subtitle": "23 وكيل في 8 فرق، ذاكرة بين التشغيلات، ومهام دورية بتشتغل لوحدها",
+    "subtitle": "27 وكيل في 10 فرق، ذاكرة بين التشغيلات، ومهام دورية بتشتغل لوحدها",
     "version": "2.0.0",
     "voice": "عربي مصري مهني، جمل قصيرة، مفيش كلام تحفيزي ولا وعود."
   },
@@ -64,6 +64,20 @@
       "order": 8,
       "hue": "#F97362",
       "mission": "رصد المصادر والأخبار وقت التشغيل، وتحويلها لخامة بحث حقيقية بدل التخمين."
+    },
+    {
+      "id": "edit",
+      "name_ar": "تحرير",
+      "order": 9,
+      "hue": "#C084FC",
+      "mission": "آخر بوابة قبل النشر: اللغة، والدقة، والأرقام."
+    },
+    {
+      "id": "automation",
+      "name_ar": "أتمتة",
+      "order": 10,
+      "hue": "#38BDF8",
+      "mission": "تشغيل المهام لوحدها، ومراقبة الشركة لما تغلط أو تقف."
     }
   ],
   "agents": [
@@ -365,10 +379,62 @@
       ],
       "prompt_file": "company/agents/lina.md",
       "temperature": 0.5
+    },
+    {
+      "id": "hend",
+      "name": "هند",
+      "team": "edit",
+      "role": "مراجعة لغوية وأسلوب",
+      "summary": "تمسك اللغة قبل النشر: لهجة، إيقاع، وتكرار.",
+      "outputs": [
+        "نسخة محرّرة",
+        "ملاحظات أسلوب"
+      ],
+      "prompt_file": "company/agents/hend.md",
+      "temperature": 0.3
+    },
+    {
+      "id": "fares",
+      "name": "فارس",
+      "team": "edit",
+      "role": "تدقيق الأرقام والمصادر",
+      "summary": "يتأكد إن كل رقم في الشغل له أصل، وكل ادعاء عنده دليل.",
+      "outputs": [
+        "تدقيق",
+        "قائمة تحقق"
+      ],
+      "prompt_file": "company/agents/fares.md",
+      "temperature": 0.2
+    },
+    {
+      "id": "nabil",
+      "name": "نبيل",
+      "team": "automation",
+      "role": "أتمتة المهام",
+      "summary": "يحوّل أي مهمة متكررة لجدولة تشتغل لوحدها.",
+      "outputs": [
+        "جدولة",
+        "خطة أتمتة"
+      ],
+      "prompt_file": "company/agents/nabil.md",
+      "temperature": 0.4
+    },
+    {
+      "id": "rodina",
+      "name": "رودينا",
+      "team": "automation",
+      "role": "مراقبة التشغيل",
+      "summary": "تراقب التشغيلات والذاكرة وتقول إيه اللي بيتكرر أو بيفشل.",
+      "outputs": [
+        "تقرير صحة",
+        "تنبيهات"
+      ],
+      "prompt_file": "company/agents/rodina.md",
+      "temperature": 0.3
     }
   ],
   "counts": {
-    "agents": 23,
-    "teams": 8
+    "agents": 27,
+    "teams": 10
   }
 }

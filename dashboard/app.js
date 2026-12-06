@@ -125,13 +125,27 @@ function viewOverview() {
     </section>
 
     <div class="stats">
-      ${statCard(num(st.agents), 'وكيل بشخصية ودور')}
-      ${statCard(num(st.teams), 'فرق متخصّصة')}
-      ${statCard(num(st.runs), 'تشغيلة محفوظة', true)}
+      ${statCard(num(st.agents), 'وكيل بشخصية ودور', true)}
+      ${statCard(num(st.teams), 'فرق متخصّصة', true)}
+      ${statCard(num((S.jobs || []).length), 'مهمة دورية مجدولة', true)}
+      ${statCard(num(st.runs), 'تشغيلة محفوظة')}
       ${statCard(num(st.calls), 'نداء نموذج')}
       ${statCard(num(st.words), 'كلمة مكتوبة')}
-      ${statCard(avg ? secs(avg) : '—', 'متوسط التشغيلة')}
     </div>
+
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">النمو</span> حجم الشركة</h2><p>كل فريق بعدد وكلائه. الشركة كبرت من ١٨ وكيل في ٦ فرق لـ ${num(st.agents)} وكيل في ${num(st.teams)} فرق.</p></div>
+      <div class="growth">
+        ${S.org.teams.map((t) => {
+          const n = S.agents.filter((a) => a.team === t.id).length;
+          return `<div class="grow-row" style="--hue:${t.hue}">
+            <span class="grow-name">${esc(t.name_ar)}</span>
+            <span class="grow-bar"><i style="width:${(n / 6) * 100}%"></i></span>
+            <span class="grow-n mono">${num(n)}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>
 
     <section class="section">
       <div class="section-head"><h2><span class="idx">01</span> مسار التوجيه</h2><p>ثلاث مراحل ثابتة في كل تشغيلة، من الأمر الواحد للتسليم الواحد.</p></div>
