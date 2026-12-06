@@ -1,0 +1,411 @@
+{
+  "id": "2026-12-06T2122-nvfi",
+  "directive": "عايز الشركة تدور على أدوات مفتوحة المصدر على جيت هاب تنفعنا في الصوت العربي وتوليد الصور، وتقولي أنهي واحدة نعتمدها وإزاي نركبها عندنا من غير أي فلوس.",
+  "objective": "العثور على أدوات مفتوحة المصدر للصوت العربي وتوليد الصور، تقييمها واختيار الأنسب، ووضع خطة تركيب واختبار دون تكلفة.",
+  "audience": "صاحب الشركة وفريقا التقنية والأدوات",
+  "started_at": "2026-12-06T19:18:16.065Z",
+  "finished_at": "2026-12-06T19:22:59.448Z",
+  "duration_s": 284,
+  "provider": "pollinations",
+  "provider_planned": "github-models",
+  "provider_actual": "pollinations",
+  "model": "openai/gpt-4o-mini",
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "tool_search": {
+    "query": "Arabic speech synthesis image generation",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503292,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3282,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "msitarzewski/agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "stars": 173378,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 298,
+        "archived": false,
+        "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98882,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 6397,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      },
+      {
+        "full_name": "THU-MAIC/OpenMAIC",
+        "url": "https://github.com/THU-MAIC/OpenMAIC",
+        "stars": 45872,
+        "language": "TypeScript",
+        "license": "MIT",
+        "updated_at": "2026-12-06",
+        "open_issues": 60,
+        "archived": false,
+        "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click"
+      },
+      {
+        "full_name": "OpenBMB/VoxCPM",
+        "url": "https://github.com/OpenBMB/VoxCPM",
+        "stars": 43690,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "updated_at": "2026-11-09",
+        "open_issues": 190,
+        "archived": false,
+        "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+      },
+      {
+        "full_name": "DrewThomasson/ebook2audiobook",
+        "url": "https://github.com/DrewThomasson/ebook2audiobook",
+        "stars": 20773,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "updated_at": "2026-12-05",
+        "open_issues": 1,
+        "archived": false,
+        "description": "Generate audiobooks from e-books, 50+ TTS engines with voice cloning and 1696 languages!"
+      },
+      {
+        "full_name": "keon/awesome-nlp",
+        "url": "https://github.com/keon/awesome-nlp",
+        "stars": 19202,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-04",
+        "open_issues": 15,
+        "archived": false,
+        "description": ":book: A curated list of resources dedicated to Natural Language Processing (NLP)"
+      },
+      {
+        "full_name": "duixcom/Duix-Avatar",
+        "url": "https://github.com/duixcom/Duix-Avatar",
+        "stars": 16580,
+        "language": "C",
+        "license": "NOASSERTION",
+        "updated_at": "2026-04-21",
+        "open_issues": 426,
+        "archived": false,
+        "description": "🚀 Truly open-source AI avatar(digital human) toolkit for offline video generation and digital human cloning."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "استكشاف المستودعات",
+      "task": "ابحث في جيت هاب عن مستودعات مفتوحة المصدر للصوت العربي وتوليد الصور، وقدّم قائمة مرشحين ومعايير البحث.",
+      "why": "تحديد الخيارات المتاحة قبل تقييمها.",
+      "depends_on": [],
+      "output": "## كلمات البحث\n`Arabic speech synthesis image generation`\n\n## المرشّحين\n*تنبيه: النتائج المتاحة لا تكفي لتحديد أدوات متخصصة ومناسبة لكلٍّ من الصوت العربي وتوليد الصور أو لاختيار أداة نعتمدها.*\n\n- [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) — 43,690 نجمة، آخر تحديث 2026-11-09، رخصة Apache-2.0؛ وصفه يذكر توليد كلام متعدد اللغات، لكن البيانات لا تؤكد دعم العربية تحديدًا.\n- [DrewThomasson/ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook) — 20,773 نجمة، آخر تحديث 2026-12-05، رخصة Apache-2.0؛ وصفه يذكر دعم 1696 لغة عبر محركات تحويل النص لكلام، لكن البيانات لا تؤكد دعم العربية تحديدًا.\n\n## اللي استبعدته وليه\n- [public-apis/public-apis](https://github.com/public-apis/public-apis) — قائمة واجهات برمجية عامة، مش أداة صوت عربي أو توليد صور؛ رخصة MIT، 503,292 نجمة، آخر تحديث 2026-12-05.\n- [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) — مجموعة وكلاء ذكاء اصطناعي، والوصف ما يحددش أداة للصوت العربي أو توليد الصور؛ رخصة MIT، 173,378 نجمة، آخر تحديث 2026-12-03.\n- [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) — قائمة بخوادم MCP، مش أداة مباشرة للصوت العربي أو توليد الصور؛ رخصة MIT، 98,882 نجمة، آخر تحديث 2026-12-03.\n- [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) — فصل تفاعلي متعدد الوكلاء، والوصف ما يذكرش دعم المطلوب؛ رخصة MIT، 45,872 نجمة، آخر تحديث 2026-12-06.\n- [keon/awesome-nlp](https://github.com/keon/awesome-nlp) — قائمة موارد معالجة لغة طبيعية، مش أداة مباشرة للصوت أو الصور؛ رخصة CC0-1.0، 19,202 نجمة، آخر تحديث 2026-12-04.\n- [duixcom/Duix-Avatar](https://github.com/duixcom/Duix-Avatar) — أداة لإنشاء أفاتارات وفيديوهات، مش موصوفة كأداة لتوليد الصور؛ الرخصة NOASSERTION، 16,580 نجمة، آخر تحديث 2026-04-21.",
+      "usage": {
+        "in": 1031,
+        "out": 628
+      },
+      "ms": 47676,
+      "tool_data": {
+        "query": "Arabic speech synthesis image generation",
+        "repos": [
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503292,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3282,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173378,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 298,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98882,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 6397,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "THU-MAIC/OpenMAIC",
+            "url": "https://github.com/THU-MAIC/OpenMAIC",
+            "stars": 45872,
+            "language": "TypeScript",
+            "license": "MIT",
+            "updated_at": "2026-12-06",
+            "open_issues": 60,
+            "archived": false,
+            "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click"
+          },
+          {
+            "full_name": "OpenBMB/VoxCPM",
+            "url": "https://github.com/OpenBMB/VoxCPM",
+            "stars": 43690,
+            "language": "Python",
+            "license": "Apache-2.0",
+            "updated_at": "2026-11-09",
+            "open_issues": 190,
+            "archived": false,
+            "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+          },
+          {
+            "full_name": "DrewThomasson/ebook2audiobook",
+            "url": "https://github.com/DrewThomasson/ebook2audiobook",
+            "stars": 20773,
+            "language": "Python",
+            "license": "Apache-2.0",
+            "updated_at": "2026-12-05",
+            "open_issues": 1,
+            "archived": false,
+            "description": "Generate audiobooks from e-books, 50+ TTS engines with voice cloning and 1696 languages!"
+          },
+          {
+            "full_name": "keon/awesome-nlp",
+            "url": "https://github.com/keon/awesome-nlp",
+            "stars": 19202,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-04",
+            "open_issues": 15,
+            "archived": false,
+            "description": ":book: A curated list of resources dedicated to Natural Language Processing (NLP)"
+          },
+          {
+            "full_name": "duixcom/Duix-Avatar",
+            "url": "https://github.com/duixcom/Duix-Avatar",
+            "stars": 16580,
+            "language": "C",
+            "license": "NOASSERTION",
+            "updated_at": "2026-04-21",
+            "open_issues": 426,
+            "archived": false,
+            "description": "🚀 Truly open-source AI avatar(digital human) toolkit for offline video generation and digital human cloning."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "agent": "yassin",
+      "name": "ياسين",
+      "team": "research",
+      "team_name": "بحث",
+      "role": "بحث ومصادر",
+      "task": "تحقق من تراخيص المرشحين ومتطلباتهم ودعمهم للعربية، ووثّق المصادر والقيود والتكاليف التشغيلية المحتملة.",
+      "why": "توفير أدلة موثوقة تساعد على مقارنة الخيارات دون إغفال التكاليف.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "## المؤكد\n- المعلومات اللي وصلت عن المرشّحين بتقول إن **VoxCPM** رخصته Apache-2.0، ووصفه يشير لتوليد كلام متعدد اللغات؛ لكن ده **مش إثبات لدعم العربية**. المصدر المذكور هو [مستودع VoxCPM على GitHub](https://github.com/OpenBMB/VoxCPM).\n- المعلومات اللي وصلت عن **ebook2audiobook** بتقول إن رخصته Apache-2.0، وإنه يستخدم محركات تحويل النص لكلام، مع ادعاء دعم 1696 لغة؛ لكن ده **مش إثبات إن العربية مدعومة أو إن النطق العربي جودته مناسبة**. المصدر المذكور هو [مستودع ebook2audiobook على GitHub](https://github.com/DrewThomasson/ebook2audiobook).\n- **مفيش مرشّح لتوليد الصور** ضمن القائمة اللي وصلت.\n- أرقام النجوم وتواريخ آخر تحديث الواردة في ملاحظات الزميل ما اتوثّقش تاريخ رصدها، وما ينفعش اعتمادها كحقائق حالية أو كدليل على الجودة.\n\n## المتوقع\n- ممكن تشغيل أداة مرخّصة Apache-2.0 من غير رسوم ترخيص، **لو التزمنا بشروط الرخصة**؛ لكن ده ما يعنيش إن التشغيل بلا تكلفة.\n- من المتوقع وجود تكلفة تشغيلية للصوت أو الصور عند استخدام أجهزة حوسبة مناسبة، خصوصًا GPU، أو وقت إعداد وصيانة واختبار. ما وصلش تقدير موثّق للتكلفة أو لمتطلبات العتاد.\n- ممكن تكون العربية متاحة في محرك أو نموذج تابع للأداة، لكن لازم التحقق من دعم **العربية الفصحى واللهجات المطلوبة** ومن جودة النطق والصوت قبل الاختيار.\n\n## مش معروف\n- دعم العربية الفعلي وجودتها في VoxCPM وebook2audiobook، بما يشمل اللهجات، التشكيل، الأرقام، والأسماء.\n- متطلبات التشغيل الدقيقة لكل مرشّح، مثل نظام التشغيل والذاكرة ووجود GPU، وأي تكاليف للتنزيل والتخزين والكهرباء.\n- تراخيص النماذج والأوزان والبيانات والمحركات التابعة؛ رخصة المستودع وحدها لا تثبت إن كل مكوّناته لها الرخصة نفسها أو تسمح بالاستخدام التجاري.\n- الأدوات المناسبة لتوليد الصور، ورخصها، ومتطلبات تشغيلها ودعمها للكتابة العربية داخل الصور.\n- ما إذا كان فيه رسوم أو شروط إضافية تخص نماذج أو خدمات خارجية يعتمد عليها أي مرشّح.\n\n## إيه اللي لازم يتأكد قبل النشر\n- مراجعة ملفات `LICENSE` و`NOTICE` وشروط النماذج والأوزان والبيانات والمحركات في كل مستودع، وتوثيق السماح بالاستخدام التجاري والتعديل والتوزيع.\n- اختبار النص العربي فعليًا على عينات ممثلة للفصحى واللهجات المطلوبة، وتقييم النطق والوضوح والتشكيل وزمن التوليد؛ وعدم اعتبار عبارة «متعدد اللغات» إثباتًا كافيًا.\n- البحث عن مرشّحين لتوليد الصور والتحقق من دعمهم، ورخصة كل جزء، ومتطلبات التشغيل، واختبار قدراتهم بالعربية.\n- قياس متطلبات التشغيل والتكلفة على بيئة الشركة، بما يشمل العتاد والكهرباء والتخزين والصيانة؛ لذلك لا يمكن تأكيد وعد «من غير أي فلوس» بالمعلومات الحالية.",
+      "usage": {
+        "in": 1023,
+        "out": 754
+      },
+      "ms": 46152,
+      "tool_data": null
+    },
+    {
+      "id": "s3",
+      "agent": "doaa",
+      "name": "دعاء",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "تقييم الأدوات",
+      "task": "قيّم المرشحين للصوت العربي وتوليد الصور من حيث الجودة وسهولة الاستخدام والترخيص ومتطلبات التشغيل، ثم أوصِ بما يُعتمد.",
+      "why": "تحويل نتائج البحث والتحقق إلى قرار اعتماد واضح.",
+      "depends_on": [
+        "s1",
+        "s2"
+      ],
+      "output": "| الأداة | الرخصة | آخر تحديث | التكلفة | الحكم |\n|---|---|---|---|---|\n| public-apis/public-apis | MIT | 2026-12-05 | لا توجد رسوم مفتاح مؤكدة؛ قائمة واجهات وليست أداة توليد | استبعاد: مش أداة مباشرة للصوت أو الصور؛ 503,292 نجمة و3,282 مشكلة لا تثبت الملاءمة |\n| msitarzewski/agency-agents | MIT | 2026-12-03 | لا توجد رسوم مفتاح مؤكدة؛ لا يثبت الوصف وظيفة مطلوبة | استبعاد: مجموعة وكلاء، مش أداة مباشرة؛ 173,378 نجمة و298 مشكلة |\n| punkpeye/awesome-mcp-servers | MIT | 2026-12-03 | لا توجد رسوم مفتاح مؤكدة؛ قائمة خوادم وليست أداة توليد | استبعاد: مش أداة مباشرة؛ 98,882 نجمة و6,397 مشكلة |\n| THU-MAIC/OpenMAIC | MIT | 2026-12-06 | لا توجد رسوم مفتاح مؤكدة؛ متطلبات التشغيل غير معروفة | استبعاد: وصفه فصل تفاعلي، ولا يثبت دعم الصوت العربي أو توليد الصور؛ 45,872 نجمة و60 مشكلة |\n| OpenBMB/VoxCPM | Apache-2.0 | 2026-11-09 | لا يوجد مفتاح مدفوع مؤكد؛ تكلفة التشغيل والعتاد غير معروفة | مرشّح للصوت فقط: الوصف يذكر توليد كلام متعدد اللغات، لكنه لا يثبت دعم العربية أو جودتها؛ 43,690 نجمة و190 مشكلة |\n| DrewThomasson/ebook2audiobook | Apache-2.0 | 2026-12-05 | لا يوجد مفتاح مدفوع مؤكد؛ تكلفة المحركات والعتاد غير معروفة | مرشّح للصوت فقط: الوصف يذكر 1,696 لغة ومحركات متعددة، لكن دعم العربية وجودتها غير مثبتين؛ 20,773 نجمة ومشكلة واحدة |\n| keon/awesome-nlp | CC0-1.0 | 2026-12-04 | لا توجد رسوم مفتاح مؤكدة؛ قائمة موارد وليست أداة تشغيل | استبعاد: مش أداة مباشرة للصوت أو الصور؛ 19,202 نجمة و15 مشكلة |\n| duixcom/Duix-Avatar | NOASSERTION — غير واضحة | 2026-04-21 | لا توجد رسوم مفتاح مؤكدة؛ متطلبات التشغيل غير معروفة | رفض: الرخصة غير واضحة، والوصف يخص أفاتارات وفيديو لا توليد صور؛ 16,580 نجمة و426 مشكلة |\n\n**القرار**\n- public-apis/public-apis — رفض.\n- msitarzewski/agency-agents — رفض.\n- punkpeye/awesome-mcp-servers — رفض.\n- THU-MAIC/OpenMAIC — رفض.\n- OpenBMB/VoxCPM — اعتماد بشرط.\n- DrewThomasson/ebook2audiobook — اعتماد بشرط.\n- keon/awesome-nlp — رفض.\n- duixcom/Duix-Avatar — رفض.\n\n**الشرط**\n- VoxCPM: قبل الاستخدام، إثبات دعم العربية واختبار الفصحى واللهجات المطلوبة وجودة النطق، ومراجعة تراخيص الأوزان والمكونات، والتحقق من التشغيل دون مفتاح مدفوع وقياس كلفته التشغيلية.\n- ebook2audiobook: قبل الاستخدام، إثبات أن محركًا متاحًا يدعم العربية وجودة نطقه، ومراجعة ترخيص المحرك والنماذج والأوزان، والتأكد من عدم الحاجة لمفتاح مدفوع وقياس كلفة التشغيل.\n- بقية الأدوات: لا تعتمد؛ نتائج القائمة لا تقدم أداة مثبتة لتوليد الصور. يلزم مرشح من القائمة يثبت وظيفة توليد الصور وترخيصها ومتطلبات تشغيلها، واختباره دون مفاتيح مدفوعة قبل التوصية. tulip\n- لا يمكن وضع خطة تركيب مجانية مؤكدة لأي مرشح من البيانات المتاحة؛ متطلبات التشغيل والتكاليف غير موثقة، والترخيص المفتوح وحده لا يثبت أن التشغيل بلا تكلفة. ક્ષ| الأداة | الرخصة | آخر تحديث | التكلفة | الحكم |\n|---|---|---|---|---|\n| public-apis/public-apis | MIT | 2026-12-05 | لا توجد رسوم مفتاح مذكورة؛ قائمة واجهات وليست أداة توليد | استبعاد: مش أداة مباشرة للصوت أو الصور؛ 503,292 نجمة و3,282 مشكلة لا يثبتوا الملاءمة |\n| msitarzewski/agency-agents | MIT | 2026-12-03 | لا توجد رسوم مفتاح مذكورة؛ الوظيفة المطلوبة غير مثبتة | استبعاد: مجموعة وكلاء، مش أداة مباشرة؛ 173,378 نجمة و298 مشكلة |\n| punkpeye/awesome-mcp-servers | MIT | 2026-12-03 | لا توجد رسوم مفتاح مذكورة؛ قائمة خوادم وليست أداة توليد | استبعاد: مش أداة مباشرة؛ 98,882 نجمة و6,397 مشكلة |\n| THU-MAIC/OpenMAIC | MIT | 2026-12-06 | متطلبات التشغيل والتكلفة غير معروفة | استبعاد: وصفه فصل تفاعلي، ومش بيثبت دعم الصوت العربي أو توليد الصور؛ 45,872 نجمة و60 مشكلة |\n| OpenBMB/VoxCPM | Apache-2.0 | 2026-11-09 | لا يوجد مفتاح مدفوع مذكور؛ تكلفة التشغيل والعتاد غير معروفة | مرشّح للصوت فقط: الوصف يذكر كلامًا متعدد اللغات، لكن دعم العربية وجودتها غير مثبتين؛ 43,690 نجمة و190 مشكلة |\n| DrewThomasson/ebook2audiobook | Apache-2.0 | 2026-12-05 | لا يوجد مفتاح مدفوع مذكور؛ تكلفة المحركات والعتاد غير معروفة | مرشّح للصوت فقط: الوصف يذكر 1,696 لغة، لكن دعم العربية وجودة النطق غير مثبتين؛ 20,773 نجمة ومشكلة واحدة |\n| keon/awesome-nlp | CC0-1.0 | 2026-12-04 | لا توجد رسوم مفتاح مذكورة؛ قائمة موارد وليست أداة تشغيل | استبعاد: مش أداة مباشرة للصوت أو الصور؛ 19,202 نجمة و15 مشكلة |\n| duixcom/Duix-Avatar | NOASSERTION — غير واضحة | 2026-04-21 | متطلبات التشغيل والتكلفة غير معروفة | رفض: الرخصة غير واضحة، والوصف يخص الأفاتارات والفيديو مش توليد الصور؛ 16,580 نجمة و426 مشكلة |\n\n**القرار**\n- public",
+      "usage": {
+        "in": 2385,
+        "out": 1500
+      },
+      "ms": 48693,
+      "tool_data": {
+        "query": "Arabic speech synthesis image generation",
+        "repos": [
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503292,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3282,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173378,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 298,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98882,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 6397,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "THU-MAIC/OpenMAIC",
+            "url": "https://github.com/THU-MAIC/OpenMAIC",
+            "stars": 45872,
+            "language": "TypeScript",
+            "license": "MIT",
+            "updated_at": "2026-12-06",
+            "open_issues": 60,
+            "archived": false,
+            "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click"
+          },
+          {
+            "full_name": "OpenBMB/VoxCPM",
+            "url": "https://github.com/OpenBMB/VoxCPM",
+            "stars": 43690,
+            "language": "Python",
+            "license": "Apache-2.0",
+            "updated_at": "2026-11-09",
+            "open_issues": 190,
+            "archived": false,
+            "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+          },
+          {
+            "full_name": "DrewThomasson/ebook2audiobook",
+            "url": "https://github.com/DrewThomasson/ebook2audiobook",
+            "stars": 20773,
+            "language": "Python",
+            "license": "Apache-2.0",
+            "updated_at": "2026-12-05",
+            "open_issues": 1,
+            "archived": false,
+            "description": "Generate audiobooks from e-books, 50+ TTS engines with voice cloning and 1696 languages!"
+          },
+          {
+            "full_name": "keon/awesome-nlp",
+            "url": "https://github.com/keon/awesome-nlp",
+            "stars": 19202,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-04",
+            "open_issues": 15,
+            "archived": false,
+            "description": ":book: A curated list of resources dedicated to Natural Language Processing (NLP)"
+          },
+          {
+            "full_name": "duixcom/Duix-Avatar",
+            "url": "https://github.com/duixcom/Duix-Avatar",
+            "stars": 16580,
+            "language": "C",
+            "license": "NOASSERTION",
+            "updated_at": "2026-04-21",
+            "open_issues": 426,
+            "archived": false,
+            "description": "🚀 Truly open-source AI avatar(digital human) toolkit for offline video generation and digital human cloning."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "agent": "hazem",
+      "name": "حازم",
+      "team": "tech",
+      "team_name": "تقنية",
+      "role": "تطوير وبرمجة",
+      "task": "ضع خطة لتركيب الخيارات الموصى بها واختبارها في بيئة الشركة باستخدام البرمجيات والموارد المتاحة بلا شراء تراخيص أو خدمات مدفوعة.",
+      "why": "تحويل قرار الاعتماد إلى خطوات تنفيذ واختبار عملية.",
+      "depends_on": [
+        "s3"
+      ],
+      "output": "**الحل في سطر:** نعمل تجربة مجانية ومعزولة لـVoxCPM وebook2audiobook للصوت، ونختار نموذجًا مفتوح المصدر لتوليد الصور بعد التحقق من بياناته ورخصته؛ لا اعتماد إنتاجي قبل اجتياز بوابات الاختبار.\n\n**الخطوات**\n1. جهّزوا جهازًا متاحًا بالشركة وبيئة اختبار معزولة، وسجّلوا نظام التشغيل والمعالج والذاكرة وكرت الشاشة إن وُجد. استخدموا الموارد الحالية فقط؛ لو الأداة مش هتشتغل عليها، أوقفوا التجربة بدل شراء عتاد أو خدمة.\n2. نزّلوا VoxCPM وebook2audiobook من مستودعيهما الرسميين، وثبّتوا المتطلبات المذكورة في تعليمات كل مستودع داخل بيئة منفصلة. راجعوا رخصة البرنامج والأوزان والنماذج والمحركات، وتأكدوا إن التثبيت والتشغيل ما بيطلبوش مفتاحًا مدفوعًا.\n3. اختبروا الصوت بنصوص عربية فصحى ومن اللهجات المطلوبة، مع تسجيل وضوح النطق، جودة الصوت، زمن التوليد، استهلاك الموارد، وأي أخطاء. اعتبروا دعم العربية غير مثبت لحد ما النتائج تؤكده؛ لو الأداة ما نجحتش أو احتاجت خدمة مدفوعة، ارفضوها.\n4. لاستكشاف توليد الصور، اختاروا مستودعًا ونموذجًا مناسبين بعد التحقق من رخصة الكود والأوزان ومتطلبات التشغيل، ثم ثبّتوهما محليًا بنفس شروط المجانية. اختبروا أوصافًا متنوعة وسجّلوا جودة النتائج وزمن التوليد واستهلاك الموارد؛ ما وصلناش اسم أداة صور موصى بها في التقييم المرفق، لذلك الاختيار النهائي لسه مطلوب.\n5. اعتمدوا الأداة فقط لو نجحت الاختبارات، وكانت كل مكوناتها مرخّصة للاستخدام المقصود، وتعمل بموارد الشركة دون دفع. وثّقوا خطوات التثبيت والنتائج، وبعدها انقلوا الناجح فقط لبيئة الشركة وفق إجراءاتها.\n\n**الملفات**\n- إضافة `docs/ai-tools-pilot.md`: المتطلبات، تعليمات التثبيت، النصوص والأوصاف المستخدمة، النتائج، والتراخيص.\n- إضافة `docs/ai-tools-decision.md`: قرار القبول أو الرفض لكل أداة وأسباب القرار.\n- مفيش تغييرات على ملفات التطبيق في مرحلة التجربة.\n\n**إزاي نختبر**\n- تثبيت وتشغيل كل أداة من مستودعها الرسمي على الجهاز المتاح، من غير إدخال بيانات دفع أو مفاتيح لخدمات مدفوعة.\n- توليد عينات صوت من نصوص عربية فصحى ولهجية، وعينات صور من أوصاف متفق عليها، ومراجعتها وتسجيل زمنها واستهلاك الموارد.\n- التحقق من رخصة كل مكوّن، بما فيه الأوزان والمحركات؛ أي رخصة غير واضحة أو نتيجة غير مقبولة تعني عدم الاعتماد.\n- إعادة التجربة من التعليمات المكتوبة للتأكد إن عضوًا تاني من الفريق يقدر يكررها.\n\n**المخاطر:** دعم العربية وجودة النطق في الأدوات المذكورة غير مثبتين؛ رخصة الأوزان والمكونات قد تختلف عن رخصة المستودع؛ توافق الجهاز والذاكرة غير معروف؛ مفيش اختيار محدد لتوليد الصور ضمن التقييم المرفق.",
+      "usage": {
+        "in": 1210,
+        "out": 754
+      },
+      "ms": 43454,
+      "tool_data": null
+    },
+    {
+      "id": "s5",
+      "agent": "salma",
+      "name": "سلمى",
+      "team": "tech",
+      "team_name": "تقنية",
+      "role": "جودة ومراجعة",
+      "task": "راجع التوصية وخطة التركيب، وتحقق من توافقهما مع شرط عدم الدفع، واكتب قائمة بالمخاطر والعيوب ومعايير قبول الاختبار.",
+      "why": "ضمان وضوح القرار والخطة وقابليتهما للتنفيذ قبل التسليم.",
+      "depends_on": [
+        "s4"
+      ],
+      "output": "## **الحكم: جاهز بتعديلات**\n\nالتوصية تصلح كخطة تجربة أولية، لكنها لا تحقق هدف اختيار الأدوات وتحديد طريقة تركيب قابلة للتنفيذ بالكامل: أداة الصور غير محددة، ولا توجد نتائج مصادر موثقة أو عتاد معلوم. لذلك لا يمكن اعتماد أداة للإنتاج أو الجزم إن التركيب هيتم دون تكلفة قبل استكمال البنود دي.\n\n## **العيوب**\n\n1. **لا يوجد اختيار لأداة توليد الصور.** الدليل: «ما وصلناش اسم أداة صور موصى بها في التقييم المرفق، لذلك الاختيار النهائي لسه مطلوب». ده يترك جزءًا أساسيًا من طلب صاحب الشركة بلا توصية.\n   - **التعديل المطلوب:** اختاروا مستودعًا ونموذجًا محددين، وأرفقوا المصدر والرخصة ومتطلبات التشغيل وسبب تفضيلهما على البدائل قبل اعتماد الخطة.\n\n2. **اختيار أدوات الصوت مبدئي وليس قرار اعتماد.** الدليل: التوصية تسمي VoxCPM وebook2audiobook للتجربة، لكنها تقول: «لا اعتماد إنتاجي قبل اجتياز بوابات الاختبار»، كما أن دعم العربية «غير مثبت».\n   - **التعديل المطلوب:** وضّحوا أن الأداتين مرشحتان للاختبار فقط، وحددوا نتيجة الاختبار المطلوبة لكل منهما قبل اختيار أداة واحدة أو رفضهما.\n\n3. **شرط «من غير أي فلوس» غير مثبت لكل مكوّن.** الدليل: الخطة تطلب «راجعوا رخصة البرنامج والأوزان والنماذج والمحركات»، لكنها لا تعرض نتائج الفحص أو أسماء المكونات ورخصها. عدم طلب مفتاح مدفوع وحده لا يثبت أن كل المكونات مجانية للاستخدام المقصود.\n   - **التعديل المطلوب:** أرفقوا قائمة بالمكونات الفعلية ورخصها، وتكاليفها أو قيودها، وتأكدوا من احتساب أي تنزيل أو تخزين أو تشغيل خارجي أو خدمة لازمة؛ ارفضوا أي اعتماد يتطلب دفعًا.\n\n4. **خطوات التركيب غير قابلة للتكرار بعد.** الدليل: «ثبّتوا المتطلبات المذكورة في تعليمات كل مستودع» من غير إصدارات محددة أو أوامر تثبيت أو مواصفات جهاز؛ والجهاز نفسه لم يُحدد بعد.\n   - **التعديل المطلوب:** سجّلوا نظام التشغيل والعتاد، وإصدارات الأدوات والمتطلبات، وأوامر التثبيت والتشغيل، وأي تنزيلات لازمة في `docs/ai-tools-pilot.md`، ثم اختبروا تكرارها على جهاز الشركة المتاح.\n\n5. **معايير قبول الاختبار وصفية وليست محددة رقميًا.** الدليل: الخطة تطلب تسجيل «وضوح النطق، جودة الصوت، زمن التوليد، استهلاك الموارد» و«جودة النتائج» من غير حدود نجاح أو حجم عينة.\n   - **التعديل المطلوب:** اتفقوا قبل الاختبار على نصوص وأوصاف تمثيلية، ومقياس مراجعة واضح، وحدود مقبولة للزمن واستهلاك الموارد، وعدد عينات، ونتيجة موثقة لكل معيار. لا تعتمدوا أداة لا تحقق الحدود على العتاد المتاح.\n\n6. **المصادر ونتائج التقييم غير ظاهرة في المادة المقدمة.** الدليل: الملخص يذكر عناوين أقسام باسم وحيد «كلمات البحث»، وياسين «المؤكد»، ودعاء جدولًا بعناوين أعمدة فقط، من غير روابط أو نتائج فعلية.\n   - **التعديل المطلوب:** أضيفوا روابط المستودعات والمصادر ونتائج فحص الرخص والتحديثات والتكلفة لكل مرشح إلى ملف القرار، حتى يمكن مراجعة التوصية والتحقق منها.\n\n## **اللي عدّى**\n\n- الخطة تشترط استخدام موارد الشركة الحالية، وتوقف التجربة بدل شراء عتاد أو خدمة.\n- الخطة تفصل بيئة التجربة وتطلب مراجعة رخص الأوزان والمحركات، لا رخصة المستودع وحدها.\n- توجد بوابات رفض واضحة عند فشل الاختبار أو طلب خدمة مدفوعة أو غموض الرخصة، مع توثيق وإعادة تجربة من عضو آخر.",
+      "usage": {
+        "in": 1183,
+        "out": 923
+      },
+      "ms": 49882,
+      "tool_data": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- مفيش أداة تتعتمد للإنتاج حاليًا؛ الأدلة المتاحة ما بتثبتش دعم العربية وجودتها في أدوات الصوت، ولا بتحدد أداة لتوليد الصور.\n- نبدأ تجربة محلية معزولة لـVoxCPM وebook2audiobook كمرشّحين للصوت فقط، من غير شراء عتاد أو تشغيل خدمات مدفوعة.\n- ما نعتمدش أي أداة قبل مراجعة رخصة كل مكوّن، واختبارها على جهاز الشركة، وتوثيق نتيجة واضحة.\n- أداة توليد الصور لسه مش متحددة؛ لازم البحث عنها وتقييمها قبل ما نقدر نوصي بيها.\n\n## اللي هيتعمل النهاردة\n1. **حازم — التقنية:** يسجل نظام التشغيل ومواصفات الجهاز المتاح، ويحدد إذا كان مناسبًا للتجربة باستخدام الموارد الحالية فقط.\n2. **باسم — أدوات:** يوسّع البحث عن مستودعات توليد صور، ويرسل خيارات محددة مع روابطها ورخص الكود والأوزان ومتطلبات التشغيل.\n3. **ياسين — البحث:** يتحقق من دعم العربية الفعلي ورخص الأوزان والمحركات في VoxCPM وebook2audiobook؛ أي معلومة غير مؤكدة يوضحها.\n4. **حازم — التقنية:** يجهز تجربة معزولة للصوت، ويوثق الإصدارات وأوامر التثبيت والتشغيل والعينات والنتائج في `docs/ai-tools-pilot.md`.\n5. **سلمى — الجودة:** تحدد قبل الاختبار عينات عربية ممثلة ومعايير قبول موثقة، وتراجع إمكانية إعادة التجربة من عضو تاني.\n\n## الأرقام\n- **1,696 لغة**: ادعاء موصوف لـebook2audiobook؛ مش إثبات لدعم العربية.\n- **43,690 نجمة** لـVoxCPM و**20,773 نجمة** لـebook2audiobook: الأرقام وردت في ملاحظات الفريق، لكن تاريخ رصدها مش موثّق.\n- مفيش رقم مؤكد لمتطلبات الجهاز أو تكلفة التشغيل، ومفيش قياسات جودة أو زمن توليد.\n- مفيش رقم مؤكد لعدد أدوات الصور المناسبة أو تكلفة تشغيلها.\n\n## الخطر الأول\nمافيش إثبات إن أدوات الصوت بتنطق العربية بالجودة المطلوبة، ومافيش أداة صور محددة أو رخص مكونات متحققة.  \nوبالتالي ما نقدرش نضمن تشغيل الحل من غير أي تكلفة قبل الاختبار على جهاز الشركة.\n\n## الخطوة الجاية\nبعد التحقق من العتاد والرخص والخيارات، نختبر الأدوات محليًا ونرفع قرارًا موثقًا بالقبول أو الرفض لكل أداة."
+  },
+  "stats": {
+    "calls": 7,
+    "tokens_in": 11973,
+    "tokens_out": 5559,
+    "agents": 5,
+    "teams": 3,
+    "words": 2346
+  },
+  "headline": "- مفيش أداة تتعتمد للإنتاج حاليًا؛ الأدلة المتاحة ما بتثبتش دعم العربية وجودتها في أدوات الصوت، ولا بتحدد أداة لتوليد الصور."
+}
