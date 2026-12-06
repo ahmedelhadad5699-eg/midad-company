@@ -50,14 +50,15 @@ async function attempt(p, opts) {
   if (p === 'echo') return { ...(await echo(body)), provider: p };
 
   let lastErr;
-  for (let n = 1; n <= 3; n++) {
+  const tries = p === 'pollinations' ? 4 : 3;
+  for (let n = 1; n <= tries; n++) {
     try {
       const res = p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
       return { ...res, provider: p };
     } catch (err) {
       lastErr = err;
       const retriable = err.status === 429 || (err.status >= 500 && err.status < 600) || err.status === undefined;
-      if (!retriable || n === 3) break;
+      if (!retriable || n === tries) break;
       const wait = err.retryAfter ? err.retryAfter * 1000 : n === 1 ? 4000 : 12000;
       console.error(`  … محاولة ${n} فشلت (${err.status || 'شبكة'}): ${String(err.message).slice(0, 90)}. هستنى ${Math.round(wait / 1000)} ثانية`);
       await sleep(wait);
@@ -98,7 +99,16 @@ function parseBody(text) {
   }
 }
 
+let lastPollination = 0;
 async function pollinations({ system, user, temperature, maxTokens, model }) {
+  // الطبقة المجانية بتسمح برد واحد كل ٤٥ ثانية لكل IP — بنمشي على الإيقاع ده بدل ما نتصادم بالحد
+  const gap = Number(process.env.POLLINATIONS_GAP_MS || 46000);
+  const wait = lastPollination + gap - Date.now();
+  if (wait > 0) {
+    console.log(`  … إيقاع الطبقة المجانية: هستنى ${Math.round(wait / 1000)} ثانية قبل النداء الجاي`);
+    await sleep(wait);
+  }
+  lastPollination = Date.now();
   const res = await fetch('https://text.pollinations.ai/openai', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -163,6 +173,12 @@ function httpErr(res, text) {
   err.status = res.status;
   const ra = res.headers.get('retry-after');
   if (ra) err.retryAfter = Number(ra);
+  // حد الطبقة المجانية بيرجّع 402 مع "Retry after 39s" — بنعامله كتقييد معدّل مش كخطأ نهائي
+  if (res.status === 402) {
+    err.status = 429;
+    const hint = /retry after (\d+)\s*s/i.exec(text);
+    if (hint) err.retryAfter = Number(hint[1]) + 3;
+  }
   return err;
 }
 

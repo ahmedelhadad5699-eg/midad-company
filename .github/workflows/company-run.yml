@@ -32,7 +32,7 @@ jobs:
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
           PROVIDER: github-models
-        run: node engine/orchestrator.mjs --directive "$DIRECTIVE"
+        run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 5
       - name: حفظ التشغيلة في المستودع
         run: |
           git config user.name "Midad Company"
