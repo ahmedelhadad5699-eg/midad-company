@@ -7,7 +7,12 @@
     "date": "2026-12-06T19:36:07.596Z",
     "duration_s": 285,
     "provider": "pollinations",
+    "provider_actual": "pollinations",
     "model": "openai/gpt-4o-mini",
+    "job": {
+      "id": "content-plan",
+      "name": "خطة محتوى يومية"
+    },
     "agents": [
       {
         "agent": "seif",
@@ -60,66 +65,6 @@
     }
   },
   {
-    "id": "2026-12-06T2130-0s1q",
-    "directive": "اقرا آخر عناوين الاقتصاد المصري، واختار ٣ أفكار محتوى لصفحاتنا النهاردة، واكتب أول سكريبت جاهز للتصوير لو الفكرة تستاهل، وقول إيه اللي نقيسه.",
-    "headline": "[تشغيل جاف] إنت سالم، مدير المنتج والتقنية في شركة مِداد. بتجم",
-    "objective": "اختبار المحرك",
-    "date": "2026-12-06T19:30:18.561Z",
-    "duration_s": 0,
-    "provider": "echo",
-    "model": "echo",
-    "agents": [
-      {
-        "agent": "mona",
-        "name": "منى",
-        "team": "content",
-        "team_name": "محتوى",
-        "role": "تخطيط المحتوى",
-        "ms": 0
-      },
-      {
-        "agent": "hazem",
-        "name": "حازم",
-        "team": "tech",
-        "team_name": "تقنية",
-        "role": "تطوير وبرمجة",
-        "ms": 1
-      },
-      {
-        "agent": "omar",
-        "name": "عمر",
-        "team": "growth",
-        "team_name": "نمو",
-        "role": "سيو وتسويق",
-        "ms": 0
-      },
-      {
-        "agent": "hassan",
-        "name": "حسن",
-        "team": "ops",
-        "team_name": "إدارة",
-        "role": "علاقات ومبيعات",
-        "ms": 0
-      },
-      {
-        "agent": "layla",
-        "name": "ليلى",
-        "team": "lead",
-        "team_name": "قيادة",
-        "role": "مديرة المحتوى",
-        "ms": 0
-      }
-    ],
-    "stats": {
-      "calls": 7,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "agents": 5,
-      "teams": 5,
-      "words": 175
-    }
-  },
-  {
     "id": "2026-12-06T2122-nvfi",
     "directive": "عايز الشركة تدور على أدوات مفتوحة المصدر على جيت هاب تنفعنا في الصوت العربي وتوليد الصور، وتقولي أنهي واحدة نعتمدها وإزاي نركبها عندنا من غير أي فلوس.",
     "headline": "- مفيش أداة تتعتمد للإنتاج حاليًا؛ الأدلة المتاحة ما بتثبتش دعم العربية وجودتها في أدوات الصوت، ولا بتحدد أداة لتوليد الصور.",
@@ -127,7 +72,9 @@
     "date": "2026-12-06T19:22:59.448Z",
     "duration_s": 284,
     "provider": "pollinations",
+    "provider_actual": "pollinations",
     "model": "openai/gpt-4o-mini",
+    "job": null,
     "agents": [
       {
         "agent": "bassem",
@@ -187,7 +134,9 @@
     "date": "2026-12-06T19:16:27.814Z",
     "duration_s": 283,
     "provider": "pollinations",
+    "provider_actual": "pollinations",
     "model": "openai/gpt-4o-mini",
+    "job": null,
     "agents": [
       {
         "agent": "bassem",
@@ -240,66 +189,6 @@
     }
   },
   {
-    "id": "2026-12-06T2111-if33",
-    "directive": "اختبر المحرك بعد الإصلاح",
-    "headline": "[تشغيل جاف] إنت سالم، مدير المنتج والتقنية في شركة مِداد. بتجم",
-    "objective": "اختبار المحرك",
-    "date": "2026-12-06T19:11:22.583Z",
-    "duration_s": 0,
-    "provider": "echo",
-    "model": "echo",
-    "agents": [
-      {
-        "agent": "mona",
-        "name": "منى",
-        "team": "content",
-        "team_name": "محتوى",
-        "role": "تخطيط المحتوى",
-        "ms": 1
-      },
-      {
-        "agent": "hazem",
-        "name": "حازم",
-        "team": "tech",
-        "team_name": "تقنية",
-        "role": "تطوير وبرمجة",
-        "ms": 0
-      },
-      {
-        "agent": "omar",
-        "name": "عمر",
-        "team": "growth",
-        "team_name": "نمو",
-        "role": "سيو وتسويق",
-        "ms": 0
-      },
-      {
-        "agent": "hassan",
-        "name": "حسن",
-        "team": "ops",
-        "team_name": "إدارة",
-        "role": "علاقات ومبيعات",
-        "ms": 0
-      },
-      {
-        "agent": "layla",
-        "name": "ليلى",
-        "team": "lead",
-        "team_name": "قيادة",
-        "role": "مديرة المحتوى",
-        "ms": 0
-      }
-    ],
-    "stats": {
-      "calls": 7,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "agents": 5,
-      "teams": 5,
-      "words": 175
-    }
-  },
-  {
     "id": "2026-12-06T1836-vlzd",
     "directive": "عايز خطة محتوى لمدة أسبوعين لصفحة المصنع (سراير ومستلزمات أطفال): المحاور، وأول سكريبت جاهز للتصوير، وجدول نشر، وإيه اللي نقيسه بعد أسبوعين.",
     "headline": "- نعتمد خطة مبدئية لمدة أسبوعين، بثلاث منشورات أسبوعيًا: الأحد والثلاثاء والخميس.",
@@ -307,7 +196,9 @@
     "date": "2026-12-06T16:36:42.658Z",
     "duration_s": 236,
     "provider": "pollinations (احتياطي مجاني)",
+    "provider_actual": "pollinations",
     "model": "openai/gpt-4o-mini",
+    "job": null,
     "agents": [
       {
         "agent": "mona",
@@ -349,7 +240,6 @@
       "agents": 4,
       "teams": 3,
       "words": 1142
-    },
-    "provider_actual": "pollinations"
+    }
   }
 ]
