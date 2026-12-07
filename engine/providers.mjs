@@ -153,8 +153,13 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
       console.error('  … الرد جه استدلال بس — إعادة نداء واحدة');
       continue;
     }
-    const out = content || reasoning;
-    return { text: out, model: m, degraded: !content && !!reasoning, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
+    if (!content) {
+      // مفيش مخرج خالص: بنعتبرها فشل للنداء ده، والسلسلة بتجرّب مزوّد تاني بدل ما نسلّم استدلال.
+      const e = new Error('رد فاضي من الموديل (استدلال بس)');
+      e.status = undefined;
+      throw e;
+    }
+    return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
   }
   throw lastErr || new Error('NVIDIA: مفيش موديل متاح');
 }

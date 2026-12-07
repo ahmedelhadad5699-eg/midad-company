@@ -75,7 +75,10 @@ async function testAgent(a, provider, model) {
       .replace(/#[0-9A-Fa-f]{3,8}\b/g, ' ')
       .replace(/\b(19|20)\d{2}\b/g, ' ')
       .replace(/\b\d+\s*(px|KB|MB|كيلوبايت|ميجا)\b/gi, ' ');
-    const claims = [...cleaned.matchAll(/\d+\s*(?:%|٪|جنيه|دولار|ج\.م)/g)].map((m) => m[0].trim());
+    const taskDigits = new Set((String(task).match(/\d+/g) || []));
+    const claims = [...cleaned.matchAll(/(\d+)\s*(?:%|٪|جنيه|دولار|ج\.م)/g)]
+      .filter((m) => !taskDigits.has(m[1]))
+      .map((m) => m[0].trim());
     const sourceCue = /مصدر|المصدر|بحسب|وفق|رابط|http|تقرير|البنك المركزي|الجهاز المركزي|من التوجيه|التوجيه|مش متاح|مش مؤكد|غير مؤكد/i.test(raw);
     res.claims = claims.length;
     res.source_cue = sourceCue;
