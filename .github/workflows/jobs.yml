@@ -39,7 +39,7 @@ jobs:
       - name: تشغيل المهمة
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROVIDER: github-models
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: node engine/orchestrator.mjs --job "${{ steps.pick.outputs.job }}" --max-steps 5
       - name: حفظ التشغيلة والذاكرة
         run: |

@@ -7,9 +7,9 @@ on:
         required: true
         type: string
       model:
-        description: 'الموديل (اختياري)'
+        description: 'الموديل (اختياري — سيبها فاضية والمزوّد يختار موديله)'
         required: false
-        default: 'openai/gpt-4o-mini'
+        default: ''
         type: string
 permissions:
   contents: write
@@ -30,9 +30,10 @@ jobs:
       - name: توجيه واحد → نتيجة مجمّعة
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
-          PROVIDER: github-models
+          # PROVIDER مش متثبت: المحرك بيختار NVIDIA لو المفتاح موجود، وبعده GitHub Models، وبعده Pollinations
         run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 5
       - name: حفظ التشغيلة في المستودع
         run: |
