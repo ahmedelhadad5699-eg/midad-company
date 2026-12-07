@@ -1,0 +1,57 @@
+name: اختبار الموظفين
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'معرّفات وكلاء مفصولة بفاصلة (فاضي = الكل)'
+        required: false
+        default: ''
+        type: string
+      concurrency:
+        description: 'عدد النداءات المتوازية'
+        required: false
+        default: '3'
+        type: string
+permissions:
+  contents: write
+  actions: write
+  models: read
+concurrency:
+  group: midad-selftest
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: كل وكيل ياخد نداء حقيقي واحد
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ONLY: ${{ inputs.only }}
+          CONC: ${{ inputs.concurrency }}
+        run: |
+          extra=""
+          if [ -n "$ONLY" ]; then extra="--only $ONLY"; fi
+          node engine/selftest.mjs --concurrency "${CONC:-3}" $extra
+      - name: حفظ نتيجة الاختبار
+        if: always()
+        run: |
+          git config user.name "Midad Company"
+          git config user.email "midad@users.noreply.github.com"
+          git add runs
+          if git diff --cached --quiet; then echo "مفيش نتيجة جديدة"; else
+            git commit -m "اختبار الموظفين"
+            git pull --rebase --autostash origin main
+            git push
+          fi
+      - name: التقرير في ملخص التشغيل
+        if: always()
+        run: |
+          latest=$(ls -1dt runs/selftest-*/ 2>/dev/null | head -1)
+          if [ -n "$latest" ] && [ -f "$latest/report.md" ]; then cat "$latest/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
