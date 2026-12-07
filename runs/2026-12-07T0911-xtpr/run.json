@@ -1,0 +1,491 @@
+{
+  "id": "2026-12-07T0911-xtpr",
+  "job": {
+    "id": "tools-scout",
+    "name": "رصد أدوات"
+  },
+  "directive": "دور على أدوات مفتوحة المصدر على جيت هاب تنفع قنواتنا في الصوت والفيديو والصورة، وقيّمها بالرخصة والتحديث والتكلفة، وقول أنهي واحدة تتوظف الأسبوع ده وإزاي.",
+  "objective": "اختيار أدوات مفتوحة المصدر مناسبة لقنوات مِداد في الصوت والفيديو والصورة، وتقييمها وترشيح أداة لتوظيفها هذا الأسبوع مع خطة اختبار.",
+  "audience": "فريق المحتوى والتقنية في مِداد.",
+  "started_at": "2026-12-07T07:07:39.083Z",
+  "finished_at": "2026-12-07T07:11:35.950Z",
+  "duration_s": 237,
+  "provider": "pollinations",
+  "provider_planned": "github-models",
+  "provider_actual": "pollinations",
+  "model": "openai/gpt-4o-mini",
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "open source video audio image",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 548730,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503389,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3293,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "donnemartin/system-design-primer",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "stars": 379556,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-09-15",
+        "open_issues": 651,
+        "archived": false,
+        "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "stars": 343910,
+        "language": null,
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-06",
+        "open_issues": 0,
+        "archived": false,
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+      },
+      {
+        "full_name": "vinta/awesome-python",
+        "url": "https://github.com/vinta/awesome-python",
+        "stars": 338466,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-05",
+        "open_issues": 23,
+        "archived": false,
+        "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+      },
+      {
+        "full_name": "microsoft/markitdown",
+        "url": "https://github.com/microsoft/markitdown",
+        "stars": 200159,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 892,
+        "archived": false,
+        "description": "Python tool for converting files and office documents to Markdown."
+      },
+      {
+        "full_name": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "stars": 197972,
+        "language": "Go",
+        "license": "MIT",
+        "updated_at": "2026-12-06",
+        "open_issues": 96,
+        "archived": false,
+        "description": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      {
+        "full_name": "msitarzewski/agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "stars": 173433,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 298,
+        "archived": false,
+        "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "استكشاف المستودعات",
+      "task": "ابحث في GitHub عن أدوات مفتوحة المصدر للصوت والفيديو والصورة، ورشّح خيارات نشطة وملائمة لاستخدام قنوات مِداد.",
+      "why": "تكوين قائمة مرشحين موثوقة قبل تقييم الأدوات.",
+      "depends_on": [],
+      "output": "## كلمات البحث\n`open source video audio image`\n\n## المرشّحين\nالبيانات المتاحة لا تتضمن مستودعات أدوات تحرير أو معالجة للصوت والفيديو والصورة؛ لذلك لا أستطيع ترشيح أداة مناسبة أو اختيار واحدة للتوظيف هذا الأسبوع اعتمادًا عليها.\n\n- **sindresorhus/awesome** — [GitHub](https://github.com/sindresorhus/awesome) — ★548,730، آخر تحديث 2026-09-02، رخصة CC0-1.0؛ قائمة عامة وليست أداة إنتاج للصوت أو الفيديو أو الصورة.\n- **public-apis/public-apis** — [GitHub](https://github.com/public-apis/public-apis) — ★503,389، آخر تحديث 2026-12-05، رخصة MIT؛ قائمة واجهات برمجية مجانية، وليست أداة إنتاج.\n- **awesome-selfhosted/awesome-selfhosted** — [GitHub](https://github.com/awesome-selfhosted/awesome-selfhosted) — ★343,910، آخر تحديث 2026-12-06، الرخصة غير محددة في البيانات؛ قائمة خدمات وتطبيقات للاستضافة الذاتية، وليست أداة إنتاج محددة.\n\n## اللي استبعدته وليه\n- **donnemartin/system-design-primer** — ★379,556، آخر تحديث 2026-09-15، الرخصة غير محددة؛ دليل لتصميم الأنظمة، مش أداة لقنوات الصوت والفيديو والصورة.\n- **vinta/awesome-python** — ★338,466، آخر تحديث 2026-12-05، الرخصة غير محددة؛ قائمة مكتبات Python عامة، مش أداة إنتاج محددة.\n- **microsoft/markitdown** — ★200,159، آخر تحديث 2026-12-03، رخصة MIT؛ لتحويل المستندات إلى Markdown، خارج نطاق المطلوب.\n- **avelino/awesome-go** — ★197,972، آخر تحديث 2026-12-06، رخصة MIT؛ قائمة Go عامة، مش أداة إنتاج محددة.\n- **msitarzewski/agency-agents** — ★173,433، آخر تحديث 2026-12-03، رخصة MIT؛ وكلاء ذكاء اصطناعي عامون، ومش واضح من البيانات إنه مناسب لإنتاج الصوت أو الفيديو أو الصورة.",
+      "usage": {
+        "in": 1210,
+        "out": 513
+      },
+      "ms": 45070,
+      "tool_data": {
+        "query": "open source video audio image",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 548730,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503389,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3293,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "donnemartin/system-design-primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "stars": 379556,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-09-15",
+            "open_issues": 651,
+            "archived": false,
+            "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 343910,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "vinta/awesome-python",
+            "url": "https://github.com/vinta/awesome-python",
+            "stars": 338466,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-05",
+            "open_issues": 23,
+            "archived": false,
+            "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+          },
+          {
+            "full_name": "microsoft/markitdown",
+            "url": "https://github.com/microsoft/markitdown",
+            "stars": 200159,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 892,
+            "archived": false,
+            "description": "Python tool for converting files and office documents to Markdown."
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 197972,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-06",
+            "open_issues": 96,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173433,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 298,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          }
+        ]
+      },
+      "feed_data": null
+    },
+    {
+      "id": "s2",
+      "agent": "doaa",
+      "name": "دعاء",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "تقييم الأدوات",
+      "task": "قيّم المرشحين بحسب ملاءمة الاستخدام، نوع الرخصة، تاريخ ونشاط التحديثات، وتكلفة التشغيل؛ ثم أوصِ بأفضل خيار.",
+      "why": "تحويل نتائج البحث إلى قرار اعتماد مبني على معايير واضحة.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "| الأداة | الرخصة | آخر تحديث | التكلفة | الحكم |\n|---|---|---|---|---|\n| sindresorhus/awesome | CC0-1.0 | 2026-09-02 | التكلفة غير موضحة؛ المستودع قائمة عامة، مش أداة تشغيل | رفض: مش أداة للصوت أو الفيديو أو الصورة، رغم ★548,730 و102 مشكلة |\n| public-apis/public-apis | MIT | 2026-12-05 | التكلفة غير موضحة؛ قائمة واجهات برمجية، مش أداة إنتاج | رفض: مش أداة مناسبة مباشرة للقنوات؛ ★503,389 و3,293 مشكلة |\n| donnemartin/system-design-primer | الرخصة غير واضحة (NOASSERTION) | 2026-09-15 | التكلفة غير موضحة | رفض: دليل لتصميم الأنظمة، مش أداة إنتاج؛ ★379,556 و651 مشكلة |\n| awesome-selfhosted/awesome-selfhosted | الرخصة غير واضحة (NOASSERTION) | 2026-12-06 | تكلفة الاستضافة غير موضحة | رفض: قائمة خدمات وتطبيقات، مش أداة إنتاج محددة؛ ★343,910 و0 مشكلة |\n| vinta/awesome-python | الرخصة غير واضحة (NOASSERTION) | 2026-12-05 | التكلفة غير موضحة | رفض: قائمة Python عامة، مش أداة إنتاج؛ ★338,466 و23 مشكلة |\n| microsoft/markitdown | MIT | 2026-12-03 | التكلفة غير موضحة | رفض: لتحويل المستندات إلى Markdown، مش للصوت أو الفيديو أو الصورة؛ ★200,159 و892 مشكلة |\n| avelino/awesome-go | MIT | 2026-12-06 | التكلفة غير موضحة | رفض: قائمة Go عامة، مش أداة إنتاج؛ ★197,972 و96 مشكلة |\n| msitarzewski/agency-agents | MIT | 2026-12-03 | التكلفة غير موضحة | رفض: البيانات لا تثبت ملاءمته لإنتاج الصوت أو الفيديو أو الصورة؛ ★173,433 و298 مشكلة |\n\n**القرار**\n- sindresorhus/awesome — رفض.\n- public-apis/public-apis — رفض.\n- donnemartin/system-design-primer — رفض.\n- awesome-selfhosted/awesome-selfhosted — رفض.\n- vinta/awesome-python — رفض.\n- microsoft/markitdown — رفض.\n- avelino/awesome-go — رفض.\n- msitarzewski/agency-agents — رفض.\n\n**الشرط**\n- لا تتوظف أي أداة هذا الأسبوع من المرشحين الحاليين؛ البيانات لا تتضمن أداة إنتاج مناسبة للصوت أو الفيديو أو الصورة، ولا تثبت تكلفة تشغيلها. يُستكمل البحث عن مستودعات أدوات متخصصة، ثم يُتحقق من الرخصة والتحديث والتكلفة قبل اعتماد أداة واختبارها.",
+      "usage": {
+        "in": 1726,
+        "out": 636
+      },
+      "ms": 46765,
+      "tool_data": {
+        "query": "open source video audio image",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 548730,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503389,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3293,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "donnemartin/system-design-primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "stars": 379556,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-09-15",
+            "open_issues": 651,
+            "archived": false,
+            "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 343910,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "vinta/awesome-python",
+            "url": "https://github.com/vinta/awesome-python",
+            "stars": 338466,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-05",
+            "open_issues": 23,
+            "archived": false,
+            "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+          },
+          {
+            "full_name": "microsoft/markitdown",
+            "url": "https://github.com/microsoft/markitdown",
+            "stars": 200159,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 892,
+            "archived": false,
+            "description": "Python tool for converting files and office documents to Markdown."
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 197972,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-06",
+            "open_issues": 96,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173433,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 298,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          }
+        ]
+      },
+      "feed_data": null
+    },
+    {
+      "id": "s3",
+      "agent": "mazen",
+      "name": "مازن",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "توظيف الأدوات",
+      "task": "ضع خطة لتوظيف الأداة الموصى بها هذا الأسبوع، تشمل الإعداد، المسؤوليات، وأول اختبار عملي على مادة صوتية أو مرئية أو صورة.",
+      "why": "تحويل التوصية إلى تجربة قابلة للتنفيذ والقياس.",
+      "depends_on": [
+        "s2"
+      ],
+      "output": "## الأداة والمكان\n**مفيش أداة مرشحة للتوظيف هذا الأسبوع.** نتائج GitHub المتاحة لا تتضمن أداة إنتاج مناسبة للصوت أو الفيديو أو الصورة، وتكلفة تشغيل أي أداة منها غير مثبتة. بالتالي مش هنعتمد مستودعًا غير مناسب أو نبدأ اختبارًا على أداة غير مؤهلة.\n\n## خطوات التوظيف\n1. **مسؤول:** فريق المحتوى يحدد مهمة إنتاج واحدة مطلوبة لقناة صوت أو فيديو أو صورة.\n2. **مسؤول:** فريق التقنية يبحث عن مستودعات متخصصة في المهمة، ويتحقق من الرخصة وآخر تحديث ومتطلبات التشغيل.\n3. **مسؤول:** فريق التقنية يتأكد إن التشغيل لا يحتاج كارت، وإن التكلفة معروفة ومقبولة قبل التجربة.\n4. **مسؤول:** فريق المحتوى والتقنية يختاروا مرشحًا مؤهلًا ويحددوا عينة ومقياس نجاح قبل أي توظيف.\n5. **مافيش إدخال في المسار الأساسي** إلا بعد نجاح الاختبار ومراجعة النتائج.\n\n## أول اختبار\n**مش هيتنفذ الأسبوع ده** لعدم وجود أداة مؤهلة في النتائج الحالية. بعد استكمال البحث، يُجرى اختبار صغير على عينة صوتية أو مرئية أو صورة من مواد مِداد، وتُقارن النتيجة بالمخرج اليدوي وفق معيار جودة متفق عليه، مع التأكد إن التشغيل تم من غير كارت وإن التكلفة معروفة. النجاح يعني تحقيق معيار الجودة المتفق عليه، وسلامة الرخصة، وثبات التشغيل ضمن التكلفة المعتمدة.\n\n## الرجوع\nلو فشل الاختبار، نوقف التجربة، نحذف أي تثبيت أو تكامل تجريبي وملفات ناتجة، ونرجع للمسار اليدوي. أداة الاختبار ما تدخلش المسار الأساسي.",
+      "usage": {
+        "in": 1856,
+        "out": 396
+      },
+      "ms": 46367,
+      "tool_data": {
+        "query": "open source video audio image",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 548730,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503389,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3293,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "donnemartin/system-design-primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "stars": 379556,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-09-15",
+            "open_issues": 651,
+            "archived": false,
+            "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 343910,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "vinta/awesome-python",
+            "url": "https://github.com/vinta/awesome-python",
+            "stars": 338466,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-05",
+            "open_issues": 23,
+            "archived": false,
+            "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+          },
+          {
+            "full_name": "microsoft/markitdown",
+            "url": "https://github.com/microsoft/markitdown",
+            "stars": 200159,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 892,
+            "archived": false,
+            "description": "Python tool for converting files and office documents to Markdown."
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 197972,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-06",
+            "open_issues": 96,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173433,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 298,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          }
+        ]
+      },
+      "feed_data": null
+    },
+    {
+      "id": "s4",
+      "agent": "salma",
+      "name": "سلمى",
+      "team": "tech",
+      "team_name": "تقنية",
+      "role": "جودة ومراجعة",
+      "task": "راجع خطة الاختبار للتأكد من صلاحية الاستخدام، ومراعاة الرخصة والتكلفة، وحدد قائمة تحقق ومعيار نجاح قبل التوسع.",
+      "why": "تقليل مخاطر الاعتماد وتحديد شروط نجاح التجربة.",
+      "depends_on": [
+        "s3"
+      ],
+      "output": "## **الحكم: مش جاهز**\n\n### **العيوب**\n1. **لا توجد خطة اختبار قابلة للتنفيذ هذا الأسبوع.** الدليل: «**مش هيتنفذ الأسبوع ده**»، مع أن المطلوب ترشيح أداة وتحديد خطة اختبار.\n   **التعديل المطلوب:** استكملوا نتائج البحث والتقييم، ثم رشّحوا أداة واحدة مؤهلة وحددوا اختبارًا لها هذا الأسبوع؛ ولو مفيش أداة مؤهلة، وثّقوا المستودعات التي فُحصت وسبب استبعاد كل منها.\n\n2. **الرخصة والتحديث والتكلفة غير مثبتة لأداة بعينها.** الدليل: «**تكلفة تشغيل أي أداة منها غير مثبتة**» و«**يتحقق من الرخصة وآخر تحديث ومتطلبات التشغيل**»؛ دي خطوات مستقبلية، مش نتائج تقييم.\n   **التعديل المطلوب:** أضيفوا لكل مرشح رابط المستودع، الرخصة، تاريخ آخر تحديث، ومتطلبات التشغيل وتقدير تكلفة التجربة، مع مصدر كل معلومة.\n\n3. **معيار النجاح غير محدد وقابل للقياس.** الدليل: «**تحقيق معيار الجودة المتفق عليه**» من غير تعريف للمعيار أو عتبة نجاح.\n   **التعديل المطلوب:** قبل الاختبار، حددوا عينة ومخرجًا مرجعيًا ومقاييس وعتبات نجاح رقمية، إلى جانب حد أقصى للتكلفة وزمن التنفيذ.\n\n4. **قائمة التحقق قبل التوسع غير موجودة.** الدليل: الخطة تذكر الرخصة والتكلفة وثبات التشغيل، لكنها لا تحدد فحوصًا واضحة للتوسع أو أصحاب مسؤولية اعتماد النتائج.\n   **التعديل المطلوب:** أضيفوا قائمة تحقق تشمل توافق الرخصة مع الاستخدام المقصود، الخصوصية والتعامل مع المواد، أمن التبعيات، قابلية إعادة التشغيل، التكلفة، الجودة، وتوثيق موافقة المحتوى والتقنية قبل التوسع.\n\n### **اللي عدّى**\n- اشترطت الخطة مراجعة الرخصة والتكلفة قبل التجربة، وما افترضتش إن الأداة مجانية لمجرد إنها مفتوحة المصدر.\n- أبقت الأداة خارج المسار الأساسي لحين نجاح الاختبار.\n- حددت رجوعًا للمسار اليدوي وحذف المخرجات التجريبية عند الفشل.",
+      "usage": {
+        "in": 1022,
+        "out": 514
+      },
+      "ms": 48650,
+      "tool_data": null,
+      "feed_data": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- مفيش أداة مؤهلة نقدر نعتمدها من نتائج البحث الحالية؛ المرشحين اللي اتفحصوا قوائم عامة أو أدوات خارج نطاق الصوت والفيديو والصورة.\n- مش هنحط أداة في المسار الأساسي، ومش هنبدأ اختبار إنتاجي قبل ما يتحدد مرشح مناسب وتتراجع رخصته وتكلفته.\n- البحث الحالي غير كافي لتلبية طلب اختيار أداة للتوظيف هذا الأسبوع؛ هنستكمله النهاردة بدل ما نرشّح أداة من غير دليل.\n\n## اللي هيتعمل النهاردة\n1. **فريق المحتوى:** يحدد مهمة إنتاج واحدة مطلوبة لقناة صوت أو فيديو أو صورة، مع مثال لمادة مناسبة للاختبار.\n2. **فريق التقنية:** يبحث عن مستودعات متخصصة بالمهمة، ويوثق لكل مرشح رابط GitHub والرخصة وآخر تحديث ومتطلبات التشغيل ومصدر المعلومات.\n3. **فريق التقنية:** يقدّر تكلفة تجربة صغيرة، ويتحقق من إمكانية التشغيل على الأجهزة المتاحة قبل ترشيح أي أداة.\n4. **فريق المحتوى والتقنية:** يحددوا عينة ومخرجًا مرجعيًا وعتبات نجاح قابلة للقياس، وحدًّا أقصى للتكلفة وزمن التنفيذ.\n5. **فريق التقنية والمحتوى:** يراجعوا الخصوصية وأمن التبعيات وتوافق الرخصة، ويعتمدوا بدء اختبار محدود فقط لو اتأكدت أهلية المرشح.\n\n## الأرقام\n- فُحصت **٨** مستودعات؛ مفيش بينها أداة إنتاج مؤهلة للصوت أو الفيديو أو الصورة.\n- ★548,730 لـ `sindresorhus/awesome`، و★503,389 لـ `public-apis/public-apis`، و★343,910 لـ `awesome-selfhosted/awesome-selfhosted`؛ دي قوائم أو مراجع، مش أدوات إنتاج مناسبة.\n- تكلفة الاختبار، ومدة التنفيذ، وعتبات النجاح: **مفيش رقم مؤكد**.\n\n## الخطر الأول\nالتوصية بأداة من غير تحقق ممكن تسبب مشكلة رخصة أو تكلفة غير متوقعة، أو اختبار ما يثبتش جودة مناسبة لقنوات مِداد.\n\n## الخطوة الجاية\nبعد تحديد مهمة الإنتاج، فريق التقنية يسلّم قائمة مرشحين موثقة عشان نختار أداة مؤهلة ونحدد اختبارها."
+  },
+  "stats": {
+    "calls": 6,
+    "tokens_in": 9815,
+    "tokens_out": 2921,
+    "agents": 4,
+    "teams": 2,
+    "words": 1184
+  },
+  "headline": "- مفيش أداة مؤهلة نقدر نعتمدها من نتائج البحث الحالية؛ المرشحين اللي اتفحصوا قوائم عامة أو أدوات خارج نطاق الصوت والفيديو والصورة."
+}
