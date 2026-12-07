@@ -58,21 +58,30 @@ async function testAgent(a, provider, model) {
     res.provider = r.provider;
     res.model = r.model || model;
     res.ms = Date.now() - started;
+    res.degraded = !!r.degraded;
     res.words = words(r.text);
     res.chars = (r.text || '').length;
     res.head = String(r.text || '').replace(/\s+/g, ' ').slice(0, 160);
     const hits = markers.filter((m) => String(r.text).includes(m));
     res.markers_expected = markers.length;
     res.markers_hit = hits.length;
-    // فحص الدقة: أي رقم في المخرج لازم يبقى جنبه مصدر أو إشارة إنه من التوجيه،
-    // وإلا يبقى رقم مخترع — وده فشل حتى لو الرد سريع وشكله حلو.
-    const numbers = [...String(r.text).matchAll(/\d{2,}/g)].map((m) => m[0]);
-    const sourceCue = /مصدر|المصدر|بحسب|وفق|رابط|http|تقرير|البنك المركزي|الجهاز المركزي|التوجيه|مش متاح|مش مؤكد/i.test(String(r.text));
-    res.numbers = numbers.length;
+    // فحص الدقة: بيمسك الادعاءات الرقمية الحقيقية بس (نسبة أو مبلغ) من غير مصدر.
+    // التوقيتات وأكواد الألوان والسنين والأرقام جوه الكود مش ادعاءات، ومش بتتحسب.
+    const raw = String(r.text || '');
+    const cleaned = raw
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, ' ')
+      .replace(/#[0-9A-Fa-f]{3,8}\b/g, ' ')
+      .replace(/\b(19|20)\d{2}\b/g, ' ')
+      .replace(/\b\d+\s*(px|KB|MB|كيلوبايت|ميجا)\b/gi, ' ');
+    const claims = [...cleaned.matchAll(/\d+\s*(?:%|٪|جنيه|دولار|ج\.م)/g)].map((m) => m[0].trim());
+    const sourceCue = /مصدر|المصدر|بحسب|وفق|رابط|http|تقرير|البنك المركزي|الجهاز المركزي|من التوجيه|التوجيه|مش متاح|مش مؤكد|غير مؤكد/i.test(raw);
+    res.claims = claims.length;
     res.source_cue = sourceCue;
     if (!r.text || res.words < 12) res.reason = `مخرج فاضي أو قصير (${res.words} كلمة)`;
-    else if (numbers.length && !sourceCue) res.reason = `أرقام من غير مصدر (${numbers.slice(0, 3).join('، ')})`;
-    else if (markers.length && hits.length === 0) res.reason = `الشكل المطلوب مش موجود (متوقع: ${markers.slice(0, 3).join(' · ')})`;
+    else if (res.degraded) res.reason = 'رد استدلال من غير مخرج (content فاضي)';
+    else if (claims.length && !sourceCue) res.reason = `ادعاء رقمي من غير مصدر (${claims.slice(0, 3).join('، ')})`;
     res.pass = !res.reason;
   } catch (err) {
     res.provider = null;

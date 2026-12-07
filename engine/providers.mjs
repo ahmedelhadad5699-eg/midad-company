@@ -146,8 +146,15 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
     const msg = data.choices?.[0]?.message || {};
     // موديلات الاستدلال بتحط جزء من الرد في reasoning_content؛ لو content فاضي بنقرا منه
     // بدل ما التشغيلة تفشل برد فاضي.
-    const out = (msg.content || '').trim() || (msg.reasoning_content || '').trim();
-    return { text: out, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
+    const content = (msg.content || '').trim();
+    const reasoning = (msg.reasoning_content || '').trim();
+    if (!content && reasoning && i === 0) {
+      // الاستدلال مش مخرج: بنعيد النداء مرة واحدة قبل ما نعتبره رد.
+      console.error('  … الرد جه استدلال بس — إعادة نداء واحدة');
+      continue;
+    }
+    const out = content || reasoning;
+    return { text: out, model: m, degraded: !content && !!reasoning, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
   }
   throw lastErr || new Error('NVIDIA: مفيش موديل متاح');
 }
