@@ -352,7 +352,17 @@ let calls = 1;
 let tokensIn = planRaw.usage.in;
 let tokensOut = planRaw.usage.out;
 
-for (const step of steps) {
+// الخطوات اللي مش معتمدة على بعض بتشتغل في نفس الموجة — الوقت بيروح في النداءات مش في الانتظار.
+const depthOf = new Map();
+for (const s of steps) {
+  const d = s.depends_on.length ? Math.max(...s.depends_on.map((x) => depthOf.get(x) ?? 0)) + 1 : 0;
+  depthOf.set(s.id, d);
+}
+const waves = [...new Set(steps.map((s) => depthOf.get(s.id)))]
+  .sort((a, b) => a - b)
+  .map((d) => steps.filter((s) => depthOf.get(s.id) === d));
+
+async function runStep(step) {
   const started = Date.now();
   log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
   log(`   ${clip(step.task, 110)}`);
@@ -360,7 +370,7 @@ for (const step of steps) {
     system: promptFor(step.agent),
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
-    maxTokens: 1200,
+    maxTokens: 1000,
     provider: prov.name,
     model: prov.model,
   });
@@ -374,7 +384,12 @@ for (const step of steps) {
   calls += 1;
   tokensIn += res.usage.in;
   tokensOut += res.usage.out;
-  log(`   ✓ ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة\n`);
+  log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة`);
+}
+
+for (const wave of waves) {
+  if (wave.length > 1) log(`  ⇉ ${wave.length} وكلاء بيشتغلوا مع بعض: ${wave.map((s) => s.name).join('، ')}`);
+  await Promise.all(wave.map(runStep));
 }
 
 log('③ سالم بيجمّع النتيجة النهائية…');
@@ -429,6 +444,8 @@ const run = {
   })),
   final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
   stats: {
+    waves: waves.length,
+    max_parallel: Math.max(...waves.map((w) => w.length)),
     calls,
     tokens_in: tokensIn,
     tokens_out: tokensOut,
