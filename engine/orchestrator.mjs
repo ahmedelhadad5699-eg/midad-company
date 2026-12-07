@@ -230,6 +230,7 @@ log(`  التوجيه: ${clip(directive, 120)}\n`);
 
 log('① التوجيه بيتم توزيعه…');
 const servedBy = new Set();
+const modelsUsed = new Set();
 const planRaw = await callModel({
   system: PLAN_SYSTEM,
   user: planPrompt(),
@@ -239,6 +240,7 @@ const planRaw = await callModel({
   model: prov.model,
 });
 servedBy.add(planRaw.provider || prov.name);
+modelsUsed.add(planRaw.model || prov.model);
 const planJson = parseJson(planRaw.text);
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 const steps = validatePlan(planJson);
@@ -285,6 +287,8 @@ for (const step of steps) {
   step.output = res.text;
   step.usage = res.usage;
   step.provider = res.provider || prov.name;
+  step.model = res.model || prov.model;
+  modelsUsed.add(step.model);
   servedBy.add(step.provider);
   step.ms = Date.now() - started;
   calls += 1;
@@ -306,6 +310,7 @@ const finalRes = await callModel({
 });
 calls += 1;
 servedBy.add(finalRes.provider || prov.name);
+modelsUsed.add(finalRes.model || prov.model);
 tokensIn += finalRes.usage.in;
 tokensOut += finalRes.usage.out;
 
@@ -331,6 +336,7 @@ const run = {
   provider_planned: prov.name,
   provider_actual: [...servedBy].join(' → '),
   model: prov.model,
+  model_actual: [...modelsUsed].join(' → '),
   company: { name: org.company.name_ar, mark: org.company.mark },
   feed: feed ? { topic: feed.topic, items: feed.items } : null,
   tool_search: toolSearch ? { query: toolSearch.query, total: toolSearch.total, repos: toolSearch.repos } : null,

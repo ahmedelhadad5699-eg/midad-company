@@ -1,4 +1,5 @@
 // مزوّدات النماذج: كلها مسارات مجانية، من غير كارت.
+// nvidia         → NVIDIA_API_KEY (NVIDIA NIM، متوافق مع OpenAI، طبقة مجانية)
 // github-models  → GITHUB_TOKEN (شغال جوه GitHub Actions بصلاحية models: read)
 // pollinations   → مفيش مفتاح خالص (مسار مجاني احتياطي)
 // gemini         → GEMINI_API_KEY (Google AI Studio، طبقة مجانية)
@@ -10,6 +11,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export function providerInfo() {
   const forced = process.env.PROVIDER || '';
   if (forced) return { name: forced, ...details(forced) };
+  if (process.env.NVIDIA_API_KEY) return { name: 'nvidia', ...details('nvidia') };
   if (process.env.GEMINI_API_KEY) return { name: 'gemini', ...details('gemini') };
   if (process.env.GITHUB_TOKEN) return { name: 'github-models', ...details('github-models') };
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_BASE_URL) return { name: 'openai-compat', ...details('openai-compat') };
@@ -20,6 +22,8 @@ function details(name) {
   switch (name) {
     case 'github-models':
       return { model: process.env.MODEL || 'openai/gpt-4o-mini', note: 'GitHub Models — مجاني بصلاحية models: read من التوكن' };
+    case 'nvidia':
+      return { model: process.env.MODEL || NVIDIA_PREF[0], note: 'NVIDIA NIM — طبقة مجانية بمفتاح، متوافق مع OpenAI' };
     case 'gemini':
       return { model: process.env.MODEL || 'gemini-2.0-flash', note: 'Google AI Studio — طبقة مجانية بمفتاح' };
     case 'pollinations':
@@ -31,17 +35,33 @@ function details(name) {
   }
 }
 
+// سلسلة الاحتياطي: المزوّد الأساسي، وبعده github-models (لو فيه توكن)، وبعده pollinations.
+// التشغيلة ما بتموتش لو المزوّد الأساسي اترفض أو خلص حصته.
+function chainFor(primary) {
+  const order = [primary];
+  for (const p of ['github-models', 'pollinations']) {
+    if (p === primary) continue;
+    if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
+    order.push(p);
+  }
+  return process.env.NO_FALLBACK === '1' ? [primary] : order;
+}
+
 export async function callModel(opts) {
   const primary = opts.provider || providerInfo().name;
-  try {
-    return await attempt(primary, opts);
-  } catch (err) {
-    const canFallback = primary !== 'pollinations' && process.env.NO_FALLBACK !== '1';
-    if (!canFallback) throw err;
-    console.error(`  … ${primary} مش شغّال (${String(err.message).slice(0, 70)}). تحويل على المسار المجاني الاحتياطي`);
-    const res = await attempt('pollinations', { ...opts, provider: 'pollinations', model: process.env.FALLBACK_MODEL || 'openai' });
-    return { ...res, fallback: primary, provider: 'pollinations' };
+  const order = chainFor(primary);
+  let lastErr;
+  for (const p of order) {
+    try {
+      const res = await attempt(p, p === primary ? opts : { ...opts, model: details(p).model, fallback: true });
+      if (p !== primary) console.error(`  … اشتغل على ${p} بعد ما ${primary} فشل`);
+      return { ...res, provider: p, planned: primary };
+    } catch (err) {
+      lastErr = err;
+      console.error(`  … ${p} مش شغّال (${String(err.message).slice(0, 90)})`);
+    }
   }
+  throw lastErr;
 }
 
 async function attempt(p, opts) {
@@ -53,7 +73,7 @@ async function attempt(p, opts) {
   const tries = p === 'pollinations' ? 4 : 3;
   for (let n = 1; n <= tries; n++) {
     try {
-      const res = p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
+      const res = p === 'nvidia' ? await nvidia(body) : p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
       return { ...res, provider: p };
     } catch (err) {
       lastErr = err;
@@ -65,6 +85,67 @@ async function attempt(p, opts) {
     }
   }
   throw lastErr;
+}
+
+// موديلات NVIDIA: القائمة بتتظبط من كتالوج المزوّد نفسه وقت التشغيل، لأن NVIDIA بتشيل موديلات
+// من غير إعلان (زي meta/llama-3.3-70b-instruct اللي اتقفل 2026-08-26 ورجّع 410).
+const NVIDIA_PREF = (process.env.NVIDIA_MODELS ||
+  'nvidia/nemotron-3-ultra-550b-a55b,mistralai/mistral-large-4-1t-a52b,moonshotai/kimi-k3.1-pro,z-ai/glm-5.3-flash,nvidia/nemotron-3.5-lightning-30b-a3b,google/gemma-3-12b-it')
+  .split(',')
+  .map((m) => m.trim())
+  .filter(Boolean);
+
+const NOT_CHAT = /embed|clip|guard|safety|detector|retriever|translate|calibration|pii|cosmos|riva|omni-30b-a3b-reasoning/i;
+let nvidiaCatalogue;
+
+async function nvidiaAvailable() {
+  if (nvidiaCatalogue !== undefined) return nvidiaCatalogue;
+  try {
+    const res = await fetch('https://integrate.api.nvidia.com/v1/models', { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`models ${res.status}`);
+    const data = JSON.parse(await res.text());
+    nvidiaCatalogue = new Set((data.data || []).map((m) => m.id).filter((id) => id && !NOT_CHAT.test(id)));
+    console.error(`  … NVIDIA عنده ${nvidiaCatalogue.size} موديل دردشة متاح دلوقتي`);
+  } catch (err) {
+    nvidiaCatalogue = null;
+    console.error(`  … مش قدرت أقرا كتالوج NVIDIA (${String(err.message).slice(0, 60)}) — هجرّب القائمة الافتراضية`);
+  }
+  return nvidiaCatalogue;
+}
+
+async function nvidia({ system, user, temperature, maxTokens, model }) {
+  const key = process.env.NVIDIA_API_KEY;
+  if (!key) throw new Error('NVIDIA_API_KEY مش موجود');
+  const avail = await nvidiaAvailable();
+  const wanted = [...new Set([model, ...NVIDIA_PREF].filter(Boolean))];
+  // لو الكتالوج اتقرا، بنجرّب بس الموديلات اللي موجودة فعلاً فيه.
+  let list = avail && avail.size ? wanted.filter((m) => avail.has(m)) : wanted;
+  if (!list.length) list = avail && avail.size ? [...avail].slice(0, 3) : wanted;
+
+  let lastErr;
+  for (let i = 0; i < list.length; i++) {
+    const m = list[i];
+    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      const err = httpErr(res, text);
+      lastErr = err;
+      // مفتاح غلط أو صلاحية ناقصة: مفيش فايدة نجرّب موديلات تانية.
+      if (res.status === 401 || res.status === 403) throw err;
+      if ((res.status === 404 || res.status === 410) && i < list.length - 1) {
+        console.error(`  … موديل ${m} مش متاح على NVIDIA (${res.status})، بجرّب ${list[i + 1]}`);
+        continue;
+      }
+      throw err;
+    }
+    const data = parseBody(text);
+    return { text: (data.choices?.[0]?.message?.content || '').trim(), model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
+  }
+  throw lastErr || new Error('NVIDIA: مفيش موديل متاح');
 }
 
 async function githubModels({ system, user, temperature, maxTokens, model }) {
