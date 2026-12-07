@@ -97,11 +97,42 @@ ${directive}
 }
 
 function parseJson(text) {
-  const clean = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+  const clean = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();
   const start = clean.indexOf('{');
   const end = clean.lastIndexOf('}');
-  if (start < 0 || end <= start) throw new Error('مفيش JSON في رد الموزّع');
-  return JSON.parse(clean.slice(start, end + 1));
+  const candidates = [];
+  if (start >= 0 && end > start) {
+    const slice = clean.slice(start, end + 1);
+    candidates.push(slice, slice.replace(/,\s*([}\]])/g, '$1'));
+  }
+  candidates.push(clean);
+  for (const c of candidates) {
+    try {
+      const v = JSON.parse(c);
+      if (v && typeof v === 'object') return v;
+    } catch {}
+  }
+  throw new Error('مفيش JSON صالح في رد الموزّع');
+}
+
+// موديلات الاستدلال بترد أحياناً شرح قبل الـ JSON أو بعده؛ محاولة إصلاح واحدة بس، مش حلقة.
+async function planJsonOrRepair(res, provider, model) {
+  try {
+    return parseJson(res.text);
+  } catch (err) {
+    log(`  … رد الموزّع مش JSON (${String(res.text).replace(/\s+/g, ' ').slice(0, 140)}) — إصلاح واحد`);
+    const fix = await callModel({
+      system: 'حوّل الرد ده لـ JSON صحيح بس، بنفس المفاتيح والقيم، من غير أي كلام قبله أو بعده ومن غير أسوار كود.',
+      user: String(res.text).slice(0, 4000),
+      temperature: 0,
+      maxTokens: 900,
+      provider,
+      model,
+    });
+    servedBy.add(fix.provider || provider);
+    modelsUsed.add(fix.model || model);
+    return parseJson(fix.text);
+  }
 }
 
 function validatePlan(plan) {
@@ -241,7 +272,7 @@ const planRaw = await callModel({
 });
 servedBy.add(planRaw.provider || prov.name);
 modelsUsed.add(planRaw.model || prov.model);
-const planJson = parseJson(planRaw.text);
+const planJson = await planJsonOrRepair(planRaw, planRaw.provider || prov.name, planRaw.model || prov.model);
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 const steps = validatePlan(planJson);
 
