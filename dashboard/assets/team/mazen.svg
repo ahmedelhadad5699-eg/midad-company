@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="صورة مازن — توظيف الأدوات">
+  <defs>
+    <radialGradient id="bg-mazen" cx="50%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#22D3EE" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-mazen"><circle cx="200" cy="200" r="200"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-mazen)">
+    <rect width="400" height="400" fill="#0E1118"/>
+    <rect width="400" height="400" fill="url(#bg-mazen)"/>
+    <circle cx="200" cy="182" r="140" fill="#22D3EE" opacity="0.12"/>
+    
+    <path d="M200 400c-100 0-156-48-156-108 0-42 28-66 66-78 26 20 56 30 90 30s64-10 90-30c38 12 66 36 66 78 0 60-56 108-156 108z" fill="#22D3EE" opacity="0.9"/>
+    <path d="M200 400c-74 0-124-30-140-74 24-16 46-24 62-26 20 16 46 26 78 26s58-10 78-26c16 2 38 10 62 26-16 44-66 74-140 74z" fill="#EFE7DA" opacity="0.95"/>
+    <path d="M200 400c-32 0-62-4-84-12l84-96 84 96c-22 8-52 12-84 12z" fill="#22D3EE" opacity="0.5"/>
+    <path d="M200 292l-26 34 26 22 26-22z" fill="#8F5F3C"/>
+    <rect x="176" y="226" width="48" height="58" rx="20" fill="#8F5F3C"/>
+    <ellipse cx="133" cy="191" rx="9" ry="15" fill="#8F5F3C"/><ellipse cx="267" cy="191" rx="9" ry="15" fill="#8F5F3C"/>
+    
+    <ellipse cx="200" cy="183" rx="71" ry="77" fill="#8F5F3C"/>
+    <path d="M135 203c2 34 18 58 44 68-26-2-46-22-52-52z" fill="#00000022" opacity="0.5"/>
+    <path d="M133 169c0-38 24-62 58-62s58 24 58 62c-8-20-22-30-58-30s-50 10-58 30z" fill="#17181C"/>
+    <path d="M164 177c9-6 20-6 28-1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M208 180c9-5 20-5 28 1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M169 191q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <path d="M213 191q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <circle cx="175" cy="189" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="219" cy="189" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M196 203c-3 9-6 14 5 15" stroke="#00000022" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M183 229c8.5 5 25.5 5 34 0" stroke="#B4635C" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M127 187c4 46 30 76 66 76s62-30 66-76c-8 32-30 48-66 48s-58-16-66-48z" fill="#17181C" opacity="0.95"/><path d="M179 225c17 10 34 10 51 0" stroke="#17181C" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+    
+    
+    
+  </g>
+  <circle cx="200" cy="200" r="198" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3"/>
+</svg>

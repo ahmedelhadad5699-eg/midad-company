@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="صورة يوسف — ترجمة وسبتايتل">
+  <defs>
+    <radialGradient id="bg-youssef" cx="50%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#C084FC" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-youssef"><circle cx="200" cy="200" r="200"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-youssef)">
+    <rect width="400" height="400" fill="#0E1118"/>
+    <rect width="400" height="400" fill="url(#bg-youssef)"/>
+    <circle cx="200" cy="182" r="140" fill="#C084FC" opacity="0.12"/>
+    
+    <path d="M200 400c-100 0-156-48-156-108 0-42 28-66 66-78 26 20 56 30 90 30s64-10 90-30c38 12 66 36 66 78 0 60-56 108-156 108z" fill="#C084FC" opacity="0.9"/>
+    <path d="M200 400c-74 0-124-30-140-74 24-16 46-24 62-26 20 16 46 26 78 26s58-10 78-26c16 2 38 10 62 26-16 44-66 74-140 74z" fill="#DEE7F0" opacity="0.95"/>
+    <path d="M200 400c-32 0-62-4-84-12l84-96 84 96c-22 8-52 12-84 12z" fill="#C084FC" opacity="0.5"/>
+    <path d="M200 292l-26 34 26 22 26-22z" fill="#8F5F3C"/>
+    <rect x="176" y="229" width="48" height="58" rx="20" fill="#8F5F3C"/>
+    <ellipse cx="135" cy="189" rx="9" ry="15" fill="#8F5F3C"/><ellipse cx="265" cy="189" rx="9" ry="15" fill="#8F5F3C"/>
+    
+    <ellipse cx="200" cy="181" rx="69" ry="82" fill="#8F5F3C"/>
+    <path d="M137 201c2 34 18 58 44 68-26-2-46-22-52-52z" fill="#00000022" opacity="0.5"/>
+    <path d="M129 173c0-46 28-74 66-74s66 28 66 74c-8-20-14-30-22-36-20 14-58 16-84 4-12 6-22 16-26 32z" fill="#17181C"/><path d="M137 151c10-24 32-40 58-42-20 12-34 26-42 44z" fill="#17181C"/>
+    <path d="M164 176c9-6 20-6 28-1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M208 177c9-5 20-5 28 1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M169 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <path d="M213 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <circle cx="175" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="219" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M196 201c-3 9-6 14 5 15" stroke="#00000022" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M181 227c9.5 8 28.5 8 38 0" stroke="#C07A6C" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M129 185c4 46 30 76 66 76s62-30 66-76c-8 32-30 48-66 48s-58-16-66-48z" fill="#17181C" opacity="0.95"/><path d="M177 223c19 10 38 10 57 0" stroke="#17181C" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+    
+    
+    
+  </g>
+  <circle cx="200" cy="200" r="198" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3"/>
+</svg>

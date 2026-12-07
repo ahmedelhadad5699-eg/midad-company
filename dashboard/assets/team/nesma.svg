@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="صورة نسمة — ضبط جودة المخرجات">
+  <defs>
+    <radialGradient id="bg-nesma" cx="50%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#C084FC" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-nesma"><circle cx="200" cy="200" r="200"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-nesma)">
+    <rect width="400" height="400" fill="#0E1118"/>
+    <rect width="400" height="400" fill="url(#bg-nesma)"/>
+    <circle cx="200" cy="182" r="140" fill="#C084FC" opacity="0.12"/>
+    
+    <path d="M200 400c-100 0-156-48-156-108 0-42 28-66 66-78 26 20 56 30 90 30s64-10 90-30c38 12 66 36 66 78 0 60-56 108-156 108z" fill="#C084FC" opacity="0.9"/>
+    <path d="M200 400c-74 0-124-30-140-74 24-16 46-24 62-26 20 16 46 26 78 26s58-10 78-26c16 2 38 10 62 26-16 44-66 74-140 74z" fill="#E9E3D7" opacity="0.95"/>
+    <path d="M200 400c-32 0-62-4-84-12l84-96 84 96c-22 8-52 12-84 12z" fill="#C084FC" opacity="0.5"/>
+    <path d="M200 292l-26 34 26 22 26-22z" fill="#B47A4E"/>
+    <rect x="176" y="224" width="48" height="58" rx="20" fill="#B47A4E"/>
+    
+    <path d="M200 70c-56 0-92 40-92 98 0 44 12 74 30 92 16 16 38 26 62 26s46-10 62-26c18-18 30-48 30-92 0-58-36-98-92-98z" fill="#3C3348"/>
+       <path d="M200 96c-34 0-58 28-58 66 0 22 6 38 14 50 10-22 24-32 44-32s34 10 44 32c8-12 14-28 14-50 0-38-24-66-58-66z" fill="#3C3348"/>
+    <ellipse cx="200" cy="181" rx="66" ry="77" fill="#B47A4E"/>
+    <path d="M140 201c2 34 18 58 44 68-26-2-46-22-52-52z" fill="#00000022" opacity="0.5"/>
+    
+    <path d="M164 179c9-6 20-6 28-1" stroke="#2A2422" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M208 174c9-5 20-5 28 1" stroke="#2A2422" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M169 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <path d="M213 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <circle cx="175" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="219" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M196 201c-3 9-6 14 5 15" stroke="#00000022" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M182 227c9 5 27 5 36 0" stroke="#B4635C" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    
+    
+    
+    
+  </g>
+  <circle cx="200" cy="200" r="198" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3"/>
+</svg>

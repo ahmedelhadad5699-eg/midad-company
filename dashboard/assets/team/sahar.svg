@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="صورة سحر — مدير فريق الرصد">
+  <defs>
+    <radialGradient id="bg-sahar" cx="50%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#F97362" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#F97362" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-sahar"><circle cx="200" cy="200" r="200"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-sahar)">
+    <rect width="400" height="400" fill="#0E1118"/>
+    <rect width="400" height="400" fill="url(#bg-sahar)"/>
+    <circle cx="200" cy="182" r="140" fill="#F97362" opacity="0.12"/>
+    
+    <path d="M200 400c-100 0-156-48-156-108 0-42 28-66 66-78 26 20 56 30 90 30s64-10 90-30c38 12 66 36 66 78 0 60-56 108-156 108z" fill="#F97362" opacity="0.9"/>
+    <path d="M200 400c-74 0-124-30-140-74 24-16 46-24 62-26 20 16 46 26 78 26s58-10 78-26c16 2 38 10 62 26-16 44-66 74-140 74z" fill="#DEE7F0" opacity="0.95"/>
+    <path d="M200 400c-32 0-62-4-84-12l84-96 84 96c-22 8-52 12-84 12z" fill="#F97362" opacity="0.5"/>
+    <path d="M200 292l-26 34 26 22 26-22z" fill="#8F5F3C"/>
+    <rect x="176" y="233" width="48" height="58" rx="20" fill="#8F5F3C"/>
+    <ellipse cx="135" cy="189" rx="9" ry="15" fill="#8F5F3C"/><ellipse cx="265" cy="189" rx="9" ry="15" fill="#8F5F3C"/>
+    
+    <ellipse cx="200" cy="181" rx="69" ry="86" fill="#8F5F3C"/>
+    <path d="M137 201c2 34 18 58 44 68-26-2-46-22-52-52z" fill="#00000022" opacity="0.5"/>
+    <path d="M129 173c0-46 28-74 66-74s66 28 66 74c-8-20-14-30-22-36-20 14-58 16-84 4-12 6-22 16-26 32z" fill="#7A7A82"/><path d="M137 151c10-24 32-40 58-42-20 12-34 26-42 44z" fill="#7A7A82"/>
+    <path d="M164 179c9-6 20-6 28-1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M208 174c9-5 20-5 28 1" stroke="#2A2422" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <path d="M169 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <path d="M213 189q9 -6 18 0q-9 5 -18 0z" fill="#23262B"/>
+    <circle cx="175" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="219" cy="187" r="2.6" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M196 201c-3 9-6 14 5 15" stroke="#00000022" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M180 227c10 10 30 10 40 0" stroke="#B4635C" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    
+    <g fill="none" stroke="#1B1E25" stroke-width="4.5" opacity="0.92"><rect x="160" y="175" width="36" height="28" rx="11"/><rect x="204" y="175" width="36" height="28" rx="11"/><path d="M196 187h8"/></g>
+    
+    
+  </g>
+  <circle cx="200" cy="200" r="198" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3"/>
+</svg>
