@@ -64,7 +64,14 @@ async function testAgent(a, provider, model) {
     const hits = markers.filter((m) => String(r.text).includes(m));
     res.markers_expected = markers.length;
     res.markers_hit = hits.length;
+    // فحص الدقة: أي رقم في المخرج لازم يبقى جنبه مصدر أو إشارة إنه من التوجيه،
+    // وإلا يبقى رقم مخترع — وده فشل حتى لو الرد سريع وشكله حلو.
+    const numbers = [...String(r.text).matchAll(/\d{2,}/g)].map((m) => m[0]);
+    const sourceCue = /مصدر|المصدر|بحسب|وفق|رابط|http|تقرير|البنك المركزي|الجهاز المركزي|التوجيه|مش متاح|مش مؤكد/i.test(String(r.text));
+    res.numbers = numbers.length;
+    res.source_cue = sourceCue;
     if (!r.text || res.words < 12) res.reason = `مخرج فاضي أو قصير (${res.words} كلمة)`;
+    else if (numbers.length && !sourceCue) res.reason = `أرقام من غير مصدر (${numbers.slice(0, 3).join('، ')})`;
     else if (markers.length && hits.length === 0) res.reason = `الشكل المطلوب مش موجود (متوقع: ${markers.slice(0, 3).join(' · ')})`;
     res.pass = !res.reason;
   } catch (err) {
@@ -100,10 +107,12 @@ const dir = path.join(ROOT, 'runs', `selftest-${stamp}`);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'results.json'), JSON.stringify({ at: new Date().toISOString(), provider: prov.name, model: prov.model, results }, null, 2), 'utf8');
 
-const table = ['| # | الوكيل | الفريق | الموديل | النتيجة | السبب |', '|---|---|---|---|---|---|',
-  ...results.map((r, i) => `| ${i + 1} | ${r.name} (${r.agent}) | ${r.team_name} | ${r.model || '—'} | ${r.pass ? 'ناجح' : 'فاشل'} | ${r.reason || '—'} |`)].join('\n');
+const table = ['| # | الوكيل | الفريق | الموديل | النتيجة | الزمن | الدقة | السبب |', '|---|---|---|---|---|---|---|---|',
+  ...results.map((r, i) => `| ${i + 1} | ${r.name} (${r.agent}) | ${r.team_name} | ${r.model || '—'} | ${r.pass ? 'ناجح' : 'فاشل'} | ${r.ms ? Math.round(r.ms / 100) / 10 : '—'}s | ${r.pass ? 'مطابق' : 'مخالف'} | ${r.reason || '—'} |`)].join('\n');
 fs.writeFileSync(path.join(dir, 'report.md'), `# اختبار الموظفين — ${new Date().toISOString()}\n\nالمزوّد: ${prov.name} · الموديل: ${prov.model}\n\nناجح ${results.length - failed.length} من ${results.length}\n\n${table}\n`, 'utf8');
-console.log(`\nناجح ${results.length - failed.length}/${results.length} · فشل ${failed.length}`);
+const times = results.filter((r) => r.ms).map((r) => r.ms).sort((a, b) => a - b);
+const p50 = times.length ? times[Math.floor(times.length / 2)] : 0;
+console.log(`\nناجح ${results.length - failed.length}/${results.length} · فشل ${failed.length} · وسيط الزمن ${Math.round(p50 / 1000)}s`);
 if (failed.length) console.log('فاشلين: ' + failed.map((f) => f.agent).join(', '));
 console.log(`التقرير: runs/selftest-${stamp}/`);
 process.exit(failed.length ? 1 : 0);
