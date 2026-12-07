@@ -143,7 +143,11 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
       throw err;
     }
     const data = parseBody(text);
-    return { text: (data.choices?.[0]?.message?.content || '').trim(), model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
+    const msg = data.choices?.[0]?.message || {};
+    // موديلات الاستدلال بتحط جزء من الرد في reasoning_content؛ لو content فاضي بنقرا منه
+    // بدل ما التشغيلة تفشل برد فاضي.
+    const out = (msg.content || '').trim() || (msg.reasoning_content || '').trim();
+    return { text: out, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
   }
   throw lastErr || new Error('NVIDIA: مفيش موديل متاح');
 }

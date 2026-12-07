@@ -125,7 +125,7 @@ async function planJsonOrRepair(res, provider, model) {
       system: 'حوّل الرد ده لـ JSON صحيح بس، بنفس المفاتيح والقيم، من غير أي كلام قبله أو بعده ومن غير أسوار كود.',
       user: String(res.text).slice(0, 4000),
       temperature: 0,
-      maxTokens: 900,
+      maxTokens: 2000,
       provider,
       model,
     });
@@ -135,11 +135,14 @@ async function planJsonOrRepair(res, provider, model) {
   }
 }
 
+const agentByName = new Map(org.agents.map((a) => [a.name.trim(), a]));
+
 function validatePlan(plan) {
   const steps = [];
   const seen = new Set();
   for (const raw of plan.steps || []) {
-    const agent = agentById.get(String(raw.agent || '').trim());
+    const key = String(raw.agent || '').trim();
+    const agent = agentById.get(key) || agentByName.get(key) || agentByName.get(key.replace(/\s+/g, ' '));
     if (!agent || seen.has(agent.id)) continue;
     seen.add(agent.id);
     steps.push({
@@ -243,6 +246,25 @@ ${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${clip
 (سطر واحد)`;
 }
 
+// لو الموزّع فشل مرتين: خطة ثابتة من أربع خطوات على فرق مختلفة، وبتتسجّل في التشغيلة
+// إنها احتياطية — الشركة ما بتقفش، ومحدش بيدّعي إن الموديل وزّع.
+function fallbackPlan() {
+  const want = ['yassin', 'mona', 'karim', 'hend'];
+  const picked = want.map((id) => agentById.get(id)).filter(Boolean);
+  return {
+    objective: directive.slice(0, 120),
+    audience: 'صاحب الشركة',
+    tool_query: '',
+    steps: picked.map((a, i) => ({
+      id: `s${i + 1}`,
+      agent: a.id,
+      task: i === 0 ? 'هات المعلومة والمصادر المطلوبة للتوجيه، وحدد اللي ناقص.' : i === 1 ? 'حوّل التوجيه لخطة قابلة للتنفيذ على مخرجات الخطوة السابقة.' : i === 2 ? 'اكتب المخرج النهائي بناءً على الخطة.' : 'راجع النص والاتساق قبل التسليم.',
+      why: i === 0 ? 'بدون معلومة موثقة الباقي تخمين' : i === 1 ? 'التنفيذ محتاج ترتيب' : i === 2 ? 'المخرج المطلوب' : 'مراجعة قبل التسليم',
+      depends_on: i === 0 ? [] : [`s${i}`],
+    })),
+  };
+}
+
 const state = { plan: { objective: '', audience: '' } };
 const startedAt = new Date();
 const t0 = Date.now();
@@ -266,15 +288,42 @@ const planRaw = await callModel({
   system: PLAN_SYSTEM,
   user: planPrompt(),
   temperature: 0.3,
-  maxTokens: 900,
+  maxTokens: 2000,
   provider: prov.name,
   model: prov.model,
 });
 servedBy.add(planRaw.provider || prov.name);
 modelsUsed.add(planRaw.model || prov.model);
-const planJson = await planJsonOrRepair(planRaw, planRaw.provider || prov.name, planRaw.model || prov.model);
+let planJson = await planJsonOrRepair(planRaw, planRaw.provider || prov.name, planRaw.model || prov.model);
+let planFallback = false;
+let steps;
+try {
+  steps = validatePlan(planJson);
+} catch (err) {
+  log(`  … التوزيع مرفوض (${err.message}) — محاولة تانية بمعرّفات صريحة`);
+  const retry = await callModel({
+    system: PLAN_SYSTEM,
+    user: `${planPrompt()}
+
+مهم: استخدم معرّفات الوكلاء من القائمة حرفياً زي ما هي (mona مش منى)، وردك JSON صحيح بس.`,
+    temperature: 0.2,
+    maxTokens: 2000,
+    provider: planRaw.provider || prov.name,
+    model: planRaw.model || prov.model,
+  });
+  servedBy.add(retry.provider || prov.name);
+  modelsUsed.add(retry.model || prov.model);
+  planJson = await planJsonOrRepair(retry, retry.provider || prov.name, retry.model || prov.model);
+  try {
+    steps = validatePlan(planJson);
+  } catch (err2) {
+    log(`  … التوزيع فشل مرتين (${err2.message}) — خطة احتياطية ثابتة`);
+    planJson = fallbackPlan();
+    steps = validatePlan(planJson);
+    planFallback = true;
+  }
+}
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
-const steps = validatePlan(planJson);
 
 // فريق الأدوات بيشتغل على بيانات حقيقية: بننفّذ بحث GitHub هنا ونمرّره للوكيل
 let toolSearch = null;
@@ -368,6 +417,7 @@ const run = {
   provider_actual: [...servedBy].join(' → '),
   model: prov.model,
   model_actual: [...modelsUsed].join(' → '),
+  plan_fallback: planFallback,
   company: { name: org.company.name_ar, mark: org.company.mark },
   feed: feed ? { topic: feed.topic, items: feed.items } : null,
   tool_search: toolSearch ? { query: toolSearch.query, total: toolSearch.total, repos: toolSearch.repos } : null,
