@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-07T13:16:10.474Z",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "results": [
+    {
+      "agent": "youssef",
+      "name": "يوسف",
+      "team": "edit",
+      "team_name": "تحرير",
+      "role": "ترجمة وسبتايتل",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "ms": 35004,
+      "degraded": false,
+      "words": 111,
+      "chars": 610,
+      "head": "**الترجمة:** الدولار بلغ ٥٤ جنيهًا، والتضخم تراجع إلى ١٢٪ **السبتايتل:** | التوقيت | السطر | | :--- | :--- | | 00:00:00 – 00:00:03 | الدولار بلغ ٥٤ جنيهًا | | 0",
+      "markers_expected": 4,
+      "markers_hit": 3,
+      "claims": 0,
+      "source_cue": false,
+      "pass": true
+    }
+  ]
+}
