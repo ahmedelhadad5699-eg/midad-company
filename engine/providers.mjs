@@ -40,8 +40,16 @@ function details(name) {
 
 // سلسلة الاحتياطي: المزوّد الأساسي، وبعده github-models (لو فيه توكن)، وبعده pollinations.
 // التشغيلة ما بتموتش لو المزوّد الأساسي اترفض أو خلص حصته.
+// مزوّد بيتقطع أو بيرجع استدلال من غير مخرج بيتبهدل للتشغيلة كلها: الاحتياطي بيبقى الأول.
+const degraded = new Set();
+
 function chainFor(primary) {
-  const order = [primary];
+  const order = [];
+  if (degraded.has(primary) && primary !== 'gemini' && process.env.GEMINI_API_KEY) {
+    order.push('gemini');
+    console.error(`  … ${primary} اتبهدل في التشغيلة دي — بنكمّل على gemini`);
+  }
+  order.push(primary);
   // Gemini Flash (الطبقة المجانية من Google AI Studio) ورا المزوّد الأساسي مباشرة:
   // NVIDIA بيرجع فاضي أو بيقطع النداء على فترات، والتشغيلة ما تقعش عشان كده.
   for (const p of ['gemini', 'github-models', 'pollinations']) {
@@ -172,6 +180,7 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
         if (k >= 2) deadModels.add(m);
         lastErr = new Error(`${m}: ${String(err.message).slice(0, 50)}`);
         console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — محاولة ${n}/${attempts}`);
+        degraded.add('nvidia');
         continue;
       }
       const { res, text } = out;
@@ -198,6 +207,7 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
       if (!content) {
         lastErr = new Error(reasoning ? 'رد استدلال من غير مخرج' : 'رد فاضي');
         console.error(`  … ${m} رجّع ${reasoning ? 'استدلال' : 'رد'} بدون مخرج — محاولة ${n}/${attempts}`);
+        degraded.add('nvidia');
         continue;
       }
       return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
