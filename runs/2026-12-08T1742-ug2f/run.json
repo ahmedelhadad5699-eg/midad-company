@@ -1,0 +1,597 @@
+{
+  "id": "2026-12-08T1742-ug2f",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقد",
+  "audience": "صاحب الشركة",
+  "started_at": "2026-12-08T15:27:43.478Z",
+  "finished_at": "2026-12-08T15:42:32.026Z",
+  "duration_s": 889,
+  "provider": "nvidia",
+  "provider_planned": "gemini",
+  "provider_actual": "nvidia",
+  "model": "gemini-3-flash-preview",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": true,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": {
+    "topic": "الاقتصاد المصري",
+    "items": [
+      {
+        "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+        "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "هل يواجه الاقتصاد المصري شبح الركود التضخمي؟ خبراء يوضحون - Masrawy",
+        "date": "Mon, 07 Dec 2026 11:56:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+        "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+        "source": ""
+      },
+      {
+        "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+        "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "الاقتصاد المصري يستعد لمرحلة جديدة مع انتهاء برنامج صندوق النقد الدولي - CNN Arabic",
+        "date": "Sun, 06 Dec 2026 21:07:47 GMT",
+        "source": ""
+      },
+      {
+        "title": "مع اجتماع الفيدرالي الأمريكي.. ماذا ينتظر الاقتصاد المصري من الدولار إلى الأموال الساخنة؟ - المصري اليوم",
+        "date": "Sun, 06 Dec 2026 17:55:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "خبير اقتصادي: ارتفاع أسعار الطاقة والشحن يضغط على الاقتصاد المصري - صدى البلد",
+        "date": "Sun, 06 Dec 2026 16:24:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "قرار جمهوري بتحويل حصة من عوائد جهاز مستقبل مصر إلى الخزانة العامة سنوياً - ايكونومي بلس",
+        "date": "Mon, 07 Dec 2026 17:07:35 GMT",
+        "source": ""
+      }
+    ]
+  },
+  "tool_search": {
+    "query": "developer tools",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 549438,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503684,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3351,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "donnemartin/system-design-primer",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "stars": 379720,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-09-15",
+        "open_issues": 653,
+        "archived": false,
+        "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+      },
+      {
+        "full_name": "nilbuild/developer-roadmap",
+        "url": "https://github.com/nilbuild/developer-roadmap",
+        "stars": 373534,
+        "language": "TypeScript",
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-04",
+        "open_issues": 8,
+        "archived": false,
+        "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers."
+      },
+      {
+        "full_name": "jwasham/coding-interview-university",
+        "url": "https://github.com/jwasham/coding-interview-university",
+        "stars": 365525,
+        "language": null,
+        "license": "CC-BY-SA-4.0",
+        "updated_at": "2026-11-07",
+        "open_issues": 29,
+        "archived": false,
+        "description": "A complete computer science study plan to become a software engineer."
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "stars": 344321,
+        "language": null,
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-06",
+        "open_issues": 0,
+        "archived": false,
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "stars": 342651,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 239,
+        "archived": false,
+        "description": "Skills for Real Engineers. Straight from my .agents directory."
+      },
+      {
+        "full_name": "vinta/awesome-python",
+        "url": "https://github.com/vinta/awesome-python",
+        "stars": 338795,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-05",
+        "open_issues": 24,
+        "archived": false,
+        "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "yassin",
+      "name": "ياسين",
+      "team": "research",
+      "team_name": "بحث",
+      "role": "بحث وأرقام موثقة",
+      "task": "هات المعلومة والمصادر المطلوبة للتوجيه، وحدد اللي ناقص.",
+      "why": "بدون معلومة موثقة الباقي تخمين",
+      "depends_on": [],
+      "output": "{\"tool\": \"search\", \"arguments\": {\"query\": \"سوق المحتوى العربي القصير short-form video market size 2024 2025 إحصائيات\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"أدوات مونتاج مجانية موبايل android video editor open source offline 1080p export\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"استوديوهات محتوى عربية نجحت يوتيوب تيك توك ريلز أمثلة حالة دراسة\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"جمهور المحتوى العربي الديموغرافيا اهتمامات سن جنس منصات 2024\", \"max_results\": 10}}",
+      "usage": {
+        "in": 6898,
+        "out": 322
+      },
+      "ms": 191318,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مفهوم إبداعي مكتمل من جلسة عصف ذهني، مش بحث بمصادر موثقة ولا تحديد للفجوات كما طلبت المهمة.",
+          "fix": "اعمل بحث فعلي: هات أرقام/مصادر عن سوق المحتوى العربي القصير، تكلفة أدوات مجانية، أمثلة استوديوهات مشابهة نجحت، واحتياجات جمهور الهدف — كل رقم مع مصدر مسمى أو سطر «مصدر غير متاح: …»، وحدد اللي ناقص بوضوح.",
+          "manager": "تامر",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج عبارة عن استدعاءات أداة بحث فقط، مش نتائج بحث موثقة ولا معلومات قابلة للتصرف",
+          "fix": "سلم الملخص الموثق: أرقام السوق مع مصدر وتاريخ وصفحة، أسماء أدوات مع روابط/إصدارات، أسماء استوديوهات مع أرقام أداء ومصدر، شرائح جمهور مع نسب ومصدر، وقائمة اللي لسه ناقص",
+          "manager": "تامر",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من تامر — المشكلة لسه: المخرج عبارة عن استدعاءات أداة بحث فقط، مش نتائج بحث موثقة ولا معلومات قابلة للتصرف",
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": {
+        "topic": "الاقتصاد المصري",
+        "items": [
+          {
+            "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+            "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "هل يواجه الاقتصاد المصري شبح الركود التضخمي؟ خبراء يوضحون - Masrawy",
+            "date": "Mon, 07 Dec 2026 11:56:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+            "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+            "source": ""
+          },
+          {
+            "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+            "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "الاقتصاد المصري يستعد لمرحلة جديدة مع انتهاء برنامج صندوق النقد الدولي - CNN Arabic",
+            "date": "Sun, 06 Dec 2026 21:07:47 GMT",
+            "source": ""
+          },
+          {
+            "title": "مع اجتماع الفيدرالي الأمريكي.. ماذا ينتظر الاقتصاد المصري من الدولار إلى الأموال الساخنة؟ - المصري اليوم",
+            "date": "Sun, 06 Dec 2026 17:55:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "خبير اقتصادي: ارتفاع أسعار الطاقة والشحن يضغط على الاقتصاد المصري - صدى البلد",
+            "date": "Sun, 06 Dec 2026 16:24:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "قرار جمهوري بتحويل حصة من عوائد جهاز مستقبل مصر إلى الخزانة العامة سنوياً - ايكونومي بلس",
+            "date": "Mon, 07 Dec 2026 17:07:35 GMT",
+            "source": ""
+          }
+        ]
+      },
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 6,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "حوّل التوجيه لخطة قابلة للتنفيذ على مخرجات الخطوة السابقة.",
+      "why": "التنفيذ محتاج ترتيب",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**الجمهور:** صاحب الشركة — عايز يبني استوديو منافس لمارفيل من الموبايل فقط، بأدوات مجانية، من غير كمبيوتر، وينفذ أول ٧ أيام عمليًا.\n\n**الوعد:** خطة تنفيذية يومية لـ ٧ أيام تطلع بـ «كتاب همس» للعالم + ٥ شخصيات مكتملة + ٣ إنتاجات قابلة للتنفيذ على الموبايل + خطة قنوات — كلها جاهزة للنسخ في Google Docs أوفلاين.\n\n**المحاور:**\n1. **يوم ١-٢: تثبيت العالم والشخصيات** — صاحب الشركة يسلم «كتاب همس» ≤٤٠٠ كلمة (سطر قاعدة العالم + ٥ شخصيات: اسم + قدرة + دافع + صراع) في Google Docs أوفلاين قبل نهاية يوم ٢.\n2. **يوم ٣-٤: أدوات وإنتاجات** — ياسين يسلم ٣ روابط GitHub لتطبيقات APK تعمل أوفلاين: مونتاج 1080p، أنيميشن 2D، صانع شخصيات — كل واحدة مجربة على موبايل صاحب الشركة قبل يوم ٥.\n3. **يوم ٥-٧: إنتاج أول ٣ حاجات** — تنفيذ: (أ) فيديو تقديم العالم ٦٠ ثانية، (ب) ريلز شخصية واحدة ٣٠ ثانية، (ج) ستوري بورد الحلقة الأولى — كلها بالأدوات المستلمة، من غير كمبيوتر.\n\n**أول مخرج مطلوب:** صاحب الشركة — يكتب «كتاب همس» كامل (قاعدة عالم + ٥ شخصيات مكتملة) في مستند واحد ≤٤٠٠ كلمة، عربي مصري، جاهز ينسخ في Google Docs أوفلاين، قبل نهاية يوم ٢.\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: حجم سوق الشورتس العربي 2024/2025 — محتاج تأكيد من تقارير منصات (تيك توك/ميتا/يوتيوب) أو جهة بحثية موثوقة\n- مصدر غير متاح: ديموغرافيا جمهور المحتوى العربي (سن/جنس/منصة) — محتاج تأكيد من تقارير رسمية أو دراسات ميدانية حديثة",
+      "usage": {
+        "in": 6349,
+        "out": 953
+      },
+      "ms": 63430,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 2,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "agent": "karim",
+      "name": "كريم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "سكريبتات التنفيذ",
+      "task": "اكتب المخرج النهائي بناءً على الخطة.",
+      "why": "المخرج المطلوب",
+      "depends_on": [
+        "s2",
+        "s1"
+      ],
+      "output": "**استوديو «أثر» — قانون البصمة**\n\n**الهوك (٢ ثانية)**\nبصمتك مش مجرد أثر.. دي سلاحك. في عالم كل مشاعر بتسيب بصمة مرئية، خمسة ناس اكتشفوا إنهم يقدرون يمسحوها — أو يغيروها.\n\n**المشاهد**\n١. [٣ ث] استوديو «أثر» مش استوديو أنيميشن.. ده مصنع بصمات. عالم «قانون البصمة»: ٧ مناطق كل واحدة بتتغذى على مشاعر مختلفة — الغضب في «جمر»، الحزن في «سحابة»، الأمل في «فجر».\nعلى الشاشة: خريطة يدوية بـ ٧ دوائر ملونة، أسماء المناطق بالعربي، سهم بيوضح تدفق المشاعر.\n\n٢. [٤ ث] ٥ شخصيات أصلية، مفيش حد بيطير أو بيلبس كاب. «كامل» — يمسح بصمات تانية عشان ينسى جريمة ما عملها. «سمر» — تبصم مشاعر مزيفة تبيعها لأغنياء المنطقة. «نهاد» — البصمة بتاعته مكسورة، كل لمسة بتدمر حواليه. «زياد» — قارئ البصمات الوحيد، عينه بتشوف ماضي أي حد. «ريم» — ولدت من غير بصمة، والمنطقة بتطاردها عشان كده.\nعلى الشاشة: ٥ بورتريهات بسيطة، تحت كل واحدة سطرين: القدرة + الدافع + الصراع.\n\n٣. [٣ ث] أول ٣ إنتاجات على الموبايل فقط، أدوات مجانية ١٠٠٪: (أ) فيديو تقديم العالم ٦٠ ثانية — مونتاج «VN» + أنيميشن «FlipaClip» + صوتيات «Lexis Audio». (ب) ريلز «كامل» ٣٠ ثانية — ستوري بورد يدوي صورتو بالكاميرا، مونتاج «CapCut» أوفلاين. (ج) ستوري بورد الحلقة الأولى ١٠ مشاهد — مرسوم على «Infinite Painter»، مصدّر PDF للتصوير اللاحق.\nعلى الشاشة: ٣ أيقونات تطبيقات + سهم «موبايل → يوتيوب/تيك توك/ريلز».\n\n٤. [٣ ث] خطة قنوات: يوتيوب «أثر» — فيديوهات أسبوعية ٣-٥ دقايق (عالم + شخصيات). تيك توك/ريلز «بصمة يومية» — ٣٠ ثانية شخصية/منطقة/قاعدة. شورتس «قانون البصمة» — ١٥ ثانية معلومة واحدة + تفاعل. ديسكورد «أثر لاب» — مجتمع يكتب بصماته، يصوّت على مصائر الشخصيات.\nعلى الشاشة: ٤ أيقونات منصات + جدول أسبوعي بسيط: أحد/ثلاثاء/خميس.\n\n٥. [٤ ث] ٧ أيام شغل من غير كمبيوتر: يوم ١-٢ — صاحب الشركة يكتب «كتاب همس» ≤٤٠٠ كلمة في Google Docs أوفلاين (قاعدة عالم + ٥ شخصيات). يوم ٣-٤ — ياسين يسلم ٣ روابط GitHub لتطبيقات APK تعمل أوفلاين (مونتاج 1080p، أنيميشن 2D، صانع شخصيات) مجربة على الموبايل. يوم ٥ — تنفيذ فيديو تقديم العالم ٦٠ ثانية. يوم ٦ — ريلز «كامل» ٣٠ ثانية. يوم ٧ — ستوري بورد الحلقة الأولى + رفع أول ٣ فيديوهات.\nعلى الشاشة: تقويم ٧ أيام، كل يوم مهمة واحدة مكتوبة بخط كبير.\n\n**الجملة اللي هتتقال في الآخر**\nبصمتك هتفضل محفورة.. السؤال: هتسيبها للغير، ولا تمسك القلم بنفسك؟\n\n**الرقم اللي المشاهد يفتكره**\n٧ مناطق، ٥ شخصيات، ٣ إنتاجات، ٧ أيام — استوديو واحد من الموبايل.",
+      "usage": {
+        "in": 6912,
+        "out": 1171
+      },
+      "ms": 87903,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "راجع النص والاتساق قبل التسليم.",
+      "why": "مراجعة قبل التسليم",
+      "depends_on": [
+        "s3",
+        "s1"
+      ],
+      "output": "| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n|------|---------|---------|------|--------------|\n| السبت | كتاب عالم «أثر» + ٥ شخصيات (≤٤٠٠ كلمة، Google Docs أوفلاين) | صاحب الشركة | ٠٩:٠٠–١٢:٠٠ | تدوين يدوي على ورقة → نقل لاحقاً |\n| الأحد | ٣ روابط GitHub لتطبيقات مونتاج/أنيميشن/شخصيات تعمل أوفلاين وتصدّر ١٠٨٠p (APK/كود) | باسم | ٠٩:٠٠–١٢:٠٠ | بحث على F-Droid / APKMirror يدوياً |\n| الاثنين | ستوري بورد الحلقة الأولى (١٠ مشاهد) مرسوم على Infinite Painter + PDF مصدّر | كريم | ٠٩:٠٠–١٣:٠٠ | رسم يدوي على ورق A4 → تصوير بالكاميرا |\n| الثلاثاء | فيديو تقديم العالم ٦٠ث (VN + FlipaClip + Lexis Audio) — مسودة أولى | كريم | ٠٩:٠٠–١٤:٠٠ | مونتاج على CapCut أوفلاين لو VN فشل |\n| الأربعاء | ريلز «كامل» ٣٠ث — ستوري بورد مصور بالكاميرا + مونتاج CapCut أوفلاين | كريم | ٠٩:٠٠–١٣:٠٠ | تصوير متتابع بدون ستوري بورد مسبق |\n| الخميس | إطلاق قنوات: يوتيوب «أثر» + تيك توك/ريلز «بصمة يومية» + شورتس «قانون البصمة» — رفع أول ٣ فيديوهات | صاحب الشركة + كريم | ٠٩:٠٠–١٢:٠٠ | رفع من بيانات موبايل لو الواي فاي قطع |\n| الجمعة | مراجعة تحليلات أول ٢٤س + خطة الأسبوع الثاني (مستند واحد) | فاطمة | ١٠:٠٠–١١:٣٠ | مراجعة يدوية على الورق لو التطبيقات عطلت |\n\n**أول ٣ أيام بالتفصيل**\n\n**السبت** — صاحب الشركة يكتب كتاب العالم والشخصيات في Google Docs أوفلاين (٣ ساعات). المخرج: مستند واحد ≤٤٠٠ كلمة يحتوي: مفهوم «قانون البصمة»، ٧ مناطق (جمر، سحابة، فجر، إلخ)، ٥ شخصيات لكل واحدة: القدرة + الدافع + الصراع. لو الموبايل بطّأ: يكتب على ورقة وينقل لاحقاً.\n\n**الأحد** — باسم يبحث GitHub بثلاث كلمات دقيقة: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline` — يسلم ٣ روابط مستودعات فيها APK جاهز أو كود يبني أوفلاين. لو GitHub مش متاح: يفتح F-Droid ويبحث يدوياً عن نفس الكلمات.\n\n**الاثنين** — كريم يرسم ستوري بورد الحلقة الأولى (١٠ مشاهد) على Infinite Painter، يصدر PDF. كل مشهد: كادر + حوار مختصر + ملاحظة حركة. لو التطبيق طار: يرسم على ١٠ ورقات A4، يصورهم بالكاميرا، يحول ل PDF بتطبيق «CamScanner» أوفلاين.\n\n**أكبر خطر في الجدول**: اعتماد اليومين ٣-٤ على تطبيقات محددة (Infinite Painter, VN, FlipaClip) لو كلها فشلت مع بعض — المسار البديل الجاهز: ستوري بورد ورقي + مونتاج CapCut فقط.",
+      "usage": {
+        "in": 6676,
+        "out": 1214
+      },
+      "ms": 86437,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "developer tools",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549438,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503684,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3351,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "donnemartin/system-design-primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "stars": 379720,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-09-15",
+            "open_issues": 653,
+            "archived": false,
+            "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+          },
+          {
+            "full_name": "nilbuild/developer-roadmap",
+            "url": "https://github.com/nilbuild/developer-roadmap",
+            "stars": 373534,
+            "language": "TypeScript",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-04",
+            "open_issues": 8,
+            "archived": false,
+            "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers."
+          },
+          {
+            "full_name": "jwasham/coding-interview-university",
+            "url": "https://github.com/jwasham/coding-interview-university",
+            "stars": 365525,
+            "language": null,
+            "license": "CC-BY-SA-4.0",
+            "updated_at": "2026-11-07",
+            "open_issues": 29,
+            "archived": false,
+            "description": "A complete computer science study plan to become a software engineer."
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344321,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "mattpocock/skills",
+            "url": "https://github.com/mattpocock/skills",
+            "stars": 342651,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 239,
+            "archived": false,
+            "description": "Skills for Real Engineers. Straight from my .agents directory."
+          },
+          {
+            "full_name": "vinta/awesome-python",
+            "url": "https://github.com/vinta/awesome-python",
+            "stars": 338795,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-05",
+            "open_issues": 24,
+            "archived": false,
+            "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- استوديو «أثر» ينطلق بعالم «قانون البصمة» — ٧ مناطق (جمر، سحابة، فجر، إلخ) و٥ شخصيات أصلية (كامل، سمر، نهاد، زياد، ريم) — مفيش أي حاجة منقولة من مارفل\n- أول ٣ إنتاجات تنفذ على الموبايل فقط بأدوات مجانية ١٠٠٪: (أ) فيديو تقديم العالم ٦٠ ثانية، (ب) ريلز «كامل» ٣٠ ثانية، (ج) ستوري بورد الحلقة الأولى ١٠ مشاهد\n- خطة قنوات: يوتيوب «أثر» (أسبوعي ٣-٥ دقايق)، تيك توك/ريلز «بصمة يومية» (٣٠ ثانية)، شورتس «قانون البصمة» (١٥ ثانية)، ديسكورد «أثر لاب»\n- خطة ٧ أيام قابلة للتنفيذ من غير كمبيوتر — كل يوم مهمة واحدة واضحة بمسؤول واحد ومسار بديل جاهز\n\n## اللي هيتعمل النهاردة\n1. صاحب الشركة — يكتب «كتاب همس» كامل (قاعدة عالم + ٥ شخصيات مكتملة) في Google Docs أوفلاين ≤٤٠٠ كلمة، عربي مصري، قبل نهاية يوم ٢ (السبت ٠٩:٠٠–١٢:٠٠)\n2. باسم — يبحث GitHub بثلاث كلمات دقيقة: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline` — يسلم ٣ روابط مستودعات فيها APK جاهز أو كود يبني أوفلاين، قبل ١٢ ظهراً الأحد\n3. كريم — يرسم ستوري بورد الحلقة الأولى (١٠ مشاهد) على Infinite Painter، يصدر PDF، كل مشهد: كادر + حوار مختصر + ملاحظة حركة، الاثنين ٠٩:٠٠–١٣:٠٠\n4. كريم — ينفذ فيديو تقديم العالم ٦٠ث (VN + FlipaClip + Lexis Audio) مسودة أولى، الثلاثاء ٠٩:٠٠–١٤:٠٠\n5. كريم — ينفذ ريلز «كامل» ٣٠ث (ستوري بورد مصور بالكاميرا + مونتاج CapCut أوفلاين)، الأربعاء ٠٩:٠٠–١٣:٠٠\n6. صاحب الشركة + كريم — يطلقون القنوات ويرفعون أول ٣ فيديوهات، الخميس ٠٩:٠٠–١٢:٠٠\n7. فاطمة — تراجع تحليلات أول ٢٤ ساعة وتكتب خطة الأسبوع الثاني في مستند واحد، الجمعة ١٠:٠٠–١١:٣٠\n\n## الأرقام\n- ٧ مناطق، ٥ شخصيات، ٣ إنتاجات، ٧ أيام — من سكريبت كريم\n- حجم سوق الشورتس العربي ٢٠٢٤/٢٠٢٥ — **مفيش رقم مؤكد** (محتاج تأكيد من تقارير تيك توك/ميتا/يوتيوب أو جهة بحثية موثوقة)\n- ديموغرافيا جمهور المحتوى العربي (سن/جنس/منصة) — **مفيش رقم مؤكد** (محتاج تأكيد من تقارير رسمية أو دراسات ميدانية حديثة)\n- تطبيقات مستهدفة: VN، FlipaClip، Lexis Audio، CapCut، Infinite Painter — من خطة فاطمة وكريم\n\n## الخطر الأول\nاعتماد اليومين ٣-٤ على تطبيقات محددة (Infinite Painter، VN، FlipaClip) لو كلها فشلت مع بعض — المسار البديل الجاهز: ستوري بورد ورقي + مونتاج CapCut فقط.\n\n## الخطوة الجاية\nصاحب الشركة يفتح Google Docs أوفلاين دلوقتي ويكتب «كتاب همس» ≤٤٠٠ كلمة (قاعدة عالم + ٥ شخصيات: القدرة + الدافع + الصراع) قبل نهاية النهار.\n\n# ملفات الفريق كاملة\n\n---\n\n## ياسين — بحث وأرقام موثقة\n{\"tool\": \"search\", \"arguments\": {\"query\": \"سوق المحتوى العربي القصير short-form video market size 2024 2025 إحصائيات\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"أدوات مونتاج مجانية موبايل android video editor open source offline 1080p export\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"استوديوهات محتوى عربية نجحت يوتيوب تيك توك ريلز أمثلة حالة دراسة\", \"max_results\": 10}}\n{\"tool\": \"search\", \"arguments\": {\"query\": \"جمهور المحتوى العربي الديموغرافيا اهتمامات سن جنس منصات 2024\", \"max_results\": 10}}\n\n---\n\n## منى — العالم والشخصيات وخطة المحتوى\n**الجمهور:** صاحب الشركة — عايز يبني استوديو منافس لمارفيل من الموبايل فقط، بأدوات مجانية، من غير كمبيوتر، وينفذ أول ٧ أيام عمليًا.\n\n**الوعد:** خطة تنفيذية يومية لـ ٧ أيام تطلع بـ «كتاب همس» للعالم + ٥ شخصيات مكتملة + ٣ إنتاجات قابلة للتنفيذ على الموبايل + خطة قنوات — كلها جاهزة للنسخ في Google Docs أوفلاين.\n\n**المحاور:**\n1. **يوم ١-٢: تثبيت العالم والشخصيات** — صاحب الشركة يسلم «كتاب همس» ≤٤٠٠ كلمة (سطر قاعدة العالم + ٥ شخصيات: اسم + قدرة + دافع + صراع) في Google Docs أوفلاين قبل نهاية يوم ٢.\n2. **يوم ٣-٤: أدوات وإنتاجات** — ياسين يسلم ٣ روابط GitHub لتطبيقات APK تعمل أوفلاين: مونتاج 1080p، أنيميشن 2D، صانع شخصيات — كل واحدة مجربة على موبايل صاحب الشركة قبل يوم ٥.\n3. **يوم ٥-٧: إنتاج أول ٣ حاجات** — تنفيذ: (أ) فيديو تقديم العالم ٦٠ ثانية، (ب) ريلز شخصية واحدة ٣٠ ثانية، (ج) ستوري بورد الحلقة الأولى — كلها بالأدوات المستلمة، من غير كمبيوتر.\n\n**أول مخرج مطلوب:** صاحب الشركة — يكتب «كتاب همس» كامل (قاعدة عالم + ٥ شخصيات مكتملة) في مستند واحد ≤٤٠٠ كلمة، عربي مصري، جاهز ينسخ في Google Docs أوفلاين، قبل نهاية يوم ٢.\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: حجم سوق الشورتس العربي 2024/2025 — محتاج تأكيد من تقارير منصات (تيك توك/ميتا/يوتيوب) أو جهة بحثية موثوقة\n- مصدر غير متاح: ديموغرافيا جمهور المحتوى العربي (سن/جنس/منصة) — محتاج تأكيد من تقارير رسمية أو دراسات ميدانية حديثة\n\n---\n\n## كريم — سكريبتات التنفيذ\n**استوديو «أثر» — قانون البصمة**\n\n**الهوك (٢ ثانية)**\nبصمتك مش مجرد أثر.. دي سلاحك. في عالم كل مشاعر بتسيب بصمة مرئية، خمسة ناس اكتشفوا إنهم يقدرون يمسحوها — أو يغيروها.\n\n**المشاهد**\n١. [٣ ث] استوديو «أثر» مش استوديو أنيميشن.. ده مصنع بصمات. عالم «قانون البصمة»: ٧ مناطق كل واحدة بتتغذى على مشاعر مختلفة — الغضب في «جمر»، الحزن في «سحابة»، الأمل في «فجر».\nعلى الشاشة: خريطة يدوية بـ ٧ دوائر ملونة، أسماء المناطق بالعربي، سهم بيوضح تدفق المشاعر.\n\n٢. [٤ ث] ٥ شخصيات أصلية، مفيش حد بيطير أو بيلبس كاب. «كامل» — يمسح بصمات تانية عشان ينسى جريمة ما عملها. «سمر» — تبصم مشاعر مزيفة تبيعها لأغنياء المنطقة. «نهاد» — البصمة بتاعته مكسورة، كل لمسة بتدمر حواليه. «زياد» — قارئ البصمات الوحيد، عينه بتشوف ماضي أي حد. «ريم» — ولدت من غير بصمة، والمنطقة بتطاردها عشان كده.\nعلى الشاشة: ٥ بورتريهات بسيطة، تحت كل واحدة سطرين: القدرة + الدافع + الصراع.\n\n٣. [٣ ث] أول ٣ إنتاجات على الموبايل فقط، أدوات مجانية ١٠٠٪: (أ) فيديو تقديم العالم ٦٠ ثانية — مونتاج «VN» + أنيميشن «FlipaClip» + صوتيات «Lexis Audio». (ب) ريلز «كامل» ٣٠ ثانية — ستوري بورد يدوي صورتو بالكاميرا، مونتاج «CapCut» أوفلاين. (ج) ستوري بورد الحلقة الأولى ١٠ مشاهد — مرسوم على «Infinite Painter»، مصدّر PDF للتصوير اللاحق.\nعلى الشاشة: ٣ أيقونات تطبيقات + سهم «موبايل → يوتيوب/تيك توك/ريلز».\n\n٤. [٣ ث] خطة قنوات: يوتيوب «أثر» — فيديوهات أسبوعية ٣-٥ دقايق (عالم + شخصيات). تيك توك/ريلز «بصمة يومية» — ٣٠ ثانية شخصية/منطقة/قاعدة. شورتس «قانون البصمة» — ١٥ ثانية معلومة واحدة + تفاعل. ديسكورد «أثر لاب» — مجتمع يكتب بصماته، يصوّت على مصائر الشخصيات.\nعلى الشاشة: ٤ أيقونات منصات + جدول أسبوعي بسيط: أحد/ثلاثاء/خميس.\n\n٥. [٤ ث] ٧ أيام شغل من غير كمبيوتر: يوم ١-٢ — صاحب الشركة يكتب «كتاب همس» ≤٤٠٠ كلمة في Google Docs أوفلاين (قاعدة عالم + ٥ شخصيات). يوم ٣-٤ — ياسين يسلم ٣ روابط GitHub لتطبيقات APK تعمل أوفلاين (مونتاج 1080p، أنيميشن 2D، صانع شخصيات) مجربة على الموبايل. يوم ٥ — تنفيذ فيديو تقديم العالم ٦٠ ثانية. يوم ٦ — ريلز «كامل» ٣٠ ثانية. يوم ٧ — ستوري بورد الحلقة الأولى + رفع أول ٣ فيديوهات.\nعلى الشاشة: تقويم ٧ أيام، كل يوم مهمة واحدة مكتوبة بخط كبير.\n\n**الجملة اللي هتتقال في الآخر**\nبصمتك هتفضل محفورة.. السؤال: هتسيبها للغير، ولا تمسك القلم بنفسك؟\n\n**الرقم اللي المشاهد يفتكره**\n٧ مناطق، ٥ شخصيات، ٣ إنتاجات، ٧ أيام — استوديو واحد من الموبايل.\n\n---\n\n## فاطمة — خطة التنفيذ والجدولة\n| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n|------|---------|---------|------|--------------|\n| السبت | كتاب عالم «أثر» + ٥ شخصيات (≤٤٠٠ كلمة، Google Docs أوفلاين) | صاحب الشركة | ٠٩:٠٠–١٢:٠٠ | تدوين يدوي على ورقة → نقل لاحقاً |\n| الأحد | ٣ روابط GitHub لتطبيقات مونتاج/أنيميشن/شخصيات تعمل أوفلاين وتصدّر ١٠٨٠p (APK/كود) | باسم | ٠٩:٠٠–١٢:٠٠ | بحث على F-Droid / APKMirror يدوياً |\n| الاثنين | ستوري بورد الحلقة الأولى (١٠ مشاهد) مرسوم على Infinite Painter + PDF مصدّر | كريم | ٠٩:٠٠–١٣:٠٠ | رسم يدوي على ورق A4 → تصوير بالكاميرا |\n| الثلاثاء | فيديو تقديم العالم ٦٠ث (VN + FlipaClip + Lexis Audio) — مسودة أولى | كريم | ٠٩:٠٠–١٤:٠٠ | مونتاج على CapCut أوفلاين لو VN فشل |\n| الأربعاء | ريلز «كامل» ٣٠ث — ستوري بورد مصور بالكاميرا + مونتاج CapCut أوفلاين | كريم | ٠٩:٠٠–١٣:٠٠ | تصوير متتابع بدون ستوري بورد مسبق |\n| الخميس | إطلاق قنوات: يوتيوب «أثر» + تيك توك/ريلز «بصمة يومية» + شورتس «قانون البصمة» — رفع أول ٣ فيديوهات | صاحب الشركة + كريم | ٠٩:٠٠–١٢:٠٠ | رفع من بيانات موبايل لو الواي فاي قطع |\n| الجمعة | مراجعة تحليلات أول ٢٤س + خطة الأسبوع الثاني (مستند واحد) | فاطمة | ١٠:٠٠–١١:٣٠ | مراجعة يدوية على الورق لو التطبيقات عطلت |\n\n**أول ٣ أيام بالتفصيل**\n\n**السبت** — صاحب الشركة يكتب كتاب العالم والشخصيات في Google Docs أوفلاين (٣ ساعات). المخرج: مستند واحد ≤٤٠٠ كلمة يحتوي: مفهوم «قانون البصمة»، ٧ مناطق (جمر، سحابة، فجر، إلخ)، ٥ شخصيات لكل واحدة: القدرة + الدافع + الصراع. لو الموبايل بطّأ: يكتب على ورقة وينقل لاحقاً.\n\n**الأحد** — باسم يبحث GitHub بثلاث كلمات دقيقة: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline` — يسلم ٣ روابط مستودعات فيها APK جاهز أو كود يبني أوفلاين. لو GitHub مش متاح: يفتح F-Droid ويبحث يدوياً عن نفس الكلمات.\n\n**الاثنين** — كريم يرسم ستوري بورد الحلقة الأولى (١٠ مشاهد) على Infinite Painter، يصدر PDF. كل مشهد: كادر + حوار مختصر + ملاحظة حركة. لو التطبيق طار: يرسم على ١٠ ورقات A4، يصورهم بالكاميرا، يحول ل PDF بتطبيق «CamScanner» أوفلاين.\n\n**أكبر خطر في الجدول**: اعتماد اليومين ٣-٤ على تطبيقات محددة (Infinite Painter, VN, FlipaClip) لو كلها فشلت مع بعض — المسار البديل الجاهز: ستوري بورد ورقي + مونتاج CapCut فقط.",
+    "note": "التجميع اتقطع — مخرجات الفريق اتضافت كاملة"
+  },
+  "stats": {
+    "waves": 4,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 2,
+    "unsourced_notes": 2,
+    "send_back_steps": 1,
+    "max_parallel": 1,
+    "calls": 12,
+    "tokens_in": 44502,
+    "tokens_out": 10061,
+    "agents": 4,
+    "teams": 3,
+    "words": 2601
+  },
+  "headline": "- استوديو «أثر» ينطلق بعالم «قانون البصمة» — ٧ مناطق (جمر، سحابة، فجر، إلخ) و٥ شخصيات أصلية (كامل، سمر، نهاد، زياد، ريم) — مفيش أي حاجة منقولة من مارفل"
+}
