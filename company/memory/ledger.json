@@ -635,6 +635,11 @@
     "رصد أحدث عناوين الاقتصاد المصري، واختيار ٣ أفكار محتوى مناسب"
   ],
   "tools": [
+    "rust-unofficial/awesome-rust",
+    "fffaraz/awesome-cpp",
+    "punkpeye/awesome-mcp-servers",
+    "jaywcjlove/awesome-mac",
+    "msitarzewski/agency-agents",
     "ripienaar/free-for-dev",
     "avelino/awesome-go",
     "vinta/awesome-python",
