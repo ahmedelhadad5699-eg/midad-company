@@ -661,7 +661,7 @@ try {
     system: FINAL_SYSTEM,
     user: finalPrompt(steps),
     temperature: 0.4,
-    maxTokens: 2200,
+    maxTokens: 4000,
     provider: prov.name,
     model: prov.model,
   });
@@ -682,7 +682,7 @@ const stepsChars = steps.reduce((a, s) => a + (s.output || '').length, 0);
 const synth = String(finalRes.text || '').trim();
 const lastChar = synth.slice(-1);
 const endsClean = '.!?:؟»)]*"'.includes(lastChar) || synth.endsWith('**');
-const looksCut = synth.length < 1200 || (!endsClean && synth.length < stepsChars * 0.6);
+const looksCut = synth.length < 1200 || !endsClean || synth.length < stepsChars * 0.6;
 if (looksCut && stepsChars > synth.length) {
   const appendix = steps
     .filter((s) => s.output)
