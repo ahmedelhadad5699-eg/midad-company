@@ -231,7 +231,7 @@ ${memoryBlock}
 
 شغل الفريق بالترتيب:
 
-${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${clip(s.output, 2400)}`).join('\n\n')}
+${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${s.failed ? `[مخرج ناقص: ${s.error}]` : clip(s.output, 2400)}`).join('\n\n')}
 
 سلّم النتيجة النهائية في ماركداون بالعربي المصري، بالعناوين دي بالظبط وبالترتيب:
 ## القرار
@@ -362,18 +362,33 @@ const waves = [...new Set(steps.map((s) => depthOf.get(s.id)))]
   .sort((a, b) => a - b)
   .map((d) => steps.filter((s) => depthOf.get(s.id) === d));
 
+// خطوة واحدة ما تعلّقش التشغيلة: لو عدّت المدة، بنسيبها ونكمّل باللي معانا ونسجّل إنها عدّت الوقت.
+function withTimeout(promise, ms, step) {
+  let timer;
+  const guard = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const e = new Error(`الخطوة عدّت ${Math.round(ms / 1000)} ثانية`);
+      e.stepTimeout = true;
+      reject(e);
+    }, ms);
+  });
+  return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
+}
+
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 100000);
+
 async function runStep(step) {
   const started = Date.now();
   log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
   log(`   ${clip(step.task, 110)}`);
-  const res = await callModel({
+  const res = await withTimeout(callModel({
     system: promptFor(step.agent),
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
     maxTokens: 1000,
     provider: prov.name,
     model: prov.model,
-  });
+  }), STEP_TIMEOUT_MS, step);
   step.output = res.text;
   step.usage = res.usage;
   step.provider = res.provider || prov.name;
@@ -387,9 +402,22 @@ async function runStep(step) {
   log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة`);
 }
 
+let stepFailures = 0;
 for (const wave of waves) {
   if (wave.length > 1) log(`  ⇉ ${wave.length} وكلاء بيشتغلوا مع بعض: ${wave.map((s) => s.name).join('، ')}`);
-  await Promise.all(wave.map(runStep));
+  await Promise.all(
+    wave.map(async (s) => {
+      try {
+        await runStep(s);
+      } catch (err) {
+        stepFailures += 1;
+        s.failed = true;
+        s.error = String(err.message || err).slice(0, 160);
+        calls += 1;
+        log(`   ✗ ${s.name}: ${s.error} — التشغيلة هتكمّل من غير مخرجه`);
+      }
+    }),
+  );
 }
 
 log('③ سالم بيجمّع النتيجة النهائية…');
@@ -439,12 +467,14 @@ const run = {
   steps: steps.map((s) => ({
     id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
+    failed: !!s.failed, error: s.error || null,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
   })),
   final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
   stats: {
     waves: waves.length,
+    step_failures: stepFailures,
     max_parallel: Math.max(...waves.map((w) => w.length)),
     calls,
     tokens_in: tokensIn,

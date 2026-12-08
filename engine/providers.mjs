@@ -7,6 +7,9 @@
 // echo           → تشغيل جاف للاختبار: بيرجّع نص ثابت ومش بيتظاهر إنه نموذج
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
+const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 75000);
+const timeoutSignal = () => AbortSignal.timeout(HTTP_TIMEOUT_MS);
 
 export function providerInfo() {
   const forced = process.env.PROVIDER || '';
@@ -42,6 +45,9 @@ function chainFor(primary) {
   for (const p of ['github-models', 'pollinations']) {
     if (p === primary) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
+    // pollinations محدود بـ رد واحد كل ٤٥ ثانية، فممنوع يدخل تشغيلة فيها مزوّد بمفتاح:
+    // كان بيخلي خطوة واحدة تاخد ٦ دقايق. بيتفعّل بس لو مفيش أي مزوّد بمفتاح.
+    if (p === 'pollinations' && primary !== 'pollinations' && process.env.POLLINATIONS_FALLBACK !== '1') continue;
     order.push(p);
   }
   return process.env.NO_FALLBACK === '1' ? [primary] : order;
@@ -70,7 +76,7 @@ async function attempt(p, opts) {
   if (p === 'echo') return { ...(await echo(body)), provider: p };
 
   let lastErr;
-  const tries = p === 'pollinations' ? 4 : 3;
+  const tries = p === 'pollinations' ? 2 : 2;
   for (let n = 1; n <= tries; n++) {
     try {
       const res = p === 'nvidia' ? await nvidia(body) : p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
@@ -101,7 +107,7 @@ let nvidiaCatalogue;
 async function nvidiaAvailable() {
   if (nvidiaCatalogue !== undefined) return nvidiaCatalogue;
   try {
-    const res = await fetch('https://integrate.api.nvidia.com/v1/models', { headers: { Accept: 'application/json' } });
+    const res = await fetch('https://integrate.api.nvidia.com/v1/models', { headers: { Accept: 'application/json' }, signal: timeoutSignal() });
     if (!res.ok) throw new Error(`models ${res.status}`);
     const data = JSON.parse(await res.text());
     nvidiaCatalogue = new Set((data.data || []).map((m) => m.id).filter((id) => id && !NOT_CHAT.test(id)));
@@ -125,7 +131,7 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
   let lastErr;
   for (let i = 0; i < list.length; i++) {
     const m = list[i];
-    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
@@ -148,16 +154,14 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
     // بدل ما التشغيلة تفشل برد فاضي.
     const content = (msg.content || '').trim();
     const reasoning = (msg.reasoning_content || '').trim();
-    if (!content && reasoning && i === 0) {
-      // الاستدلال مش مخرج: بنعيد النداء مرة واحدة قبل ما نعتبره رد.
-      console.error('  … الرد جه استدلال بس — إعادة نداء واحدة');
-      continue;
-    }
     if (!content) {
-      // مفيش مخرج خالص: بنعتبرها فشل للنداء ده، والسلسلة بتجرّب مزوّد تاني بدل ما نسلّم استدلال.
-      const e = new Error('رد فاضي من الموديل (استدلال بس)');
-      e.status = undefined;
-      throw e;
+      // الاستدلال مش مخرج. بدل ما نسيب NVIDIA ونهرب لمزوّد بطيء، بنجرّب موديل تاني عنده.
+      lastErr = new Error(reasoning ? 'رد استدلال من غير مخرج' : 'رد فاضي');
+      if (i < list.length - 1) {
+        console.error(`  … ${m} رجّع استدلال بدون مخرج — بجرّب ${list[i + 1]}`);
+        continue;
+      }
+      throw lastErr;
     }
     return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
   }
@@ -167,7 +171,7 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
 async function githubModels({ system, user, temperature, maxTokens, model }) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error('GITHUB_TOKEN مش موجود');
-  const res = await fetch('https://models.github.ai/inference/chat/completions', {
+  const res = await fetch('https://models.github.ai/inference/chat/completions', { signal: timeoutSignal(),
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
@@ -206,7 +210,7 @@ async function pollinations({ system, user, temperature, maxTokens, model }) {
     await sleep(wait);
   }
   lastPollination = Date.now();
-  const res = await fetch('https://text.pollinations.ai/openai', {
+  const res = await fetch('https://text.pollinations.ai/openai', { signal: timeoutSignal(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -228,7 +232,7 @@ async function pollinations({ system, user, temperature, maxTokens, model }) {
 async function gemini({ system, user, temperature, maxTokens, model }) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY مش موجود');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: timeoutSignal(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
@@ -248,7 +252,7 @@ async function gemini({ system, user, temperature, maxTokens, model }) {
 }
 
 async function compat({ system, user, temperature, maxTokens, model }) {
-  const res = await fetch(`${process.env.OPENAI_BASE_URL.replace(/\/$/, '')}/chat/completions`, {
+  const res = await fetch(`${process.env.OPENAI_BASE_URL.replace(/\/$/, '')}/chat/completions`, { signal: timeoutSignal(),
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
