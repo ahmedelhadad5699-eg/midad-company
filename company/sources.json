@@ -124,6 +124,15 @@
       "date": "29 أكتوبر 2026",
       "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
       "referer": "https://www.cbe.org.eg/"
+    },
+    {
+      "id": "capmas-cpi",
+      "type": "news-api",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين",
+      "api": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "match": "أسعار المستهلكين|التضخم",
+      "date": "",
+      "max": 2
     }
   ]
 }
