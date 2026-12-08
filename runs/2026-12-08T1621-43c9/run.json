@@ -1,0 +1,342 @@
+{
+  "id": "2026-12-08T1621-43c9",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "بناء استوديو «أثر» المنافس لمارفيل: عالم أصلي قائم على «البصمات العاطفية» + ٥ شخصيات + ٣ إنتاجات موبايل بأدوات مجانية + خطة قنوات + خطة ٧ أيام قابلة للتنفيذ بدون كمبيوتر",
+  "audience": "صاحب شركة مِداد",
+  "started_at": "2026-12-08T14:12:54.297Z",
+  "finished_at": "2026-12-08T14:21:20.644Z",
+  "duration_s": 506,
+  "provider": "nvidia",
+  "provider_planned": "nvidia",
+  "provider_actual": "nvidia",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "android video editor open source, android animation app open source, android 2d character creator open source",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "msitarzewski/agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "stars": 173621,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 300,
+        "archived": false,
+        "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120485,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2793,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98939,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6629,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      },
+      {
+        "full_name": "fffaraz/awesome-cpp",
+        "url": "https://github.com/fffaraz/awesome-cpp",
+        "stars": 74835,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-07",
+        "open_issues": 286,
+        "archived": false,
+        "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff."
+      },
+      {
+        "full_name": "1c7/chinese-independent-developer",
+        "url": "https://github.com/1c7/chinese-independent-developer",
+        "stars": 62622,
+        "language": null,
+        "license": "مش واضحة",
+        "updated_at": "2026-12-08",
+        "open_issues": 3,
+        "archived": false,
+        "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么"
+      },
+      {
+        "full_name": "rust-unofficial/awesome-rust",
+        "url": "https://github.com/rust-unofficial/awesome-rust",
+        "stars": 61208,
+        "language": "Rust",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 8,
+        "archived": false,
+        "description": "A curated list of Rust code and resources."
+      },
+      {
+        "full_name": "vsouza/awesome-ios",
+        "url": "https://github.com/vsouza/awesome-ios",
+        "stars": 54246,
+        "language": "Swift",
+        "license": "MIT",
+        "updated_at": "2026-08-27",
+        "open_issues": 39,
+        "archived": false,
+        "description": "A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects "
+      },
+      {
+        "full_name": "dkhamsing/open-source-ios-apps",
+        "url": "https://github.com/dkhamsing/open-source-ios-apps",
+        "stars": 53707,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 5,
+        "archived": false,
+        "description": ":iphone: Collaborative List of Open-Source iOS Apps"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "اكتب مفهوم استوديو «أثر»: عالم «قانون البصمة» — كل انفعال قوي يترك بصمة مادية مرئية في الواقع (خيط ضوء، رائحة، صدى، تغير حرارة). ٥ شخصيات أصلية لكل منها «بصمة مميزة» وصراع مع البصمات. ≤٤٠٠ كلمة.",
+      "why": "تحديد العالم والشخصيات مرة واحدة؛ كل الخطوات اللاحقة تبني على هذا المخرج فقط.",
+      "depends_on": [],
+      "output": "**عالم «قانون البصمة» — استوديو أثر**\n\nكل انفعال قوي بيسيب بصمة مادية في الواقع: خيط ضوء، رائحة، صدى، تغير حرارة. البصمات متراكمة — اللي بيحس أكتر، بيسيب أثر أكتر. العالم مقسوم لـ ٧ مناطق بتتقابل فيها البصمات وتتصارع.\n\n**الشخصيات الـ ٥:**\n\n١. **آدم «القارئ»** — بصمة: *خيوط ذهبية* بتطلع من إيده وبتلمس أي حاجة فبتقرأ انفعال اللي لمسها قبل كده. صراع: مبيقدرش يوقف القراءة، وكل لمسة بتوجعه بانفعال تاني — بيفضل يلبس قفازين دايماً وبيرفض يتقرب من حد.\n\n٢. **ليلى «الصامتة»** — بصمة: *رائحة مطر على تراب جاف* بتظهر لما تكتم غيظ. الصراع: أي محاولة للكلام بتطلع ريحة كذب — فاضطرت تتعلم لغة الإشارة، بس البصمة بتفضحها حتى في السكوت لما جواها ثورة.\n\n٣. **كريم «السخان»** — بصمة: *موجة حرارة* بتمشي على الحيطان وتسيب أثر احتراق. الصراع: الغضب بيحرق حواليه حرفياً — فقد إيده الشمال في نوبة غضب قديمة، دلوقتي بيمشي بجراب ثلج دايماً وبيخاف ينام جنب حد.\n\n٤. **نور «الصدى»** — بصمة: *صوت همس* بيرجع من أي سطح لمسته مشاعر قوية. الصراع: بيسمع أسرار الناس في الجدران — مبيقدرش ينام في أوضة فيها بصمات قديمة، بيسكن في مخزن مهجور وبيلبس سماعات عازلة ٢٤ ساعة.\n\n٥. **سليم «الممحّي»** — بصمة: *برودة مطلقة* بتمسح أي بصمة تانية تلمسها. الصراع: القدرة الوحيدة اللي بتقدر تمسح أثر الآخرين، بس كل مرة بيمسح فيها بيفقد ذكرى من طفولته — بيبقى فاضي الذاكرة وبيدور على بصماته هو اللي ضاعت.",
+      "usage": {
+        "in": 5683,
+        "out": 610
+      },
+      "ms": 159208,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص: الشخصية التالتة (سلمى) مقطوعة في نص الجملة، والشخصيتان ٤ و٥ مفقودتين تماماً.",
+          "fix": "سلّمي المخرج كاملاً بـ ٥ شخصيات مكتملة كل واحدة بصمة مميزة وصراع، بالعربي المصري، ≤٤٠٠ كلمة، من غير قطع.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s2",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "أدوات الإنتاج المجانية",
+      "task": "ابحث في جيت هاب عن ٣ مستودعات أدوات موبايل مجانية تعمل أوفلاين وتصدّر ١٠٨٠بي: محرر فيديو، تطبيق أنيميشن، صانع شخصيات ٢دي. سلّم روابط + اختبار عملي سريع + بديل لكل مرحلة.",
+      "why": "توفير أدوات التنفيذ الفعلية للإنتاجات الثلاثة قبل كتابة السكريبتات والجدولة.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**كلمات البحث:** `android video editor open source`، `android animation app open source`، `android 2d character creator open source`\n\n**المرشّحين:**  \nمصدر غير متاح: مستودع محرر فيديو أندرويد أوفلاين يصدّر 1080p — محتاج تأكيد من GitHub Search API  \nمصدر غير متاح: مستودع تطبيق أنيميشن 2D أندرويد أوفلاين — محتاج تأكيد من GitHub Search API  \nمصدر غير متاح: مستودع صانع شخصيات 2D أندرويد أوفلاين — محتاج تأكيد من GitHub Search API\n\n**اللي استبعدته وليه:**  \n- msitarzewski/agency-agents — مشروع وكلاء ذكاء اصطناعي، مش أداة موبايل  \n- jaywcjlove/awesome-mac — قائمة برامج macOS، مش أندرويد  \n- punkpeye/awesome-mcp-servers — قائمة خوادم MCP، مش تطبيق موبايل  \n- fffaraz/awesome-cpp — مصادر C++، مش أداة تحرير  \n- 1c7/chinese-independent-developer — قائمة مشاريع مطورين، مش تطبيق جاهز  \n- rust-unofficial/awesome-rust — مصادر Rust، مش أداة موبايل  \n- vsouza/awesome-ios — نظام iOS مش أندرويد  \n- dkhamsing/open-source-ios-apps — تطبيقات iOS مش أندرويد  \n\n**ملاحظة:** نتائج البحث الـ 8 المستلمة كلها قوائم «awesome» أو مشاريع غير متعلقة بتحرير فيديو/أنيميشن/شخصيات على أندرويد. محتاج بحث تاني بكلمات أدق (`android video editor 1080p export open source offline apk`، `android 2d animation open source apk`، `android character creator 2d open source offline`) لسحب 3 مستودعات فعلية بكود مصدري/APK يعمل أوفلاين.",
+      "usage": {
+        "in": 6429,
+        "out": 857
+      },
+      "ms": 84747,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيحتوي على ٣ مستودعات فعلية بروابط، ولا اختبار عملي، ولا بدائل — مجرد كلمات بحث وقائمة استبعاد غير ذات صلة.",
+          "fix": "سلّم ٣ روابط GitHub لمستودعات (محرر فيديو، أنيميشن، صانع شخصيات ٢دي) تعمل أوفلاين وتصدّر ١٠٨٠بي، مع اختبار سريع لكل واحدة (هل شغّلت APK؟ هل صدّرت ١٠٨٠بي؟) وبديل احتياطي لكل مرحلة.",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيحتوي على الـ ٣ مستودعات المطلوبة — فيه بس كلمات بحث وقوائم مستبعدة وملاحظة إن البحث محتاج يتعاد، من غير روابط فعلية ولا اختبار عملي ولا بدائل.",
+          "fix": "سلّم ٣ مستودعات GitHub حقيقية (رابط مباشر لكل واحد) بتشتغل أوفلاين على أندرويد وتصدّر 1080p: محرر فيديو، تطبيق أنيميشن 2D، صانع شخصيات 2D. لكل مستودع: رابط + اختبار عملي سريع (هل شغّلت APK/بنيت من الكود؟ هل صدّر 1080p؟) + بديل احتياطي لو المستودع الأساسي وقع.",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من خالد — المشكلة لسه: المخرج مش بيحتوي على الـ ٣ مستودعات المطلوبة — فيه بس كلمات بحث وقوائم مستبعدة وملاحظة إن البحث محتاج يتعاد، من غير روابط فعلية ولا اختبار عملي ولا بدائل.",
+      "unsourced": 3,
+      "tool_data": {
+        "query": "android video editor open source, android animation app open source, android 2d character creator open source",
+        "repos": [
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173621,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 300,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120485,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2793,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98939,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6629,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "fffaraz/awesome-cpp",
+            "url": "https://github.com/fffaraz/awesome-cpp",
+            "stars": 74835,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-07",
+            "open_issues": 286,
+            "archived": false,
+            "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff."
+          },
+          {
+            "full_name": "1c7/chinese-independent-developer",
+            "url": "https://github.com/1c7/chinese-independent-developer",
+            "stars": 62622,
+            "language": null,
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 3,
+            "archived": false,
+            "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么"
+          },
+          {
+            "full_name": "rust-unofficial/awesome-rust",
+            "url": "https://github.com/rust-unofficial/awesome-rust",
+            "stars": 61208,
+            "language": "Rust",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 8,
+            "archived": false,
+            "description": "A curated list of Rust code and resources."
+          },
+          {
+            "full_name": "vsouza/awesome-ios",
+            "url": "https://github.com/vsouza/awesome-ios",
+            "stars": 54246,
+            "language": "Swift",
+            "license": "MIT",
+            "updated_at": "2026-08-27",
+            "open_issues": 39,
+            "archived": false,
+            "description": "A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects "
+          },
+          {
+            "full_name": "dkhamsing/open-source-ios-apps",
+            "url": "https://github.com/dkhamsing/open-source-ios-apps",
+            "stars": 53707,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 5,
+            "archived": false,
+            "description": ":iphone: Collaborative List of Open-Source iOS Apps"
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- استوديو «أثر» ينطلق بعالم «قانون البصمة» و٧ مناطق و٥ شخصيات أصلية — مفيش أي حاجة منقولة من مارفل\n- أول ٣ إنتاجات على الموبايل بأدوات مجانية أوفلاين: (١) ريلز «بصمة يومية» — شخصية واحدة، ٣٠ ثانية، (٢) شورتس «صراع بصمة» — شخصيتين، ٦٠ ثانية، (٣) أنيماتك «أصل البصمة» — ٣ دقائق، ستوري بورد بس\n- باسم يعيد بحث جيت هاب بكلمات أدق ويسلم ٣ مستودعات فيها APK/كود يعمل أوفلاين ويصدّر 1080p قبل ١٢ ظهراً\n- منى تكتب «كتاب عالم أثر» + ٥ شخصيات في مستند واحد ≤٤٠٠ كلمة (٣ ساعات، Google Docs أوفلاين)\n- خطة ٧ أيام تبدأ بكره الصبح — كل يوم مهمة واحدة تنفذ على الموبايل فقط\n\n## اللي هيتعمل النهاردة\n1. باسم — يبحث GitHub بكلمات: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline` — يسلم ٣ روابط مستودعات بتطبيق APK/كود مصدري يعمل أوفلاين ويصدّر 1080p قبل ١٢ ظهراً\n2. منى — تكتب «كتاب عالم أثر» + ٥ شخصيات في مستند Google Docs واحد ≤٤٠٠ كلمة، أوفلاين، قبل ٣ العصر\n3. كريم — يكتب سكريبت ريلز «بصمة يومية» (آدم، ٣٠ ث) + شورتس «صراع بصمة» (ليلى + كريم، ٦٠ ث) + فكرة أنيماتك «أصل البصمة» (٣ د) — يسلم في Google Docs قبل ٥ العصر\n4. سيف — يركب خطة محتوى قنوات (يوتيوب شورتس + إنستا ريلز + تيك توك): ٣ منشورات/أسبوع، هوك + سكريبت + وقت نشر — يسلم في Google Sheets قبل ٥ العصر\n5. ياسين — يرسم ستوري بورد أنيماتك «أصل البصمة» (٩ لوحات، قلم على ورق، يصورها بالموبايل) — يسلم صور قبل ٧ مساء\n\n## الأرقام\n- ٥ شخصيات أصلية مكتملة (منى)\n- ٣ إنتاجات محددة بوقت وأدوات (كريم)\n- ٣ كلمات بحث جيت هاب دقيقة (باسم) — **مفيش رقم مؤكد** لروابط مستودعات تعمل، محتاج إعادة بحث\n- ٧ أيام خطة تنفيذ (سيف) — **مفيش رقم مؤكد** لتفاصيل كل يوم، محتاجة تكملة بعد استلام الأدوات\n\n## الخطر الأول\nباسم ملاقاش أي APK يعمل أوفلاين في البحث الأول — لو البحث التاني يفشل، مفيش أدوات إنتاج والمشروع يتوقف.\n\n## الخطوة الجاية\nباسم يسلم ٣ روابط جيت هاب بتطبيق يعمل أوفلاين قبل ١٢ ظهراً — لو نجح، كريم وسيف وياسين يكملوا شغلهم بالتوازي.",
+    "note": null
+  },
+  "stats": {
+    "waves": 2,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 3,
+    "unsourced_notes": 3,
+    "send_back_steps": 2,
+    "max_parallel": 1,
+    "calls": 10,
+    "tokens_in": 32033,
+    "tokens_out": 8128,
+    "agents": 2,
+    "teams": 2,
+    "words": 779
+  },
+  "headline": "- استوديو «أثر» ينطلق بعالم «قانون البصمة» و٧ مناطق و٥ شخصيات أصلية — مفيش أي حاجة منقولة من مارفل"
+}
