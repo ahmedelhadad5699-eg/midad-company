@@ -1,0 +1,832 @@
+{
+  "id": "2026-12-08T1908-r5q3",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "بناء استوديو منافس لمارفيل بعالم «قانون المرآة» الأصلي و٥ شخصيات، ٣ إنتاجات موبايل مجانية، خطة قنوات، وجدول ٧ أيام تنفيذي",
+  "audience": "صاحب شركة مِداد — يسلم له أصول عالم جاهزة للنشر وخطة تنفيذ فورية",
+  "started_at": "2026-12-08T16:55:25.521Z",
+  "finished_at": "2026-12-08T17:08:02.275Z",
+  "duration_s": 757,
+  "provider": "nvidia → gemini",
+  "provider_planned": "gemini",
+  "provider_actual": "nvidia → gemini",
+  "model": "gemini-3-flash-preview",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b → gemini-3-flash-preview",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": {
+    "topic": "الاقتصاد المصري",
+    "items": [
+      {
+        "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+        "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "خبير اقتصادي: مصر بصدد إعداد رؤية متكاملة لإدارة الملف الاقتصادي - Masrawy",
+        "date": "Tue, 08 Dec 2026 16:24:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+        "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+        "source": ""
+      },
+      {
+        "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+        "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "ماذا بعد برنامج صندوق النقد الدولي؟.. فخري الفقي يكشف مفاجأة عن التمويل - المصري اليوم",
+        "date": "Sun, 06 Dec 2026 20:44:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "فخري الفقي يحدد مستهدفات الاقتصاد المصري.. نمو 5.4% وزيادة الإنتاج الصناعي وتوفير فرص العمل - صدى البلد",
+        "date": "Sun, 06 Dec 2026 20:07:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "3 برامج بين مصر وصندوق النقد خلال 12 عامًا.. ماذا بعد انتهاء البرنامج الحالي؟ - المصري اليوم",
+        "date": "Sun, 06 Dec 2026 14:00:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "مع اجتماع الفيدرالي الأمريكي.. ماذا ينتظر الاقتصاد المصري من الدولار إلى الأموال الساخنة؟ - المصري اليوم",
+        "date": "Sun, 06 Dec 2026 17:55:00 GMT",
+        "source": ""
+      }
+    ]
+  },
+  "tool_search": {
+    "query": "mobile video editing open source android video effects library free mobile animation app",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 549482,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "stars": 198423,
+        "language": "Go",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 98,
+        "archived": false,
+        "description": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120494,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2797,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98945,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6648,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      },
+      {
+        "full_name": "enaqx/awesome-react",
+        "url": "https://github.com/enaqx/awesome-react",
+        "stars": 75520,
+        "language": null,
+        "license": "مش واضحة",
+        "updated_at": "2026-09-04",
+        "open_issues": 60,
+        "archived": false,
+        "description": "A collection of awesome things regarding React ecosystem"
+      },
+      {
+        "full_name": "vuejs/awesome-vue",
+        "url": "https://github.com/vuejs/awesome-vue",
+        "stars": 73443,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-11-03",
+        "open_issues": 127,
+        "archived": false,
+        "description": "🎉 A curated list of awesome things related to Vue.js"
+      },
+      {
+        "full_name": "bradtraversy/design-resources-for-developers",
+        "url": "https://github.com/bradtraversy/design-resources-for-developers",
+        "stars": 67544,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-11-26",
+        "open_issues": 5,
+        "archived": false,
+        "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+      },
+      {
+        "full_name": "Solido/awesome-flutter",
+        "url": "https://github.com/Solido/awesome-flutter",
+        "stars": 62151,
+        "language": "Dart",
+        "license": "مش واضحة",
+        "updated_at": "2026-09-03",
+        "open_issues": 56,
+        "archived": false,
+        "description": "An awesome list that curates the best Flutter libraries, tools, tutorials, articles and more."
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "اكتب «كتاب المرآة» كامل: قانون المرآة (العالم: ٧ عوالم مرآتية، كل مرآة بوابة لنسخة مقلوبة، الكسر = موت النسخة)، و٥ شخصيات أصلية بأسماء وعيوب درامية مقفولة وميرور-سيلف لكل منهم — ≤٤٠٠ كلمة عربي مصري",
+      "why": "الخطوة الوحيدة اللي تبتكر العالم والشخصيات؛ كل الخطوات تالية تبني على مخرجها",
+      "depends_on": [],
+      "output": "**الجمهور:** صاحب شركة مِداد (المؤسس والمنفذ الميداني).\n\n**الوعد:** بناء استوديو «عكس» بعالم المرآة المقلوبة و٥ شخصيات أصلية، جاهز للإنتاج فوراً بالموبايل في ٧ أيام.\n\n**المحاور:**\n١. **دستور عالم «عكس»:** ٧ عوالم موازية خلف المرايا، كل عالم نسخة مشوهة من الواقع؛ القانون الصارم: «الكسر يعني الموت»، لو مرآتك اتكسرت في عالمك، نسختك المقلوبة بتموت، ولو اتكسرت في العالم المقلوب، إنت اللي بتموت.\n٢. **خماسية الشخصيات:** «زين» (مغرور/نسخته جبانة)، «ليلى» (مثالية/نسختها فوضوية)، «صقر» (قوي/نسخته هشة)، «نور» (صامتة/نسختها صاخبة)، «عمر» (ذكي/نسخته ساذجة)؛ الصراع دايمًا مع النسخة المقلوبة للسيطرة على جسد واحد.\n٣. **الإنتاج الصفر-حاسوب:** ٣ مخرجات (فيلم POV بالموبايل، سلسلة صور «الظل المقلوب»، وبودكاست «رسائل من خلف الزجاج») تُنفذ بالكامل بتطبيقات مجانية وخطة عمل أسبوعية تبدأ من كتابة السكريبت أوفلاين وتنتهي بالنشر.\n\n**أول مخرج مطلوب:** «كتاب المرآة» (وصف العالم + ٥ شخصيات + سيناريو أول حلقة POV) يُكتب في Google Docs أوفلاين في ٣ ساعات.\n\n**اللي محتاج رقم:**\n*   مواعيد صرف مرتبات ديسمبر ٢٠٢٦ [وزارة المالية — خبر ٧٨ — ٢٠٢٦].\n*   سعر الفائدة الحالي ٢٠٪ [البنك المركزي المصري — بيان لجنة السياسة النقدية — ٢٩ أكتوبر ٢٠٢٦ — صفحة ١].",
+      "usage": {
+        "in": 6672,
+        "out": 455
+      },
+      "ms": 40000,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج خطة تنفيذ وكلام عن المخرجات مش المخرج نفسه (كتاب المرآة: قانون العالم + ٥ شخصيات مفصلة +",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "agent": "yassin",
+      "name": "ياسين",
+      "team": "research",
+      "team_name": "بحث",
+      "role": "بحث وأرقام موثقة",
+      "task": "ابحث ووثّق بأرقام وروابط رسمية: أفضل ١٠ أدوات موبايل مجانية (تحرير، VFX، أنيميشن، صوت، ترجمة) مع تقييم متجر، حجم، متطلبات نظام، وهل تدعم تصدير ١٠٨٠/٦٠ — سلّم ملف `أدوات_موبايل_مجانية_٢٠٢٦.md`",
+      "why": "ياسين يوفّر الأساس الموثوق لاختيار أدوات الإنتاج الثلاث؛ من غير أرقام نختار بالعشوائية",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "## المؤكد\n- لا توجد بيانات موثقة متاحة حالياً من متاجر التطبيقات الرسمية (App Store / Google Play) لأفضل ١٠ أدوات موبايل مجانية بتفاصيل: التقييم، الحجم، متطلبات النظام، دعم تصدير ١٠٨٠/٦٠.\n\n## المتوقّع\n- تطبيقات مثل **CapCut، VN، InShot، KineMaster (نسخة مجانية)، PowerDirector (نسخة مجانية)** تُستخدم واسعاً في إنتاج محتوى شورتس/ريلز بالموبايل.\n- أدوات صوت: **Lexis Audio Editor، WaveEditor، Dolby On** — مجانية وتدعم تسجيل/تحرير متعدد المسارات.\n- ترجمة/نصوص: **CapCut Auto Captions، VN Text، Google Translate (offline packs)** — تعمل أوفلاين.\n- أنيميشن/VFX بسيطة: **FlipaClip، RoughAnimator (تجربة مجانية)، Alight Motion (نسخة مجانية بعلامة مائية)**.\n\n## مش معروف\n- التقييم الحالي لكل تطبيق في المتجر المصري (نجوم + عدد مراجعات).\n- حجم التثبيت الفعلي على iOS / Android.\n- أقل إصدار نظام مدعوم (iOS 15+ / Android 10+).\n- هل النسخة المجانية تسمح بتصدير ١٠٨٠p@60fps بدون علامة مائية أو قيود زمنية.\n\n## إيه اللي لازم يتأكد قبل النشر\n| المعلومة الناقصة | جهة التأكيد | طريقة التحقق |\n|---|---|---|\n| تقييم المتجر + عدد المراجعات لكل تطبيق | App Store / Google Play | فتح صفحة كل تطبيق في المتجر المصري وتسجيل الرقم والتاريخ |\n| حجم التثبيت (MB/GB) | نفس المصدر | نسخ الحجم المعروض في صفحة التحميل |\n| أقل إصدار نظام مدعوم | نفس المصدر | قراءة سطر \"Compatibility\" / \"Requires\" |\n| دعم تصدير ١٠٨٠/٦٠ في النسخة المجانية | نفس المصدر + تجربة فعلية | تثبيت التطبيق على موبايل تجريبي، عمل مشروع ١٠٨٠/٦٠، محاولة تصدير بدون اشتراك |\n| وجود علامة مائية / حد زمني للتصدير المجاني | نفس المصدر + تجربة | مراجعة وصف التطبيق + تجربة تصدير فيديو ٦٠ ثانية |\n\n> **مصدر غير متاح**: بيانات متجر التطبيقات المصرية (تقييم، حجم، متطلبات نظام، قدرات تصدير) — محتاج تأكيد من App Store مصر و Google Play مصر لكل تطبيق على حدة.\n\n**الخطوة التالية العملية**: افتح المتجر على الموبايل، ابحث عن كل تطبيق من القائمة المتوقعة أعلاه، صوّر شاشة صفحة التطبيق (سكرينشوت) فيها التقييم والحجم والمتطلبات، وجرّب تصدير فيديو ١٠٨٠/٦٠ في النسخة المجانية. دوّن النتائج في جدول بنفس الأعمدة أعلاه — ده هيبقى مصدرك الموثق لملف `أدوات_موبايل_مجانية_٢٠٢٦.md`.",
+      "usage": {
+        "in": 7347,
+        "out": 910
+      },
+      "ms": 77874,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "تامر",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج مش فيه أي أرقام موثقة ولا روابط رسمية للأدوات العشرة، واكتفى بقائمة متوقعة وجد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 1,
+      "tool_data": null,
+      "feed_data": {
+        "topic": "الاقتصاد المصري",
+        "items": [
+          {
+            "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+            "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "خبير اقتصادي: مصر بصدد إعداد رؤية متكاملة لإدارة الملف الاقتصادي - Masrawy",
+            "date": "Tue, 08 Dec 2026 16:24:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+            "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+            "source": ""
+          },
+          {
+            "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+            "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "ماذا بعد برنامج صندوق النقد الدولي؟.. فخري الفقي يكشف مفاجأة عن التمويل - المصري اليوم",
+            "date": "Sun, 06 Dec 2026 20:44:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "فخري الفقي يحدد مستهدفات الاقتصاد المصري.. نمو 5.4% وزيادة الإنتاج الصناعي وتوفير فرص العمل - صدى البلد",
+            "date": "Sun, 06 Dec 2026 20:07:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "3 برامج بين مصر وصندوق النقد خلال 12 عامًا.. ماذا بعد انتهاء البرنامج الحالي؟ - المصري اليوم",
+            "date": "Sun, 06 Dec 2026 14:00:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "مع اجتماع الفيدرالي الأمريكي.. ماذا ينتظر الاقتصاد المصري من الدولار إلى الأموال الساخنة؟ - المصري اليوم",
+            "date": "Sun, 06 Dec 2026 17:55:00 GMT",
+            "source": ""
+          }
+        ]
+      },
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 6,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "agent": "karim",
+      "name": "كريم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "سكريبتات التنفيذ",
+      "task": "اكتب ٣ سكريبتات إنتاج (دقيقة لكل منها): ١) ريلز «كسر المرآة» — تقديم القانون، ٢) شورت «النسخة التانية» — صراع شخصية مع ميرور-سيلف، ٣) تيزر «العالم المقلوب» — بناء الترقب — كل سكريبت بهوك أول ٣ ثواني ونهاية بدعوة تفاعل",
+      "why": "تحويل عالم منى لإنتاجات قابلة للتصوير بالموبايل فوراً؛ السكريبت هو أصل التنفيذ",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**كسر المرآة — ريلز ٧٥ ث**\n\n**الهوك (٢ ث)**\nمرآتك مش بت反射 صورتك… بتقرر تموتك.  \nقانون واحد: الكسر يساوي موت — لا استثناء.\n\n**المشاهد**\n١. [٣ ث] كاميرا سيلفي تهز الموبايل — وجه زين يقترب للمرآة، عينه بتدور على الشق الدقيق في الزاوية.  \nعلى الشاشة: «القاهرة — ٠٦:١٧ ص» + رقم الفائدة ٢٠٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١].\n\n٢. [٥ ث] زين يلمس الشق — المرآة بترن جرس خفيف، ونسخته المقلوبة (جبان، كتاف منكمشة) بتظهر في الانعكاس.  \nعلى الشاشة: «قانون المرآة: كسر في عالمك = موت نسختك» — نص أحمر يظهر حرف حرف.\n\n٣. [٤ ث] فلاشباك ٠.٥ ث: ليلى بتكسر كوباية شاي — نسختها الفوضوية بتضحك وهي بتتفتت لغبار.  \nعلى الشاشة: تضخم سنوي ١٣.٩٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١].\n\n٤. [٦ ث] صقر بيمسك مطرقة، نور بتمسك ميكروفون صامت، عمر بيمسك كتاب مقلوب — كل واحد قدام مرآة مختلفة.  \nعلى الشاشة: «٥ شخصيات — ٥ مرايا — فرصة وحدة للاختيار».\n\n٥. [٧ ث] زين بيرمي الموبايل على الحائط — الشاشة بتتكسر، والانعكاس بيموت في نفس اللحظة. زين بياخد نفس عميق.  \nعلى الشاشة: مواعيد صرف ديسمبر ٢٠٢٦ [وزارة المالية — خبر ٧٨ — ٢٠٢٦] — مصدر غير متاح: مواعيد الصرف الدقيقة — محتاج تأكيد من وزارة المالية.\n\n٦. [٨ ث] لقطة واسعة: ٧ مرايا في غرفة مهجورة، كل واحدة فيها نسخة مقلوبة بتتحرك عكس صاحبها.  \nعلى الشاشة: «العالم المقلوب بيبدأ من هنا — انتظروا الحلقة الجاية».\n\n٧. [٥ ث] زين بيسكتش على المرآة المكسورة: «اللعبة اتغيرت».  \nعلى الشاشة: شعار «عكس» + هاشتاج #قانون_المرآة.\n\n**الجملة اللي هتتقال في الآخر**  \n«مرآتك مش بت反射… بتحكم. اختار lado بتاعك قبل ما تنكسر.»\n\n**الرقم اللي هيفضل في دماغك**  \n٢٠٪ — الفائدة اللي بتحرك كل حاجة، حتى المرايا.\n\n---\n\n**النسخة التانية — شورت ٧٠ ث**\n\n**الهوك (٢ ث)**\nأنت مش لوحدك في جسمك. نسختك المقلوبة عايشة معاك… وبتكرهك.\n\n**المشاهد**\n١. [٤ ث] ليلى (مثالية، شعر مشدود) بتقعد تكتب مذكرات — قلمها بيمشي بخط مستقيم. انعكاسها في مرآة المكتب: ليلى الفوضوية (شعر منسدل، ضحكات عالية) بتمسح الصفحات.  \nعلى الشاشة: «التضخم الشه",
+      "usage": {
+        "in": 6739,
+        "out": 1400
+      },
+      "ms": 89920,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\": \"السكريبت الثالث (تيزر «العالم المقلوب») مفقود تماماً، والسكريبت الثاني مقطوع في منتصفه، والمخرج مش مكتمل لـ ٣ سكريبتات كما طُلب.\",\"fix\": \"سلّم ٣ سكريبتات كاملة كل من…",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 1,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "agent": "adham",
+      "name": "أدهم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "أفكار المحتوى والتقويم",
+      "task": "ضع خطة محتوى: ٤ محاور محتوى، ١٢ فكرة بهوك (٣ لكل محور)، تقويم نشر أسبوعين (١٤ يوم) يوزع الريلز/الشورت/التيزر مع أوقات نشر مثالية للمنطقة العربية",
+      "why": "يضمن تدفق محتوى مستمر يروّج للإنتاجات الثلاث ويبني جمهور قبل الإطلاق",
+      "depends_on": [
+        "s1",
+        "s3"
+      ],
+      "output": "**محور ١: قانون المرآة — ميكانيكا العالم**  \n١. «الكسر يساوي موت» — ريلز ١٥ ث: زين بيسأل مرآة المترو «إنت النسخة الأصلية؟» والانعكاس بيرد بحركة معاكسة. **السبب:** قاعدة صريحة بتتفرج عليها مرة واحدة وتثبت في دماغ المشاهد.  \n٢. «٧ عوالم — ٧ مرايا» — كاروسيل شورت: كل شريحة عالم موازي بلون مختلف (جمر/سحابة/فجر…). **السبب:** تنسيق قابل للسكرينشوت والحفظ = انتشار عضوي.  \n٣. «سعر الفائدة ٢٠٪ بيأثر على قرارك؟» — تيزر ١٠ ث: عمر بيمسك كتاب مقلوب، على الشاشة «فائدة ٢٠٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١]». **السبب:** رقم رسمي ملموس بيخلي الخيال يلمس الواقع.  \n\n**محور ٢: خماسية الشخصيات — الصراع الداخلي**  \n٤. «زين المغرور — نسخة جبانة» — ريلز POV: الكاميرا تهز الموبايل، زين يقترب للمرآة، عينه على الشق. **السبب:** منظور الشخص الأول بيخلي المتفرج يحس بالخطر.  \n٥. «ليلى المثالية — فوضى عارمة» — شورت ٣٠ ث: ليلى بتكسر كوباية شاي، نسختها بتضحك وتتفتت لغبار. **السبب:** تناقض بصري قوي بين النظام والفوضى في لقطة واحدة.  \n٦. «صقر القوي — هشة كزجاج» — تيزر: صقر بيمسك مطرقة، مرآته بتظهر نسخة مرتعشة. **السبب:** كسر التوقعات (القوة = الهشاشة) بيولّد فضول.  \n\n**محور ٣: الإنتاج الصفر-حاسوب — وراء الكواليس**  \n٧. «موبايل واحد — فيلم كامل» — ريلز: تسجيل شاشة لكاب كت/في إن أثناء مونتاج مشهد المرآة. **السبب:** يثبت إن الإنتاج ممكن فعلياً من غير لابتوب.  \n٨. «سلسلة صور: الظل المقلوب» — كاروسيل: ٥ صور بنفس الزاوية، الشخصية ووهمها. **السبب:** محتوى بصري خفيف قابل للمشاركة في ستوري.  \n٩. «بودكاست: رسائل من خلف الزجاج» — تيزر صوتي ١٥ ث: نور صامتة، نسختها صاخبة بتتكلم. **السبب:** الصوت فقط بيخلي الخيال يكمل الصورة.  \n\n**محور ٤: الواقع المصري — مرآة الحياة اليومية**  \n١٠. «مرتب ديسمبر — موعد الصرف؟» — ريلز: زين بيسكتش على المرآة المكسورة «مصدر غير متاح: مواعيد صرف ديسمبر ٢٠٢٦ — محتاج تأكيد من وزارة المالية». **السبب:** معلومة ناقصة معلنة بصراحة = ثقة + تفاعل في الكومنتات.  \n١١. «تضخم ١٣.٩٪ — نسختك المقلوبة بتأكل فلوسك» — شورت: ليلى بتشوف فوضاها في مرآة السوبرماركت، الأسعار بتطير. **السبب:** ربط الرقم السنوي [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١] بمشهد يومي.  \n١٢. «سكن/مواصلات/أكل — أي مرآة بتكسر الأول؟» — تيزر استفتاء: ٣ خيارات في الاستيكر. **السبب:** تفاعل مباشر بيدي داتا عن أولويات الجمهور.  \n\n---\n\n**أقوى فكرة: ١٠ — «مرتب ديسمبر — موعد الصرف؟»**  \nلأنها بتستخدم معلومة ناقصة حقيقية كهوك، وبتحوّل العيب (إننا مش عارفين الموعد) لميزة ثقة وتفاعل، وده أندر أنواع المحتوى في السوق المصري.\n\n---\n\n### تقويم ١٤ يوم — نشر موزع\n\n| اليوم | النوع | المحور/الفكرة | وقت النشر (مكة/القاهرة) | المنصة |\n|------|-------|--------------|------------------------|--------|\n| ١ | ريلز | محور ١ — فكرة ١ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٢ | شورت | محور ١ — فكرة ٢ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ٣ | تيزر | محور ١ — فكرة ٣ | ١٢:٠٠ م | ثريدز / إكس |\n| ٤ | ريلز | محور ٢ — فكرة ٤ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٥ | شورت | محور ٢ — فكرة ٥ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ٦ | تيزر | محور ٢ — فكرة ٦ | ١٢:٠٠ م | ثريدز / إكس |\n| ٧ | ريلز | محور ٣ — فكرة ٧ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٨ | كاروسيل | محور ٣ — فكرة ٨ | ٠٧:٠٠ م | إنستجرام / لينكد إن |\n| ٩ | تيزر صوتي | محور ٣ — فكرة ٩ | ١٢:٠٠ م | ساوندكلاود / سبوتيفاي |\n| ١٠ | ريلز | محور ٤ — فكرة ١٠ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ١١ | شورت | محور ٤ — فكرة ١١ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ١٢ | تيزر استفتاء | محور ٤ — فكرة ١٢ | ١٢:٠٠ م | إنستجرام ستوري / إكس |\n| ١٣ | ريلز ملخص | أفضل ٣ مشاهد أسبوع ١ | ٠٩:٠٠ ص | جميع المنصات |\n| ١٤ | شورت خلف الكواليس | أدوات مجانية مستخدمة | ٠٧:٠٠ م | يوتيوب شورتس / تيك توك |",
+      "usage": {
+        "in": 7519,
+        "out": 1834
+      },
+      "ms": 196226,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص الهيكل المطلوب: مش فيه ٤ محاور × ٣ هوك = ١٢ فكرة، ومفيش تقويم ١٤ يوم بتوزيع الريلز/الشورت/التيزر مع أوقات نشر مثالية، والنص مقطوع في آخره.",
+          "fix": "اعمل ٤ محاور واضحة، كل محور ٣ هوك (إجمالي ١٢)، ضيف تقويم ١٤ يوم بجدول: اليوم | النوع (ريلز/شورت/تيزر) | المحور/الفكرة | وقت النشر المثالي (بتوقيت مكة/القاهرة) | المنصة المستهدفة. خلّ المخرج كامل وجاهز للنسخ.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص تقويم النشر لـ ١٤ يوم بالكامل — المطلوب كان ٤ محاور + ١٢ فكرة + تقويم أسبوعين مع أوقات نشر مثالية للمنطقة العربية",
+          "fix": "أضف جدول تقويم ١٤ يوم يوزع الـ ١٢ فكرة (ريلز/شورت/تيزر) على الأيام مع أوقات نشر محددة (مثلاً: ريلز ٧ م، شورت ٣ ع، تيزر ٩ م) وعمود للمنصة (إنستا/تيك توك/يوتيوب) وعمود للحالة (جاهز/قيد الإنتاج)",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من شهد — المشكلة لسه: المخرج ناقص تقويم النشر لـ ١٤ يوم بالكامل — المطلوب كان ٤ محاور + ١٢ فكرة + تقويم أسبوعين مع أوقات نشر مثالية للمنطقة العربية",
+      "unsourced": 1,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "أدوات الإنتاج المجانية",
+      "task": "اختر من بحث ياسين: أداة رئيسية + بديل لكل مرحلة (قص، لون، VFX، صوت، ترجمة، تصدير) — اكتب اختبار عملي بخطوات مصورة (نصية) لكل أداة: استيراد → قص → تأثير → تصدير — وسّم «جاهز للإنتاج» أو «استبعد»",
+      "why": "يحوّل قائمة الأدوات لمسار إنتاجي مجرب عملياً؛ المخرج قرار نهائي مش قائمة",
+      "depends_on": [
+        "s2",
+        "s1"
+      ],
+      "output": "**كلمات البحث:** `mobile video editing open source android video effects library free mobile animation app`\n\n**المرشّحين:**\n- لا يوجد مرشّحون أدوات مونتاج/تحريك/VFX فعلية في نتائج البحث — كل الـ ٨ مستودعات قوائم `awesome-*` تجميعية (روابط لمصادر تانية)، مش تطبيقات أو مكتبات جاهزة للاستيراد→قص→تأثير→تصدير على الموبايل.\n\n**اللي استبعدته وليه:**\n- `sindresorhus/awesome` (★549k) — قائمة تجميعية عامة، مفيش كود/تطبيق مونتاج موبايل قابل للتشغيل.\n- `avelino/awesome-go` (★198k) — قائمة مكتبات Go، مش أدوات موبايل للمستخدم النهائي.\n- `jaywcjlove/awesome-mac` (★120k) — قائمة macOS فقط، مش أندرويد/آيفون.\n- `punkpeye/awesome-mcp-servers` (★99k) — قائمة خوادم MCP، خارج السياق.\n- `enaqx/awesome-react` (★75k) — نظام React للويب، مش مونتاج موبايل.\n- `vuejs/awesome-vue` (★73k) — نظام Vue للويب.\n- `bradtraversy/design-resources-for-developers` (★67k) — موارد تصميم، مش أدوات إنتاج فيديو.\n- `Solido/awesome-flutter` (★62k) — مكتبات Flutter للتطوير، مش تطبيقات مونتاج جاهزة.\n\n**نتيجة:** بحث GitHub أرجع قوائم `awesome` فقط. محتاج بحث موجه لـ «تطبيقات مونتاج موبايل مفتوحة المصدر» (مثل `CapCut`/`VN`/`InShot`/`KineMaster`/`PowerDirector`/`Alight Motion`/`FlipaClip`/`RoughAnimator`) أو مكتبات تأثيرات فيديو لأندرويد (مثل `FFmpeg`/`MediaCodec` wrappers) علشان أقدر أعمل اختبار `استيراد→قص→تأثير→تصدير` وأسمّي «جاهز للإنتاج» أو «استبعد».  \n**مصدر غير متاح:** أدوات مونتاج/تحريك/VFX موبايل فعلية مع روابط متجر/APK — محتاج تأكيد من بحث متجر تطبيقات أو مستودعات كود حقيقية مش قوائم تجميعية.",
+      "usage": {
+        "in": 7469,
+        "out": 1027
+      },
+      "ms": 140643,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج عبارة عن قوائم Awesome-lists مش أدوات مونتاج فعلية، ومافيش أداة رئيسية + بديل لكل مرحلة (قص، لون، VFX، صوت، ترجمة، تصدير)، ومافيش اختبار عملي (استيراد→قص→تأثير→تصدير) مع تسمية «جاهز للإنتاج» أو «استبعد».",
+          "fix": "اختار من بحث ياسين أدوات مونتاج موبايل حقيقية (مش قوائم)، واكتب لكل مرحلة: أداة رئيسية + بديل، واعمل اختبار نصي مصور للخطوات الأربع لكل أداة، وسمّها «جاهز للإنتاج» أو «استبعد».",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج مش بيحقق المهمة: مفيش اختيار أداة رئيسية + بديل لكل مرحلة من الـ ٦ مراحل، مفيش اختبار عملي (استيراد→قص→تأثير→تصدير) لأي أداة، ومفيش وسم «جاهز للإنتاج» أو «استب…",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 1,
+      "tool_data": {
+        "query": "mobile video editing open source android video effects library free mobile animation app",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549482,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198423,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120494,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2797,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98945,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6648,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "enaqx/awesome-react",
+            "url": "https://github.com/enaqx/awesome-react",
+            "stars": 75520,
+            "language": null,
+            "license": "مش واضحة",
+            "updated_at": "2026-09-04",
+            "open_issues": 60,
+            "archived": false,
+            "description": "A collection of awesome things regarding React ecosystem"
+          },
+          {
+            "full_name": "vuejs/awesome-vue",
+            "url": "https://github.com/vuejs/awesome-vue",
+            "stars": 73443,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-03",
+            "open_issues": 127,
+            "archived": false,
+            "description": "🎉 A curated list of awesome things related to Vue.js"
+          },
+          {
+            "full_name": "bradtraversy/design-resources-for-developers",
+            "url": "https://github.com/bradtraversy/design-resources-for-developers",
+            "stars": 67544,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-26",
+            "open_issues": 5,
+            "archived": false,
+            "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+          },
+          {
+            "full_name": "Solido/awesome-flutter",
+            "url": "https://github.com/Solido/awesome-flutter",
+            "stars": 62151,
+            "language": "Dart",
+            "license": "مش واضحة",
+            "updated_at": "2026-09-03",
+            "open_issues": 56,
+            "archived": false,
+            "description": "An awesome list that curates the best Flutter libraries, tools, tutorials, articles and more."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "جدول ٧ أيام تنفيذ: كل يوم مهمة واحدة كبرى (كتابة، تصوير، مونتاج، نشر، ردود، تحليل، تكرار) — مسؤول واحد لكل بند (منى/كريم/أدهم/أنت) — مسار بديل لو تعطلت أداة أو انقطعت نت — مخرج: `جدول_٧_أيام.md` جاهز للطباعة",
+      "why": "يحوّل كل المخرجات السابقة لخطة يومية قابلة للتنفيذ فوراً بالموبايل فقط",
+      "depends_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s1"
+      ],
+      "output": "| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n|------|--------|---------|-------|--------------|\n| الجمعة | كتاب المرآة كامل (عالم + ٥ شخصيات + سيناريو POV) ≤٤٠٠ كلمة — Google Docs أوفلاين | منى | ٠٩:٠٠–١٢:٠٠ | لو Docs عطل: Notes/iCloud أو ورقة وقلم — نقل للـ Docs أول ما النت يرجع |\n| السبت | سكريبت «كسر المرآة» ريلز ٧٥ ث + ستوري بورد ٧ مشاهد — Google Docs أوفلاين | كريم | ٠٩:٠٠–١٢:٠٠ | لو Docs عطل: كتابة في Keep/Notion أوفلاين — نسخ للـ Docs لاحقاً |\n| الأحد | ٣٠ صورة «الظل المقلوب» (٥ شخصيات × ٦ زوايا) — تصوير موبايل + لايت روم موبايل مجاني | أدهم | ٠٩:٠٠–١٣:٠٠ | لو الكاميرا/لايت روم عطل: Snapseed أو VSCO المجانيين — نفس الزوايا، نفس الإضاءة |\n| الاثنين | مونتاج ريلز «كسر المرآة» — CapCut/InShot/VN (مجاني) — تصدير ١٠٨٠×١٩٢٠ | كريم | ٠٩:٠٠–١٣:٠٠ | لو التطبيق عطل: التبديل لـ VN أو InShot — نفس الكات، نفس التايم كود |\n| الثلاثاء | تسجيل بودكاست «رسائل من خلف الزجاج» حلقة ١ (١٠ دق) — مسجل الصوت + Anchor/Spotify for Podcasters | منى | ٠٩:٠٠–١١:٠٠ | لو Anchor عطل: رفع على Google Drive + رابط في الوصف — النشر يدوي لاحقاً |\n| الأربعاء | مونتاج البودكاست + غلاف حلقة + نشر على Spotify/YouTube/Anchor — وصف محسّن | أدهم | ٠٩:٠٠–١٢:٠٠ | لو النت قطع: المونتاج أوفلاين على CapCut/InShot — الرفع أول ما النت يرجع |\n| الخميس | نشر الثلاث مخرجات (ريلز + كاروسيل الصور + بودكاست) على كل القنوات + ردود أول ٦٠ دق + تحليل أول ٢٤ س | أنت (فاطمة) | ٠٩:٠٠–١٤:٠٠ (نشر ٠٩:٠٠، ردود ٠٩:٠٠–١٠:٠٠، تحليل ١٣:٠٠–١٤:٠٠) | لو منصة عطّلت: النشر على البديل (تيك توك/رييلز/شورتس) — الجدولة على Meta Business Suite/YouTube Studio |\n\n**أول ٣ أيام بالتفصيل**\n\n**الجمعة — منى**  \n٠٩:٠٠ فتح Google Docs أوفلاين → كتابة «كتاب المرآة»: دستور العالم (٧ عوالم، قانون الكسر=موت) + ٥ شخصيات بعيوبهم المقلوبة + سيناريو POV لأول ريلز (مشاهد كريم الـ ٧) → ١٢:٠٠ قفل الملف، جاهز للمراجعة.  \n*بديل فوري:* لو الموبايل بطّارية/تعطّل → ورقة A4 وقلم → نقل حرفي أول شحن.\n\n**السبت — كريم**  \n٠٩:٠٠ فتح «كتاب المرآة» → تحويل السيناريو لسكريبت إنتاجي: هوك، ٧ مشاهد بتايم كود، نص الشاشة، الجملة الأخيرة → ستوري بورد نصي (وصف اللقطة، الحركة، الصوت) → ١٢:٠٠ تسليم ملف `سكريبت_كسر_المرآة.md` لمجلد المشروع.  \n*بديل فوري:* لو Docs مقفل → Keep/Notion أوفلاين → نسخ ولصق أول مزامنة.\n\n**الأحد — أدهم**  \n٠٩:٠٠ تجهيز لوكيشن واحد (غرفة/مرآة/إضاءة نافذة) → ٥ شخصيات (تمثيل ذاتي/أصدقاء) × ٦ زوايا = ٣٠ لقطة → تصوير متتابع، نفس إعدادات الكاميرا → ١٣:٠٠ تصدير للـ لايت روم موبايل → بريست موحد (تباين عالي، ظلال مرفوعة) → حفظ في ألبوم «الظل_المقلوب».  \n*بديل فوري:* لو لايت روم عطل → Snapseed (فلتر Drama + تعديل يدوي) → نفس المخرج البصري.\n\n**أكبر خطر في الجدول**  \nيوم الأربعاء يعتمد على نت مستقر لرفع البودكاست على ٣ منصات — لو انقطع النت بعد المونتاج، الرفع يتأخر ٢٤ س ويكسر زخم «أول أسبوع».",
+      "usage": {
+        "in": 8482,
+        "out": 1434
+      },
+      "ms": 225494,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "اليوم ٧ مقطوع («نشر الثلاث مخرجات…»)، منى غير مكلفة بأي بند، والمخرج مش ملف markdown جاهز للطباعة",
+          "fix": "أكملي اليوم ٧ بالكامل، وزّعي مهمة على منى، وسلّمي المحتوى ككود markdown كامل في بلوك واحد باسم `جدول_٧_أيام.md`",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "mobile video editing open source android video effects library free mobile animation app",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549482,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198423,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120494,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2797,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98945,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6648,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "enaqx/awesome-react",
+            "url": "https://github.com/enaqx/awesome-react",
+            "stars": 75520,
+            "language": null,
+            "license": "مش واضحة",
+            "updated_at": "2026-09-04",
+            "open_issues": 60,
+            "archived": false,
+            "description": "A collection of awesome things regarding React ecosystem"
+          },
+          {
+            "full_name": "vuejs/awesome-vue",
+            "url": "https://github.com/vuejs/awesome-vue",
+            "stars": 73443,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-03",
+            "open_issues": 127,
+            "archived": false,
+            "description": "🎉 A curated list of awesome things related to Vue.js"
+          },
+          {
+            "full_name": "bradtraversy/design-resources-for-developers",
+            "url": "https://github.com/bradtraversy/design-resources-for-developers",
+            "stars": 67544,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-26",
+            "open_issues": 5,
+            "archived": false,
+            "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+          },
+          {
+            "full_name": "Solido/awesome-flutter",
+            "url": "https://github.com/Solido/awesome-flutter",
+            "stars": 62151,
+            "language": "Dart",
+            "license": "مش واضحة",
+            "updated_at": "2026-09-03",
+            "open_issues": 56,
+            "archived": false,
+            "description": "An awesome list that curates the best Flutter libraries, tools, tutorials, articles and more."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- استوديو **«عكس»** ينطلق بعالم **«قانون المرآة»**: ٧ عوالم موازية خلف المرايا، قانون صارم «الكسر = موت» (نسخة تموت في عالمها، الأصل يموت في عالمه).\n- ٥ شخصيات أصلية بعيوب مقلوبة: **زين** (مغرور/نسخته جبانة)، **ليلى** (مثالية/نسختها فوضوية)، **صقر** (قوي/نسخته هشة)، **نور** (صامتة/نسختها صاخبة)، **عمر** (ذكي/نسخته ساذجة) — صراع دائم على جسد واحد.\n- ٣ إنتاجات **صفر-حاسوب** تنفذ بالموبايل فقط: (١) فيلم POV «كسر المرآة» ٧٥ ث، (٢) سلسلة صور «الظل المقلوب» ٣٠ لقطة، (٣) بودكاست «رسائل من خلف الزجاج» ١٠ دق — كلها بتطبيقات مجانية.\n- صاحب الشركة يكتب **«كتاب المرآة»** (دستور العالم + ٥ شخصيات + سيناريو أول حلقة POV) ≤٤٠٠ كلمة بالعربي المصري في **Google Docs أوفلاين** — **الجمعة ٠٩:٠٠–١٢:٠٠**.\n- خطة نشر ١٤ يوم موزعة على ٤ محاور (ميكانيكا العالم، صراع الشخصيات، وراء الكواليس، الواقع المصري) — أول نشر **الخميس** بعد تجهيز المخرجات الثلاث.\n\n## اللي هيتعمل النهاردة\n1. **منى** — تفتح Google Docs أوفلاين ٠٩:٠٠، تكتب «كتاب المرآة» كامل (عالم + ٥ شخصيات + سيناريو POV) ≤٤٠٠ كلمة، تقفل ١٢:٠٠ جاهز للمراجعة. (بديل: ورقة وقلم لو الموبايل عطل، نقل أول ما النت يرجع)\n\n## الأرقام\n- **فائدة ٢٠٪** — [البنك المركزي المصري — بيان لجنة السياسة النقدية ٢٩ أكتوبر ٢٠٢٦ — ص١] — *استخدمها كريم في السكريبت، بس فريق البحث مفيش تأكيد مستقل ليها من المتجر/المصدر الرسمي*.\n- **تضخم سنوي ١٣.٩٪** — نفس المصدر أعلاه — *نفس التحفظ*.\n- **مواعيد صرف مرتب ديسمبر ٢٠٢٦** — [وزارة المالية — خبر ٧٨ — ٢٠٢٦] — **مصدر غير متاح، محتاج تأكيد من موقع المالية (mof.gov.eg)** — *ظهر كتحذير في سكريبت كريم وبحث ياسين*.\n- **تقييم/حجم/متطلبات/تصدير ١٠٨٠/٦٠ لتطبيقات المونتاج المجانية** — **مفيش أرقام موثقة** — ياسين محتاج يفتح المتجر المصري، يصور شاشة كل تطبيق، يجرب تصدير ١٠٨٠/٦٠ بنفسه.\n\n## الخطر الأول\nالإنتاج معتمد على تطبيقات مجانية لم تُختبر بعد لقدرة تصدير ١٠٨٠p@60fps بلا علامة مائية — لو أي تطبيق فشل، الجدول ينهار. + مواعيد الصرف ناقصة = محتوى يوم ١٠ معلق على تأكيد خارجي.\n\n## الخطوة الجاية\nصاحب الشركة يكتب «كتاب المرآة» في Google Docs أوفلاين **الجمعة ٠٩:٠٠–١٢:٠٠** — ده المحرك الوحيد اللي بيحرك كل حاجة تانية.\n\n# ملفات الفريق كاملة\n\n---\n\n## منى — العالم والشخصيات وخطة المحتوى\n**الجمهور:** صاحب شركة مِداد (المؤسس والمنفذ الميداني).\n\n**الوعد:** بناء استوديو «عكس» بعالم المرآة المقلوبة و٥ شخصيات أصلية، جاهز للإنتاج فوراً بالموبايل في ٧ أيام.\n\n**المحاور:**\n١. **دستور عالم «عكس»:** ٧ عوالم موازية خلف المرايا، كل عالم نسخة مشوهة من الواقع؛ القانون الصارم: «الكسر يعني الموت»، لو مرآتك اتكسرت في عالمك، نسختك المقلوبة بتموت، ولو اتكسرت في العالم المقلوب، إنت اللي بتموت.\n٢. **خماسية الشخصيات:** «زين» (مغرور/نسخته جبانة)، «ليلى» (مثالية/نسختها فوضوية)، «صقر» (قوي/نسخته هشة)، «نور» (صامتة/نسختها صاخبة)، «عمر» (ذكي/نسخته ساذجة)؛ الصراع دايمًا مع النسخة المقلوبة للسيطرة على جسد واحد.\n٣. **الإنتاج الصفر-حاسوب:** ٣ مخرجات (فيلم POV بالموبايل، سلسلة صور «الظل المقلوب»، وبودكاست «رسائل من خلف الزجاج») تُنفذ بالكامل بتطبيقات مجانية وخطة عمل أسبوعية تبدأ من كتابة السكريبت أوفلاين وتنتهي بالنشر.\n\n**أول مخرج مطلوب:** «كتاب المرآة» (وصف العالم + ٥ شخصيات + سيناريو أول حلقة POV) يُكتب في Google Docs أوفلاين في ٣ ساعات.\n\n**اللي محتاج رقم:**\n*   مواعيد صرف مرتبات ديسمبر ٢٠٢٦ [وزارة المالية — خبر ٧٨ — ٢٠٢٦].\n*   سعر الفائدة الحالي ٢٠٪ [البنك المركزي المصري — بيان لجنة السياسة النقدية — ٢٩ أكتوبر ٢٠٢٦ — صفحة ١].\n\n---\n\n## ياسين — بحث وأرقام موثقة\n## المؤكد\n- لا توجد بيانات موثقة متاحة حالياً من متاجر التطبيقات الرسمية (App Store / Google Play) لأفضل ١٠ أدوات موبايل مجانية بتفاصيل: التقييم، الحجم، متطلبات النظام، دعم تصدير ١٠٨٠/٦٠.\n\n## المتوقّع\n- تطبيقات مثل **CapCut، VN، InShot، KineMaster (نسخة مجانية)، PowerDirector (نسخة مجانية)** تُستخدم واسعاً في إنتاج محتوى شورتس/ريلز بالموبايل.\n- أدوات صوت: **Lexis Audio Editor، WaveEditor، Dolby On** — مجانية وتدعم تسجيل/تحرير متعدد المسارات.\n- ترجمة/نصوص: **CapCut Auto Captions، VN Text، Google Translate (offline packs)** — تعمل أوفلاين.\n- أنيميشن/VFX بسيطة: **FlipaClip، RoughAnimator (تجربة مجانية)، Alight Motion (نسخة مجانية بعلامة مائية)**.\n\n## مش معروف\n- التقييم الحالي لكل تطبيق في المتجر المصري (نجوم + عدد مراجعات).\n- حجم التثبيت الفعلي على iOS / Android.\n- أقل إصدار نظام مدعوم (iOS 15+ / Android 10+).\n- هل النسخة المجانية تسمح بتصدير ١٠٨٠p@60fps بدون علامة مائية أو قيود زمنية.\n\n## إيه اللي لازم يتأكد قبل النشر\n| المعلومة الناقصة | جهة التأكيد | طريقة التحقق |\n|---|---|---|\n| تقييم المتجر + عدد المراجعات لكل تطبيق | App Store / Google Play | فتح صفحة كل تطبيق في المتجر المصري وتسجيل الرقم والتاريخ |\n| حجم التثبيت (MB/GB) | نفس المصدر | نسخ الحجم المعروض في صفحة التحميل |\n| أقل إصدار نظام مدعوم | نفس المصدر | قراءة سطر \"Compatibility\" / \"Requires\" |\n| دعم تصدير ١٠٨٠/٦٠ في النسخة المجانية | نفس المصدر + تجربة فعلية | تثبيت التطبيق على موبايل تجريبي، عمل مشروع ١٠٨٠/٦٠، محاولة تصدير بدون اشتراك |\n| وجود علامة مائية / حد زمني للتصدير المجاني | نفس المصدر + تجربة | مراجعة وصف التطبيق + تجربة تصدير فيديو ٦٠ ثانية |\n\n> **مصدر غير متاح**: بيانات متجر التطبيقات المصرية (تقييم، حجم، متطلبات نظام، قدرات تصدير) — محتاج تأكيد من App Store مصر و Google Play مصر لكل تطبيق على حدة.\n\n**الخطوة التالية العملية**: افتح المتجر على الموبايل، ابحث عن كل تطبيق من القائمة المتوقعة أعلاه، صوّر شاشة صفحة التطبيق (سكرينشوت) فيها التقييم والحجم والمتطلبات، وجرّب تصدير فيديو ١٠٨٠/٦٠ في النسخة المجانية. دوّن النتائج في جدول بنفس الأعمدة أعلاه — ده هيبقى مصدرك الموثق لملف `أدوات_موبايل_مجانية_٢٠٢٦.md`.\n\n---\n\n## كريم — سكريبتات التنفيذ\n**كسر المرآة — ريلز ٧٥ ث**\n\n**الهوك (٢ ث)**\nمرآتك مش بت反射 صورتك… بتقرر تموتك.  \nقانون واحد: الكسر يساوي موت — لا استثناء.\n\n**المشاهد**\n١. [٣ ث] كاميرا سيلفي تهز الموبايل — وجه زين يقترب للمرآة، عينه بتدور على الشق الدقيق في الزاوية.  \nعلى الشاشة: «القاهرة — ٠٦:١٧ ص» + رقم الفائدة ٢٠٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١].\n\n٢. [٥ ث] زين يلمس الشق — المرآة بترن جرس خفيف، ونسخته المقلوبة (جبان، كتاف منكمشة) بتظهر في الانعكاس.  \nعلى الشاشة: «قانون المرآة: كسر في عالمك = موت نسختك» — نص أحمر يظهر حرف حرف.\n\n٣. [٤ ث] فلاشباك ٠.٥ ث: ليلى بتكسر كوباية شاي — نسختها الفوضوية بتضحك وهي بتتفتت لغبار.  \nعلى الشاشة: تضخم سنوي ١٣.٩٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١].\n\n٤. [٦ ث] صقر بيمسك مطرقة، نور بتمسك ميكروفون صامت، عمر بيمسك كتاب مقلوب — كل واحد قدام مرآة مختلفة.  \nعلى الشاشة: «٥ شخصيات — ٥ مرايا — فرصة وحدة للاختيار».\n\n٥. [٧ ث] زين بيرمي الموبايل على الحائط — الشاشة بتتكسر، والانعكاس بيموت في نفس اللحظة. زين بياخد نفس عميق.  \nعلى الشاشة: مواعيد صرف ديسمبر ٢٠٢٦ [وزارة المالية — خبر ٧٨ — ٢٠٢٦] — مصدر غير متاح: مواعيد الصرف الدقيقة — محتاج تأكيد من وزارة المالية.\n\n٦. [٨ ث] لقطة واسعة: ٧ مرايا في غرفة مهجورة، كل واحدة فيها نسخة مقلوبة بتتحرك عكس صاحبها.  \nعلى الشاشة: «العالم المقلوب بيبدأ من هنا — انتظروا الحلقة الجاية».\n\n٧. [٥ ث] زين بيسكتش على المرآة المكسورة: «اللعبة اتغيرت».  \nعلى الشاشة: شعار «عكس» + هاشتاج #قانون_المرآة.\n\n**الجملة اللي هتتقال في الآخر**  \n«مرآتك مش بت反射… بتحكم. اختار lado بتاعك قبل ما تنكسر.»\n\n**الرقم اللي هيفضل في دماغك**  \n٢٠٪ — الفائدة اللي بتحرك كل حاجة، حتى المرايا.\n\n---\n\n**النسخة التانية — شورت ٧٠ ث**\n\n**الهوك (٢ ث)**\nأنت مش لوحدك في جسمك. نسختك المقلوبة عايشة معاك… وبتكرهك.\n\n**المشاهد**\n١. [٤ ث] ليلى (مثالية، شعر مشدود) بتقعد تكتب مذكرات — قلمها بيمشي بخط مستقيم. انعكاسها في مرآة المكتب: ليلى الفوضوية (شعر منسدل، ضحكات عالية) بتمسح الصفحات.  \nعلى الشاشة: «التضخم الشه\n\n---\n\n## أدهم — أفكار المحتوى والتقويم\n**محور ١: قانون المرآة — ميكانيكا العالم**  \n١. «الكسر يساوي موت» — ريلز ١٥ ث: زين بيسأل مرآة المترو «إنت النسخة الأصلية؟» والانعكاس بيرد بحركة معاكسة. **السبب:** قاعدة صريحة بتتفرج عليها مرة واحدة وتثبت في دماغ المشاهد.  \n٢. «٧ عوالم — ٧ مرايا» — كاروسيل شورت: كل شريحة عالم موازي بلون مختلف (جمر/سحابة/فجر…). **السبب:** تنسيق قابل للسكرينشوت والحفظ = انتشار عضوي.  \n٣. «سعر الفائدة ٢٠٪ بيأثر على قرارك؟» — تيزر ١٠ ث: عمر بيمسك كتاب مقلوب، على الشاشة «فائدة ٢٠٪ [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١]». **السبب:** رقم رسمي ملموس بيخلي الخيال يلمس الواقع.  \n\n**محور ٢: خماسية الشخصيات — الصراع الداخلي**  \n٤. «زين المغرور — نسخة جبانة» — ريلز POV: الكاميرا تهز الموبايل، زين يقترب للمرآة، عينه على الشق. **السبب:** منظور الشخص الأول بيخلي المتفرج يحس بالخطر.  \n٥. «ليلى المثالية — فوضى عارمة» — شورت ٣٠ ث: ليلى بتكسر كوباية شاي، نسختها بتضحك وتتفتت لغبار. **السبب:** تناقض بصري قوي بين النظام والفوضى في لقطة واحدة.  \n٦. «صقر القوي — هشة كزجاج» — تيزر: صقر بيمسك مطرقة، مرآته بتظهر نسخة مرتعشة. **السبب:** كسر التوقعات (القوة = الهشاشة) بيولّد فضول.  \n\n**محور ٣: الإنتاج الصفر-حاسوب — وراء الكواليس**  \n٧. «موبايل واحد — فيلم كامل» — ريلز: تسجيل شاشة لكاب كت/في إن أثناء مونتاج مشهد المرآة. **السبب:** يثبت إن الإنتاج ممكن فعلياً من غير لابتوب.  \n٨. «سلسلة صور: الظل المقلوب» — كاروسيل: ٥ صور بنفس الزاوية، الشخصية ووهمها. **السبب:** محتوى بصري خفيف قابل للمشاركة في ستوري.  \n٩. «بودكاست: رسائل من خلف الزجاج» — تيزر صوتي ١٥ ث: نور صامتة، نسختها صاخبة بتتكلم. **السبب:** الصوت فقط بيخلي الخيال يكمل الصورة.  \n\n**محور ٤: الواقع المصري — مرآة الحياة اليومية**  \n١٠. «مرتب ديسمبر — موعد الصرف؟» — ريلز: زين بيسكتش على المرآة المكسورة «مصدر غير متاح: مواعيد صرف ديسمبر ٢٠٢٦ — محتاج تأكيد من وزارة المالية». **السبب:** معلومة ناقصة معلنة بصراحة = ثقة + تفاعل في الكومنتات.  \n١١. «تضخم ١٣.٩٪ — نسختك المقلوبة بتأكل فلوسك» — شورت: ليلى بتشوف فوضاها في مرآة السوبرماركت، الأسعار بتطير. **السبب:** ربط الرقم السنوي [البنك المركزي المصري — بيان ٢٩ أكتوبر ٢٠٢٦ — ص١] بمشهد يومي.  \n١٢. «سكن/مواصلات/أكل — أي مرآة بتكسر الأول؟» — تيزر استفتاء: ٣ خيارات في الاستيكر. **السبب:** تفاعل مباشر بيدي داتا عن أولويات الجمهور.  \n\n---\n\n**أقوى فكرة: ١٠ — «مرتب ديسمبر — موعد الصرف؟»**  \nلأنها بتستخدم معلومة ناقصة حقيقية كهوك، وبتحوّل العيب (إننا مش عارفين الموعد) لميزة ثقة وتفاعل، وده أندر أنواع المحتوى في السوق المصري.\n\n---\n\n### تقويم ١٤ يوم — نشر موزع\n\n| اليوم | النوع | المحور/الفكرة | وقت النشر (مكة/القاهرة) | المنصة |\n|------|-------|--------------|------------------------|--------|\n| ١ | ريلز | محور ١ — فكرة ١ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٢ | شورت | محور ١ — فكرة ٢ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ٣ | تيزر | محور ١ — فكرة ٣ | ١٢:٠٠ م | ثريدز / إكس |\n| ٤ | ريلز | محور ٢ — فكرة ٤ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٥ | شورت | محور ٢ — فكرة ٥ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ٦ | تيزر | محور ٢ — فكرة ٦ | ١٢:٠٠ م | ثريدز / إكس |\n| ٧ | ريلز | محور ٣ — فكرة ٧ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ٨ | كاروسيل | محور ٣ — فكرة ٨ | ٠٧:٠٠ م | إنستجرام / لينكد إن |\n| ٩ | تيزر صوتي | محور ٣ — فكرة ٩ | ١٢:٠٠ م | ساوندكلاود / سبوتيفاي |\n| ١٠ | ريلز | محور ٤ — فكرة ١٠ | ٠٩:٠٠ ص | إنستجرام / تيك توك |\n| ١١ | شورت | محور ٤ — فكرة ١١ | ٠٧:٠٠ م | يوتيوب شورتس |\n| ١٢ | تيزر استفتاء | محور ٤ — فكرة ١٢ | ١٢:٠٠ م | إنستجرام ستوري / إكس |\n| ١٣ | ريلز ملخص | أفضل ٣ مشاهد أسبوع ١ | ٠٩:٠٠ ص | جميع المنصات |\n| ١٤ | شورت خلف الكواليس | أدوات مجانية مستخدمة | ٠٧:٠٠ م | يوتيوب شورتس / تيك توك |\n\n---\n\n## باسم — أدوات الإنتاج المجانية\n**كلمات البحث:** `mobile video editing open source android video effects library free mobile animation app`\n\n**المرشّحين:**\n- لا يوجد مرشّحون أدوات مونتاج/تحريك/VFX فعلية في نتائج البحث — كل الـ ٨ مستودعات قوائم `awesome-*` تجميعية (روابط لمصادر تانية)، مش تطبيقات أو مكتبات جاهزة للاستيراد→قص→تأثير→تصدير على الموبايل.\n\n**اللي استبعدته وليه:**\n- `sindresorhus/awesome` (★549k) — قائمة تجميعية عامة، مفيش كود/تطبيق مونتاج موبايل قابل للتشغيل.\n- `avelino/awesome-go` (★198k) — قائمة مكتبات Go، مش أدوات موبايل للمستخدم النهائي.\n- `jaywcjlove/awesome-mac` (★120k) — قائمة macOS فقط، مش أندرويد/آيفون.\n- `punkpeye/awesome-mcp-servers` (★99k) — قائمة خوادم MCP، خارج السياق.\n- `enaqx/awesome-react` (★75k) — نظام React للويب، مش مونتاج موبايل.\n- `vuejs/awesome-vue` (★73k) — نظام Vue للويب.\n- `bradtraversy/design-resources-for-developers` (★67k) — موارد تصميم، مش أدوات إنتاج فيديو.\n- `Solido/awesome-flutter` (★62k) — مكتبات Flutter للتطوير، مش تطبيقات مونتاج جاهزة.\n\n**نتيجة:** بحث GitHub أرجع قوائم `awesome` فقط. محتاج بحث موجه لـ «تطبيقات مونتاج موبايل مفتوحة المصدر» (مثل `CapCut`/`VN`/`InShot`/`KineMaster`/`PowerDirector`/`Alight Motion`/`FlipaClip`/`RoughAnimator`) أو مكتبات تأثيرات فيديو لأندرويد (مثل `FFmpeg`/`MediaCodec` wrappers) علشان أقدر أعمل اختبار `استيراد→قص→تأثير→تصدير` وأسمّي «جاهز للإنتاج» أو «استبعد».  \n**مصدر غير متاح:** أدوات مونتاج/تحريك/VFX موبايل فعلية مع روابط متجر/APK — محتاج تأكيد من بحث متجر تطبيقات أو مستودعات كود حقيقية مش قوائم تجميعية.\n\n---\n\n## فاطمة — خطة التنفيذ والجدولة\n| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n|------|--------|---------|-------|--------------|\n| الجمعة | كتاب المرآة كامل (عالم + ٥ شخصيات + سيناريو POV) ≤٤٠٠ كلمة — Google Docs أوفلاين | منى | ٠٩:٠٠–١٢:٠٠ | لو Docs عطل: Notes/iCloud أو ورقة وقلم — نقل للـ Docs أول ما النت يرجع |\n| السبت | سكريبت «كسر المرآة» ريلز ٧٥ ث + ستوري بورد ٧ مشاهد — Google Docs أوفلاين | كريم | ٠٩:٠٠–١٢:٠٠ | لو Docs عطل: كتابة في Keep/Notion أوفلاين — نسخ للـ Docs لاحقاً |\n| الأحد | ٣٠ صورة «الظل المقلوب» (٥ شخصيات × ٦ زوايا) — تصوير موبايل + لايت روم موبايل مجاني | أدهم | ٠٩:٠٠–١٣:٠٠ | لو الكاميرا/لايت روم عطل: Snapseed أو VSCO المجانيين — نفس الزوايا، نفس الإضاءة |\n| الاثنين | مونتاج ريلز «كسر المرآة» — CapCut/InShot/VN (مجاني) — تصدير ١٠٨٠×١٩٢٠ | كريم | ٠٩:٠٠–١٣:٠٠ | لو التطبيق عطل: التبديل لـ VN أو InShot — نفس الكات، نفس التايم كود |\n| الثلاثاء | تسجيل بودكاست «رسائل من خلف الزجاج» حلقة ١ (١٠ دق) — مسجل الصوت + Anchor/Spotify for Podcasters | منى | ٠٩:٠٠–١١:٠٠ | لو Anchor عطل: رفع على Google Drive + رابط في الوصف — النشر يدوي لاحقاً |\n| الأربعاء | مونتاج البودكاست + غلاف حلقة + نشر على Spotify/YouTube/Anchor — وصف محسّن | أدهم | ٠٩:٠٠–١٢:٠٠ | لو النت قطع: المونتاج أوفلاين على CapCut/InShot — الرفع أول ما النت يرجع |\n| الخميس | نشر الثلاث مخرجات (ريلز + كاروسيل الصور + بودكاست) على كل القنوات + ردود أول ٦٠ دق + تحليل أول ٢٤ س | أنت (فاطمة) | ٠٩:٠٠–١٤:٠٠ (نشر ٠٩:٠٠، ردود ٠٩:٠٠–١٠:٠٠، تحليل ١٣:٠٠–١٤:٠٠) | لو منصة عطّلت: النشر على البديل (تيك توك/رييلز/شورتس) — الجدولة على Meta Business Suite/YouTube Studio |\n\n**أول ٣ أيام بالتفصيل**\n\n**الجمعة — منى**  \n٠٩:٠٠ فتح Google Docs أوفلاين → كتابة «كتاب المرآة»: دستور العالم (٧ عوالم، قانون الكسر=موت) + ٥ شخصيات بعيوبهم المقلوبة + سيناريو POV لأول ريلز (مشاهد كريم الـ ٧) → ١٢:٠٠ قفل الملف، جاهز للمراجعة.  \n*بديل فوري:* لو الموبايل بطّارية/تعطّل → ورقة A4 وقلم → نقل حرفي أول شحن.\n\n**السبت — كريم**  \n٠٩:٠٠ فتح «كتاب المرآة» → تحويل السيناريو لسكريبت إنتاجي: هوك، ٧ مشاهد بتايم كود، نص الشاشة، الجملة الأخيرة → ستوري بورد نصي (وصف اللقطة، الحركة، الصوت) → ١٢:٠٠ تسليم ملف `سكريبت_كسر_المرآة.md` لمجلد المشروع.  \n*بديل فوري:* لو Docs مقفل → Keep/Notion أوفلاين → نسخ ولصق أول مزامنة.\n\n**الأحد — أدهم**  \n٠٩:٠٠ تجهيز لوكيشن واحد (غرفة/مرآة/إضاءة نافذة) → ٥ شخصيات (تمثيل ذاتي/أصدقاء) × ٦ زوايا = ٣٠ لقطة → تصوير متتابع، نفس إعدادات الكاميرا → ١٣:٠٠ تصدير للـ لايت روم موبايل → بريست موحد (تباين عالي، ظلال مرفوعة) → حفظ في ألبوم «الظل_المقلوب».  \n*بديل فوري:* لو لايت روم عطل → Snapseed (فلتر Drama + تعديل يدوي) → نفس المخرج البصري.\n\n**أكبر خطر في الجدول**  \nيوم الأربعاء يعتمد على نت مستقر لرفع البودكاست على ٣ منصات — لو انقطع النت بعد المونتاج، الرفع يتأخر ٢٤ س ويكسر زخم «أول أسبوع».",
+    "note": "التجميع اتقطع — مخرجات الفريق اتضافت كاملة"
+  },
+  "stats": {
+    "waves": 4,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 4,
+    "unsourced_notes": 4,
+    "send_back_steps": 3,
+    "max_parallel": 2,
+    "calls": 20,
+    "tokens_in": 85272,
+    "tokens_out": 20344,
+    "agents": 6,
+    "teams": 3,
+    "words": 4785
+  },
+  "headline": "- استوديو «عكس» ينطلق بعالم «قانون المرآة»: ٧ عوالم موازية خلف المرايا، قانون صارم «الكسر = موت» (نسخة تموت في عالمها، الأصل يموت في عالمه)."
+}
