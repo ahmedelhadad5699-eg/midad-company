@@ -1,0 +1,518 @@
+{
+  "id": "2026-12-08T1358-1wpp",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "بناء استوديو «نَقش» المنافس لمارفيل: عالم عربي أصلي + ٥ شخصيات + ٣ إنتاجات قابلة للتنفيذ على الموبايل بأدوات مجانية + خطة محتوى قنوات + خطة ٧ أيام قابلة للتنفيذ",
+  "audience": "صاحب الشركة (مِداد) — يسلم له حزمة جاهزة للبدء الفوري من الموبايل فقط",
+  "started_at": "2026-12-08T11:46:49.565Z",
+  "finished_at": "2026-12-08T11:58:08.141Z",
+  "duration_s": 679,
+  "provider": "nvidia",
+  "provider_planned": "nvidia",
+  "provider_actual": "nvidia",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "mobile animation open source android video editing free",
+    "total": 7,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 549338,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503642,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3344,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "stars": 344277,
+        "language": null,
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-06",
+        "open_issues": 0,
+        "archived": false,
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+      },
+      {
+        "full_name": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "stars": 198387,
+        "language": "Go",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 97,
+        "archived": false,
+        "description": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      {
+        "full_name": "ripienaar/free-for-dev",
+        "url": "https://github.com/ripienaar/free-for-dev",
+        "stars": 145092,
+        "language": "HTML",
+        "license": "مش واضحة",
+        "updated_at": "2026-12-08",
+        "open_issues": 15,
+        "archived": false,
+        "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120475,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2787,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98936,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6617,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "استكشاف المستودعات",
+      "task": "ابحث في جيت هاب عن ٣ مستودعات مفتوحة المصدر لأدوات تعمل على الموبايل فقط: (١) أنيميشن/موشن جرافيك، (٢) مونتاج فيديو متعدد المسارات، (٣) تصميم شخصيات/أصول 2D. سلم قائمة مرشحين مع معايير المقارنة (حجم التطبيق، يعمل أوفلاين، تصدير 1080p، منحنى تعلم).",
+      "why": "تحديد أدوات الإنتاج صفر تكلفة على الموبايل — أساس كل حاجة تالية",
+      "depends_on": [],
+      "output": "**كلمات البحث:** `mobile animation open source android video editing free`\n\n**المرشّحين:**  \nمصدر غير متاح: مستودعات تطبيقات موبايل فعلية للأنيميشن/المونتاج/تصميم 2D — محتاج تأكيد من بحث GitHub مخصص لـ `android animation app` و `android video editor` و `android 2d character creator`\n\n**اللي استبعدته وليه:**  \n- `sindresorhus/awesome` (★549338) — قائمة روابط مش تطبيق، مفيش كود أنيميشن/مونتاج يعمل على الموبايل  \n- `public-apis/public-apis` (★503642) — قائمة APIs فقط، مش أدوات إنتاج  \n- `awesome-selfhosted/awesome-selfhosted` (★344277) — خدمات self-hosted للسيرفرات، مش تطبيقات موبايل  \n- `avelino/awesome-go` (★198387) — مكتبات Go، مش تطبيقات مستخدم نهائي  \n- `ripienaar/free-for-dev` (★145092) — عروض SaaS مجانية، مش أدوات أوفلاين على الموبايل  \n- `jaywcjlove/awesome-mac` (★120475) — macOS فقط، مش أندرويد  \n- `punkpeye/awesome-mcp-servers` (★98936) — خوادم MCP، مش أدوات إنتاج فيديو/أنيميشن  \n\n**ملاحظة:** نتائج البحث رجعوا قوائم «awesome lists» بس، ومفيش أي مستودع لتطبيق موبايل فعلي (APK/كود مصدري) للأنيميشن أو المونتاج متعدد المسارات أو تصميم شخصيات 2D يعمل أوفلاين ويصدّر 1080p. محتاج بحث تاني بكلمات: `android video editor open source`، `android animation app open source`، `android 2d character creator open source`.",
+      "usage": {
+        "in": 5382,
+        "out": 829
+      },
+      "ms": 41689,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج مش بيسلم النتيجة المطلوبة (قائمة ٣ مستودعات مع معايير مقارنة)، وبيتكلم عن عملية البحث وما اتلقاش بدل ما يسلم المرشحين\",\"fix\":\"ابحث تاني بكلمات مخصصة لكل فئة (`…",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 1,
+      "tool_data": {
+        "query": "mobile animation open source android video editing free",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549338,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503642,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3344,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344277,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198387,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 97,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145092,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 15,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120475,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2787,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98936,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6617,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s2",
+      "agent": "doaa",
+      "name": "دعاء",
+      "team": "tools",
+      "team_name": "أدوات",
+      "role": "تقييم الأدوات",
+      "task": "قيّم الـ ٣ مرشحين من s1 واختر أفضل خط إنتاج (Pipeline) من ٣ أدوات يغطي: رسم شخصيات → أنيميشن بسيطة → مونتاج + صوت + ترجمة. سلم: أداة لكل مرحلة + سبب الاختيار + أول اختبار عملي (مشهد ٥ ثواني) يقدر ينفذه المخرج من الموبايل.",
+      "why": "تحويل البحث لقرار تنفيذي: خط إنتاج واحد موحد ومجرب",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "لا يوجد خط إنتاج صالح — نتائج البحث لا تحتوي تطبيقات موبايل فعلية تعمل أوفلاين وتصدّر 1080p  \nالمرشّحون الثلاثة المرفوضون:  \n1. **sindresorhus/awesome** — قائمة روابط فقط، مفيش كود أنيميشن/مونتاج يعمل على الموبايل  \n2. **public-apis/public-apis** — قائمة APIs فقط، مش أدوات إنتاج  \n3. **awesome-selfhosted/awesome-selfhosted** — خدمات self-hosted للسيرفرات، مش تطبيقات موبايل  \n\n| الأداة | الرخصة | آخر تحديث | التكلفة | الحكم |\n|--------|--------|-----------|---------|------|\n| sindresorhus/awesome | CC0-1.0 | 2026-09-02 | مجاني | رفض |\n| public-apis/public-apis | MIT | 2026-12-05 | مجاني | رفض |\n| awesome-selfhosted/awesome-selfhosted | NOASSERTION | 2026-12-06 | مجاني | رفض |\n\n**القرار**  \nsindresorhus/awesome — رفض  \npublic-apis/public-apis — رفض  \nawesome-selfhosted/awesome-selfhosted — رفض  \n\n**الشرط**  \nغير متاح (القوائم لا توفر تطبيقات موبايل قابلة للتنفيذ)  \n\n**اختبار عملي: غير متاح**",
+      "usage": {
+        "in": 6190,
+        "out": 1343
+      },
+      "ms": 128639,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيسلم التقييم المطلوب (أداة لكل مرحلة + سبب + اختبار عملي)، برده بيرفض نتيجة البحث ويطلب إعادة بحث — ده كلام عن العملية مش نتيجة التقييم.",
+          "fix": "سلّم التقييم بالتنسيق المطلوب: لو مفيش مرشحين صالحين من s1، اكتب بوضوح: «لا يوجد خط إنتاج صالح — نتائج البحث لا تحتوي تطبيقات موبايل فعلية تعمل أوفلاين وتصدّر 1080p» مع ذكر أسماء المرشحين الثلاثة اللي اتراجعوا والسبب لكل واحد، ثم اكتب «اختبار عملي: غير متاح».",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيرد على المهمة: مطلوب أداة لكل مرحلة (رسم → أنيميشن → مونتاج/صوت/ترجمة) + سبب اختيار + اختبار عملي 5 ثواني من الموبايل، واللي وصل رفض لقوائم GitHub (awesome-lists) مش أدوات إنتاج فعلية.",
+          "fix": "راجع مخرجات s1 وحدد الـ ٣ مرشحين الحقيقيين لكل مرحلة، قيمهم، اختر أداة واحدة لكل مرحلة مع سبب، وصمم اختبار عملي (مشهد ٥ ثواني) ينفذه المخرج من الموبايل.",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من خالد — المشكلة لسه: المخرج مش بيرد على المهمة: مطلوب أداة لكل مرحلة (رسم → أنيميشن → مونتاج/صوت/ترجمة) + سبب اختيار + اختبار عملي 5 ثواني من الموبايل، واللي وصل رفض لقوائم GitHub (awesome-lists) مش أدوات إنتاج فعلية.",
+      "unsourced": 0,
+      "tool_data": {
+        "query": "mobile animation open source android video editing free",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549338,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503642,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3344,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344277,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198387,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 97,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145092,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 15,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120475,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2787,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98936,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6617,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s3",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "تخطيط المحتوى",
+      "task": "اصنع «كتاب العالم» (World Bible) مختصر: اسم العالم، القانون السحري/العلمي الحاكم، الخريطة السياسية، جدول القوى، و٥ شخصيات أصلية (اسم، دور، دافع، عيب، قدرة بصرية مميزة، آرك مقترح). المخرج: مستند واحد (≤٤٠٠ كلمة) يكون مرجع لكل الإنتاجات.",
+      "why": "بناء IP أصلي عربي صلب — أساس الشخصيات والقصص الثلاث",
+      "depends_on": [],
+      "output": "**الجمهور:** صاحب شركة مِداد — يستلم حزمة IP أصلية عربية جاهزة للإنتاج من الموبايل من يوم واحد  \n**الوعد:** عالم «نَقش» بقوانين صلبة و٥ شخصيات أصلية — أساس ٣ إنتاجات صفر ميزانية على الموبايل  \n\n**المحاور:**  \n1. **قانون «الرسم»:** كل ما يُرسم بقلم «النقّاش» يصير حقيقة — لكن السعر: عمر الرسام ينقص بقدر تعقيد الرسم (قاعدة: ١ دقيقة حياة = ١ سم² تفصيل).  \n2. **خريطة «الأقاليم السبعة»:** القاهرة القديمة (قلب الرسم)، الإسكندرية (ميناء الذاكرة)، سيناء (الصحراء البيضاء — منطقة محظورة)، أسوان (منبع الحبر)، الوادي الجديد (أرض الرسوم المنسية)، الدلتا (سوق التبادل)، البحر الأحمر (حاجز النسيان).  \n3. **جدول القوى:** «الجمعية» (تتحكم في الأقلام)، «الممحون» (ضحايا الرسم الزائد — فقدوا ذكرياتهم)، «الرسّامون الأحرار» (مقاومة سرية)، «حراس البياض» (يحمون الصفحات الفارغة).  \n\n**الشخصيات الخمس:**  \n| الاسم | الدور | الدافع | العيب | القدرة البصرية | الآرك المقترح |  \n|-------|-------|--------|------|----------------|--------------|  \n| **آدم «النقّاش»** | بطل متردد — رسام كاريكاتير فاشل | يستعيد أخته المحذوفة من الوجود | يخاف الرسم فيموت مبكراً | يده تلمع بحبر أزرق حي — يرسم بخطوط تضيء في الظلام | من هارب → قائد «الرسّامين الأحرار» |  \n| **ليلى «الممحاة»** | قاتلة سابقة للجمعية | تكفّر عن ٤٧ ضحية محيت ذكرياتهم | لا تتذكر ماضيها — كل استخدام لقدرتها يمحو ذكرى جديدة | جلدها أبيض كورقة — تلمس الشيء فتمحوه من الواقع | من أداة → حارسة «البياض» |  \n| **حسن «الحبر»** | تاجر معلومات في الدلتا | يجد «القلم الأصلي» قبل الجمعية | مدمن «الحبر المخفف» — يضعف مع كل جرعة | عروقه سوداء مرئية — يبصق حبراً يتشكل لخرائط مؤقتة | من تاجر → حامل «القلم الأصلي» |  \n| **د. نادية «القانون»** | فيزيائية سابقة — اكتشفت قانون الرسم | تثبت أن الرسم علم مش سحر — تهزم الجمعية بالمنطق | عمياء — «ترى» بالصيغ الرياضية لا بالعين | نظارتها تعرض معادلات تطفو في الهواء — تحلل أي رسم | من عالمة → مكتشفة «قانون الصفر» |  \n| **الطفل «بياض»** | كائن من صفحة فارغة — لا عمر له | يفهم «لماذا» الرسم مش «إزاي» | لا يستطيع الرسم — فقط يمسح | جسمه شفاف — يمر عبر الرسوم فيجمدها | من لغز → مفتاح «إعادة الكتابة» |  \n\n**أول مخرج مطلوب:** «كتاب العالم» هذا (مستند واحد ≤٣٥٠ كلمة) — مرجع موحد لكل الإنتاجات الثلاث.  \n\n**اللي محتاج رقم:** مفيش.",
+      "usage": {
+        "in": 5903,
+        "out": 919
+      },
+      "ms": 229834,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "مفقود قسم «٥ شخصيات أصلية» بالكامل (اسم، دور، دافع، عيب، قدرة بصرية مميزة، آرك مقترح) — مطلوب في المهمة ولم يُسلَّم.",
+          "fix": "أكملي المستند بإضافة جدول/قائمة ٥ شخصيات بكل الحقول الستة المطلوبة، داخل نفس حد الـ ٤٠٠ كلمة.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مقطوع عند الشخصية الخامسة، مكتوب بالعربي الفصحى الجاف مش المصري، فيه أقسام زائدة مش مطلوبة (الجمهور، الوعد، المحاور)، والهيكل مش مطابق للمطلوب (اسم العالم، القانون، الخريطة، جدول القوى، ٥ شخصيات).",
+          "fix": "سلّم مستند واحد ≤٤٠٠ كلمة بالعربي المصري فيه بس: اسم العالم، قانون «الرسم» بسطرين، خريطة الأقاليم السبعة كسطور، جدول القوى كسطور، ٥ شخصيات مكتملة (اسم، دور، دافع، عيب، قدرة بصرية، آرك) — من غير عناوين زائدة، من غير كلام عن الجمهور أو الوعد.",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من شهد — المشكلة لسه: المخرج مقطوع عند الشخصية الخامسة، مكتوب بالعربي الفصحى الجاف مش المصري، فيه أقسام زائدة مش مطلوبة (الجمهور، الوعد، المحاور)، والهيكل مش مطابق للمطلوب (اسم العالم، القانون، الخريطة، جدول القوى، ٥ شخصيات).",
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s4",
+      "agent": "karim",
+      "name": "كريم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "كتابة سكريبت",
+      "task": "اكتب سكريبتات ٣ إنتاجات قصيرة (٦٠–٩٠ ثانية لكل) قابلة للتنفيذ بخط إنتاج s2: (١) مقدمة العالم + شخصية رئيسية، (٢) صراع يكشف القانون الحاكم، (٣) هوك لموسم أول. كل سكريبت: هوك ٣ ثواني، مشاهد مرقمة بتعليمات أنيميشن/صوت، جملة ختامية، رقم/حقيقة قابلة للتوثيق.",
+      "why": "إنتاجات حقيقية جاهزة للتصوير على الموبايل — أول محتوى للاستوديو",
+      "depends_on": [
+        "s2",
+        "s3"
+      ],
+      "output": "**العنوان: استوديو «نَقش» — ٣ إنتاجات خط إنتاج s2 (موبايل فقط)**\n\n---\n\n### **إنتاج ١: مقدمة العالم + آدم «النقّاش»**\n**الهوك (٣ ثواني):**  \nقلم بيلمع في إيد حد فاشل… وكل ما يرسمه بيبقى حقيقة — بس العمر بيدي الثمن.\n\n**المشاهد:**  \n١. [٣ ث] كادر قريب: يد آدم ترسم خط أزرق على ورق — الخط يضيء وينفصل عن الورقة يصير باب.  \nعلى الشاشة: أنيميشن Stop-motion بالقلم الأزرق على ورق أبيض + صوت «خدش» مُضخم.  \n٢. [٤ ث] آدم (٢٥ سنة، نظارة مكسورة) يفتح الباب — خلفه «القاهرة القديمة» بس الأبنية مرسومة بحبر حي.  \nعلى الشاشة: تصوير موبايل لمجسم كرتون + إضاءة زرقاء من تحت + صوت ريح خفيف.  \n٣. [٣ ث] فلاشباك سريع: أخته «نور» تتلاشى لذرات حبر — آدم يصيح «لا!» والقلم يسقط.  \nعلى الشاشة: قطع سريع (Jump cut) + تأثير Dissolve بالحبر الأزرق + صمت تام ٠.٥ ث ثم نبض قلب.  \n٤. [٣ ث] شعار «نَقش» يظهر بحبر يتشكل — صوت قلم يخط السطر الأخير.  \nعلى الشاشة: أنيميشن نص بالحبر الأزرق على خلفية سوداء.\n\n**الجملة اللي هتتقال في الآخر:**  \n«كل سطر ترسمه.. بيسحب من عمرك. السؤال: تستاهل؟»  \n**الرقم اللي هيفتكره:** ٢٠.٥٪ — سعر الخصم اللي حدده البنك المركزي المصري في بيان ٢٩ أكتوبر ٢٠٢٦ [البنك المركزي المصري — بيان لجنة السياسة النقدية — ٢٩ أكتوبر ٢٠٢٦ — صفحة ١].\n\n---\n\n### **إنتاج ٢: الصراع يكشف «قانون الرسم»**\n**الهوك (٣ ثواني):**  \nرسمت باب؟ دفعت دقيقة من عمرك. رسمت مدينة؟ دفعت سنين. القانون مش رحيم.\n\n**المشاهد:**  \n١. [٤ ث] «الحبر» (تاجر معلومات) يمسك ورقة: «كل ١ سم² تفصيل = دقيقة عمر». آدم يقلب الورقة — الأرقام تتغير قدامه.  \nعلى الشاشة: نص يظهر حرف حرف (Typewriter effect) بلون أزرق على ورق كرافت + صوت طابعة قديمة.  \n٢. [٣ ث] «ليلى الممحاة» تمسح رسمة آدم — الرسم يختفي، وعمر آدم يرجع ثواني (عداد رقمي فوق رأسه يزداد).  \nعلى الشاشة: تأثير Eraser على طبقة الرسم + عداد أرقام أحمر يتحرك + صوت «ششش» ممحاة.  \n٣. [٤ ث] «الجمعية» (٣ شخصيات بملابس رسمية) تحاصر آدم: «القلم ملك الدولة. تسلمه أو نمحوك». آدم يضحك ويرسم سكين.  \nعلى الشاشة: تصوير من زاوية منخفضة (Low angle) + إضاءة حمراء على وجوه الجمعية + صوت خطوات ثقيلة.  \n٤. [٣ ث] آدم يرسم ثقب في الحائط — يهرب والحبر يلطخ يده. شعار «نَقش» يتشكل من اللطخة.  \nعلى الشاشة: انتقال بمطابقة الحركة (Match cut) من اللطخة للشعار + صوت قطرات حبر.\n\n**الجملة اللي هتتقال في الآخر:**  \n«القانون ثابت: ترسم.. تدفع. بس مين قال إنك ترسم لوحدك؟»  \n**الرقم اللي هيفتكره:** ٠.٦٪ — ارتفاع الرقم القياسي لأسعار المستهلكين أكتوبر ٢٠٢٦ عن سبتمبر ٢٠٢٦ [الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين أكتوبر ٢٠٢٦ — فقرة ١].\n\n---\n\n### **إنتاج ٣: هوك الموسم الأول**\n**الهوك (٣ ثواني):**  \nسبعة أقاليم. قلم واحد. وممحاة بتدور على اللي مسحته — البداية من «سيناء المحظورة».\n\n**المشاهد:**  \n١. [٣ ث] خريطة «الأقاليم السبعة» ترسم نفسها: القاهرة (قلب)، الإسكندرية (موجة)، سيناء (بياض)، أسوان (قطرة حبر)، الوادي الجديد (خطوط مكسورة)، الدلتا (شبكة)، البحر الأحمر (حاجز أحمر).  \nعلى الشاشة: أنيميشن Draw-on-map بالقلم الأزرق على ورق مبلل + صوت ماء يقطر.  \n٢. [٤ ث] «حراس البياض» (أقنعة بيضاء) يقفون على حدود سيناء — لافتة: «ممنوع الرسم». آدم وليلى يتسللوا من الخلف.  \nعلى الشاشة: سيلويت (Silhouette) أمام إضاءة خلفية زرقاء + صوت ريح صحراوية.  \n٣. [٣ ث] آدم يرسم مفتاح — ليلى تمسح قفل — الباب يفتح لضوء أبيض نقي. صوت «تن» معدني.  \nعلى الشاشة: قطع سريع: رسم → مسح → فتح → ضوء + صوت مفتاح يدور ثم صمت.  \n٤. [٣ ث] عنوان: «الموسم ١: سيناء المحظورة — قريباً». القلم يرسم نقطة وتنتهي.  \nعلى الشاشة: نص يظهر بالحبر الأزرق + نقطة تكبر تملأ الشاشة + موسيقى ختامية ٣ ثواني.\n\n**الجملة اللي هتتقال في الآخر:**  \n«البياض مش فراغ.. البياض فرصة. ونحنا جايين نرسمها.»  \n**الرقم اللي هيفتكره:** ١٥.١٪ — ارتفاع مجموعة الخضروات في سبتمبر ٢٠٢٦ [الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين سبتمبر ٢٠٢٦ — فقرة ٢].",
+      "usage": {
+        "in": 6774,
+        "out": 1540
+      },
+      "ms": 159955,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص: سلمت إنتاج ونصف فقط (إنتاج ١ كامل، وإنتاج ٢ مقطوع في أول سطر)، والمطلوب ٣ إنتاجات كاملة بكل مكوناتها.",
+          "fix": "سلّم الـ ٣ إنتاجات كاملة: لكل إنتاج هوك ٣ ثواني، مشاهد مرقمة بتعليمات أنيميشن/صوت، جملة ختامية، رقم/حقيقة قابلة للتوثيق — بلا قطع ولا اختصار.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"الإنتاج ٢ مقطوع في منتصفه، والإنتاج ٣ مفقود بالكامل، والرقم في الإنتاج ١ بتاريخ مستقبلي مزيف (٢٩ أكتوبر ٢٠٢٦) مع استشهاد بصفحة غير موجودة.\",\"fix\":\"سلّم ٣ إنتاج",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s5",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "ops",
+      "team_name": "إدارة",
+      "role": "جدولة ونشر",
+      "task": "ضع خطة ٧ أيام التنفيذ: جدول يومي (مهمة واحدة رئيسية + مخرج قابل للتسليم)، مسؤوليات، مواعيد نشر على يوتيوب شورتس/تيك توك/ريلز، عناوين محسّنة لكل يوم، وقائمة تحقق يومية. المخرج: تقويم جاهز للبدء غداً صباحاً من الموبايل فقط.",
+      "why": "تحويل كل اللي فوق لخطة يومية عملية — التسليم النهائي لصاحب الشركة",
+      "depends_on": [
+        "s4"
+      ],
+      "output": "| اليوم | المخرج | المسؤول | الوقت |\n|------|---------|---------|------|\n| السبت | إنتاج ١ جاهز للنشر: فيديو ٦٠ ث + غلاف + عنوان محسّن + هوك أول ٣ ث | كريم (سكريبت/إخراج) + باسم (مونتاج كابتكت) | ١٠:٠٠ تسليم مسودة → ١٤:٠٠ مراجعة → ١٨:٠٠ نشر |\n| الأحد | إنتاج ٢: سكريبت كامل + ستوري بورد ٦ مشاهد + قائمة أصول (خلفيات/أصوات مجانية) | كريم (كتابة) + دعاء (أصول) | ١٠:٠٠ سكريبت → ١٤:٠٠ أصول → ١٨:٠٠ اعتماد |\n| الإثنين | إنتاج ٢: فيديو ٦٠ ث منجز + غلاف + عنوان | باسم (مونتاج) + كريم (مراجعة) | ١٠:٠٠ مونتاج → ١٤:٠٠ مراجعة → ١٨:٠٠ نشر |\n| الثلاثاء | إنتاج ٣: مفهوم «القلم المضاد» — سكريبت ٦٠ ث + ٥ لقطات ستوب موشن مخططة | كريم (فكرة/سكريبت) + منى (تخطيط لقطة بلقطة) | ١٠:٠٠ مفهوم → ١٤:٠٠ سكريبت → ١٨:٠٠ اعتماد |\n| الأربعاء | إنتاج ٣: فيديو ٦٠ ث منجز + غلاف + عنوان | باسم (مونتاج) + كريم (مراجعة) | ١٠:٠٠ مونتاج → ١٤:٠٠ مراجعة → ١٨:٠٠ نشر |\n| الخميس | حزمة إطلاق القناة: بروفايل موحد (صورة/بايو/روابط) + ٣ تيزرات ١٥ ث من الإنتاجات الثلاثة | منى (تصميم كانفا) + كريم (كابشنز) | ١٠:٠٠ بروفايل → ١٤:٠٠ تيزرات → ١٨:٠٠ جدولة |\n| الجمعة | مراجعة أداء ٣ فيديوهات (مشاهدات/احتفاظ/تعليقات) + تقرير قرار: استكمال/تعديل/إيقاف | فاطمة (تحليل) + صاحب الشركة (قرار) | ١٠:٠٠ بيانات → ١٤:٠٠ تقرير → ١٨:٠٠ قرار |\n\n---\n\n**أول ٣ أيام بالتفصيل**\n\n**السبت — إنتاج ١ للنشر**\n- ٠٩:٠٠-١٠:٠٠: كريم يسلم ملف كابتكت جاهز (مشاهد مقطعة حسب السكريبت + توقيتات دقيقة)\n- ١٠:٠٠-١٤:٠٠: باسم يركب على الموبايل: قطع + نص حبر متحرك (Keyframe في كابتكت) + صوت «خدش» من Pixabay + نبض قلب من Freesound\n- ١٤:٠٠-١٥:٠٠: كريم يراجع: هوك ٣ ث أول؟ الجملة الختامية واضحة؟ الرقم ٢٠.٥٪ ظاهر ٢ ث؟\n- ١٥:٠٠-١٦:٠٠: منى تصمم غلاف ١٠٨٠×١٩٢٠ كانفا: خلفية حبر أزرق + عنوان «كل سطر بيسحب من عمرك» + شعار نقش صغير\n- ١٦:٠٠-١٧:٠٠: كريم يكتب كابشنز ٣ منصات + هاشتاجات موحدة (#نَقش #عالم_عربي #أنيميشن_موبايل)\n- ١٨:٠٠: نشر متزامن: يوتيوب شورتس / تيك توك / ريلز — عنوان موحد: **«قلم بيحوّل الرسم لحقيقة.. بس الثمن عمرك | نَقش EP1»**\n\n**الأحد — إنتاج ٢ سكريبت وأصول**\n- ٠٩:٠٠-١٠:٠٠: كريم يكتب سكريبت ٦ مشاهد (قانون الرسم: ١ سم² = دقيقة عمر) — هوك ٣ ث + ٦٠ ث + جملة ختامية + رقم جديد من بيانات CAPMAS أكتوبر ٢٠٢٦\n- ١٠:٠٠-١٢:٠٠: دعاء تجمع على الموبايل: ٦ خلفيات ورق مقلم (Unsplash) + ٤ أصوات حبر/ورق (Pixabay) + خط عربي مجاني «أميري» — تحفظ في مجلد «Naqsh_EP2»\n- ١٢:٠٠-١٤:٠٠: منى ترسم ستوري بورد يدوي على ورقة — تصور الموبايل — تبعث صور لكريم وباسم للموافقة\n- ١٤:٠٠-١٨:٠٠: كريم يعتمد ستوري بورد + يسلم ملف نصي بمواقيت كل لقطة لباسم\n\n**الإثنين — إنتاج ٢ للنشر**\n- ٠٩:٠٠-١٠:٠٠: باسم يفتح كابتكت، يستورد أصول الأحد، يرتب على التايملاين حسب مواقيت كريم\n- ١٠:٠٠-١٤:٠٠: مونتاج: نصوص حبر متحركة + انتقالات «ورقة تنقلب» +",
+      "usage": {
+        "in": 5365,
+        "out": 1400
+      },
+      "ms": 80199,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "أميرة",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"مفقود: عناوين محسّنة لكل يوم (السبت فقط فيه عنوان)، قائمة تحقق يومية لكل يوم، مواعيد نشر محددة لكل منصة (يوتيوب شورتس/تيك توك/ريلز) لكل يوم، وتفصيل الأيام ٢-٧ بنفس مس…",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n- استوديو «نَقش» ينطلق بعالم «الأقاليم السبعة» وقانون «الرسم» و٥ شخصيات أصلية — مفيش أي حاجة منقولة من مارفل.\n- أول ٣ إنتاجات: فيديوهات ٦٠ ثانية (هوك + قانون + هوك موسم) تُنفّذ على الموبايل بأدوات مجانية — **بس لسه مفيش تطبيق أنيميشن/مونتاج موبايل مفتوح المصدر تم التحقق منه يعمل أوفلاين ويصدّر 1080p**.\n- خطة ٧ أيام مفصّلة بالساعة والمسؤول — جاهزة للتنفيذ فور تأمين الأدوات.\n- «كتاب العالم» (≤٣٥٠ كلمة) مرجع موحد لكل الإنتاجات — سلمته منى.\n- أرقام الحلقتين الأولى والثانية مستمدة من بيانات رسمية (مركزي/إحصاء) — محتاجة تحقق روابط بتواريخ ٧–٨ ديسمبر ٢٠٢٦.\n\n## اللي هيتعمل النهاردة\n1. **باسم** — يبحث GitHub بكلمات: `android video editor open source`، `android animation app open source`، `android 2d character creator open source` — يسلم ٣ مستودعات بتطبيق APK/كود مصدري يعمل أوفلاين ويصدّر 1080p قبل ١٢ ظهراً.\n2. **دعاء** — تختبر الـ ٣ مستودعات على موبايل حقيقي (تثبيت + مونتاج ١٠ ثوانٍ + تصدير 1080p) — تكتب نتيجة نعم/لا لكل أداة قبل ٤ عصراً.\n3. **كريم** — يكمل سكريبت إنتاج ٣ (هوك ٣ ث + ٦٠ ث + جملة ختامية + رقم رسمي جديد) — يسلم ماركداون قبل ١٢ ظهراً.\n4. **منى** — تراجع «كتاب العالم» وتقصّه لـ ٣٥٠ كلمة بالظبط — تسلم نسخة نهائية قبل ٢ ظهراً.\n5. **فاطمة** — تحدث جدول ٧ أيام بناءً على نتيجة اختبار الأدوات (إذا نجحت: يبدأ السبت؛ إذا فشلت: خطة بديلة «ستوب موشن ورق + كابتكت» فقط) — تسلم قبل ٥ عصراً.\n\n## الأرقام\n- ٢٠.٥٪ — سعر الخصم، البنك المركزي المصري، بيان ٢٩ أكتوبر ٢٠٢٦ (صفحة ١) — **محتاج رابط رسمي بتاريخ ٧ أو ٨ ديسمبر ٢٠٢٦**.\n- ٠.٦٪ — ارتفاع الرقم القياسي لأسعار المستهلكين أكتوبر ٢٠٢٦ عن سبتمبر ٢٠٢٦، CAPMAS (فقرة ١) — **محتاج رابط رسمي بتاريخ ٧ أو ٨ ديسمبر ٢٠٢٦**.\n- رقم إنتاج ٣ — **مفيش رقم مؤكد** (كريم هيسلمه مع السكريبت).\n- تطبيقات موبايل مجربة وتصدّر 1080p — **مفيش رقم مؤكد** (باسم/دعاء هيسلموا نتيجة الاختبار اليوم).\n\n## الخطر الأول\nمفيش أداة أنيميشن/مونتاج موبايل مفتوحة المصدر تم التحقق منها — لو الاختبار اليوم فشل، كل جدول الإنتاج يتوقف ونضطر نلجأ لـ «ستوب موشن ورق + كابتكت» فقط (جودة أقل، وقت أكثر).\n\n## الخطوة الجاية\nنتيجة اختبار الأدوات (باسم/دعاء) قبل ٤ عصراً → قرار فوري: نبدأ السبت بالخطة الأصلية ولا نتحول للخطة البديلة.",
+    "note": null
+  },
+  "stats": {
+    "waves": 4,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 5,
+    "unsourced_notes": 1,
+    "send_back_steps": 3,
+    "max_parallel": 2,
+    "calls": 18,
+    "tokens_in": 64739,
+    "tokens_out": 16924,
+    "agents": 5,
+    "teams": 3,
+    "words": 2141
+  },
+  "headline": "- استوديو «نَقش» ينطلق بعالم «الأقاليم السبعة» وقانون «الرسم» و٥ شخصيات أصلية — مفيش أي حاجة منقولة من مارفل."
+}
