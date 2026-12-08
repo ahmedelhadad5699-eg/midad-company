@@ -45,6 +45,8 @@ function chainFor(primary) {
   for (const p of ['github-models', 'pollinations']) {
     if (p === primary) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
+    // مع مزوّد بمفتاح، github-models بيرجّع 400 فاضي — مفيش فايدة منه وبيلخبط السجل.
+    if (p === 'github-models' && primary !== 'github-models') continue;
     // pollinations محدود بـ رد واحد كل ٤٥ ثانية، فممنوع يدخل تشغيلة فيها مزوّد بمفتاح:
     // كان بيخلي خطوة واحدة تاخد ٦ دقايق. بيتفعّل بس لو مفيش أي مزوّد بمفتاح.
     if (p === 'pollinations' && primary !== 'pollinations' && process.env.POLLINATIONS_FALLBACK !== '1') continue;

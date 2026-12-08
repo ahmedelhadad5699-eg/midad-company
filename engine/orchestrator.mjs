@@ -213,7 +213,8 @@ ${depsBlock}
 لمحة عن باقي الشغل اللي اتعمل:
 ${digest}
 
-سلّم مخرجك النهائي بس، بالشكل اللي في تعليماتك، بالعربي المصري. مفيش مقدمات ومفيش اعتذار ومفيش كلام عن نفسك.`;
+سلّم مخرجك النهائي بس، بالشكل اللي في تعليماتك، بالعربي المصري. مفيش مقدمات ومفيش اعتذار ومفيش كلام عن نفسك.
+خلي المخرج مركز: أقصى ٣٥٠ كلمة، ولو عايز تسرد ٥ حاجات اختصر كل واحدة في سطرين.`;
 }
 
 const FINAL_SYSTEM = `إنت سالم، مدير المنتج والتقنية في ${org.company.name_ar}. بتجمّع شغل الفريق كله وبتسلّم لصاحب الشركة نتيجة واحدة يقدر يتصرف بيها، مش ملخص لكلام.
@@ -418,8 +419,8 @@ async function runStep(step) {
     system: promptFor(step.agent),
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
-    // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير والمخرج يطلع فاضي.
-    maxTokens: 2200,
+    // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
+    maxTokens: 900,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);
@@ -454,22 +455,39 @@ for (const wave of waves) {
   );
 }
 
+// تسليم بديل جاهز من مخرجات الخطوات لو التجميع نفسه فشل.
+function fallbackFinal(list) {
+  const head = `# ${state.plan.objective || directive.slice(0, 80)}\n`;
+  const body = list
+    .filter((s) => s.output)
+    .map((s) => `## ${s.name} — ${s.role}\n${s.output}`)
+    .join('\n\n');
+  const missing = list.filter((s) => !s.output).map((s) => s.name);
+  return `${head}\n${body}\n${missing.length ? `\n_خطوات ما كملتش: ${missing.join('، ')}_\n` : ''}`;
+}
+
 log('③ سالم بيجمّع النتيجة النهائية…');
-const finalRes = await callModel({
-  system: FINAL_SYSTEM,
-  user: finalPrompt(steps),
-  temperature: 0.4,
-  maxTokens: 1400,
-  provider: [...servedBy].join(' → '),
-  provider_planned: prov.name,
-  provider_actual: [...servedBy].join(' → '),
-  model: prov.model,
-});
-calls += 1;
-servedBy.add(finalRes.provider || prov.name);
-modelsUsed.add(finalRes.model || prov.model);
-tokensIn += finalRes.usage.in;
-tokensOut += finalRes.usage.out;
+// provider هنا لازم يكون اسم مزوّد حقيقي؛ قبل كده كان سلسلة نصية فكان بيتحوّل لمزوّد تاني ويوقع التشغيلة.
+let finalRes = null;
+try {
+  finalRes = await callModel({
+    system: FINAL_SYSTEM,
+    user: finalPrompt(steps),
+    temperature: 0.4,
+    maxTokens: 1200,
+    provider: prov.name,
+    model: prov.model,
+  });
+  calls += 1;
+  servedBy.add(finalRes.provider || prov.name);
+  modelsUsed.add(finalRes.model || prov.model);
+  tokensIn += finalRes.usage.in;
+  tokensOut += finalRes.usage.out;
+} catch (err) {
+  // مخرج نهائي بديل من مخرجات الخطوات نفسها: التشغيلة ما تسقطش لو التجميع فشل.
+  finalRes = { text: fallbackFinal(steps), usage: { in: 0, out: 0 }, provider: 'fallback', model: 'none' };
+  log(`  … التجميع فشل (${String(err.message).slice(0, 70)}) — التسليم اتبني من مخرجات الخطوات`);
+}
 
 const finishedAt = new Date();
 const stamp = new Intl.DateTimeFormat('sv-SE', {
