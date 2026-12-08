@@ -1,32 +1,26 @@
 name: provider probe
-# فحص مؤقت: بيقيس مين بيرد فعلاً من المزوّدين المجانيين (من غير طباعة أي مفتاح).
+# فحص مؤقت: هل GitHub Models بيرد من غير كارت ولا حساب جديد؟ (من غير طباعة أي مفتاح)
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  models: read
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: groq
+      - name: github models
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "groq key length: ${#GROQ_API_KEY}"
-          curl -s -m 20 -o m.json -w 'models http:%{http_code}\n' -H "Authorization: Bearer $GROQ_API_KEY" https://api.groq.com/openai/v1/models
-          head -c 200 m.json; echo
-          MODEL=$(python3 -c "import json;d=json.load(open('m.json'));ids=[x['id'] for x in d.get('data',[])];print(next((i for i in ids if 'llama-3.3-70b' in i), ids[0] if ids else ''))" 2>/dev/null)
-          echo "groq model: $MODEL"
-          [ -n "$MODEL" ] && curl -s -m 60 -o g.json -w 'chat http:%{http_code} time:%{time_total}\n' -H "Authorization: Bearer $GROQ_API_KEY" -H "Content-Type: application/json" \
-            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"قول تمام بالعربي\"}],\"max_tokens\":32}" \
-            https://api.groq.com/openai/v1/chat/completions
-          head -c 500 g.json; echo
-      - name: gemini
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          curl -s -m 40 -o b.json -w 'gemini http:%{http_code}\n' -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
-            -d '{"contents":[{"role":"user","parts":[{"text":"قول تمام"}]}],"generationConfig":{"maxOutputTokens":16}}' \
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent"
-          head -c 400 b.json; echo
+          echo "token length: ${#GH_TOKEN}"
+          for m in openai/gpt-4o-mini openai/gpt-4.1-mini meta/Llama-3.3-70B-Instruct; do
+            echo "=== $m"
+            curl -s -m 60 -o r.json -w 'http:%{http_code} time:%{time_total}\n' \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" \
+              -H "Accept: application/vnd.github+json" \
+              -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"قول تمام بالعربي\"}],\"max_tokens\":24}" \
+              https://models.github.ai/inference/chat/completions
+            head -c 400 r.json; echo
+          done
