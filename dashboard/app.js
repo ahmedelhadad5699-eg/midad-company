@@ -242,6 +242,45 @@ function gateCell(v, label) {
   return `<div class="gate-cell"><strong class="mono">${v}</strong><span>${esc(label)}</span></div>`;
 }
 
+async function viewGate() {
+  const st = S.stats || {};
+  const rows = st.all_send_backs || [];
+  const byManager = new Map();
+  for (const r of rows) byManager.set(r.manager || '—', (byManager.get(r.manager || '—') || 0) + 1);
+  const top = [...byManager.entries()].sort((a, b) => b[1] - a[1]);
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:30px">
+      <p class="eyebrow">جودة · ${num(rows.length)} إرجاع مسجّل</p>
+      <h1 style="font-size:clamp(24px,4vw,34px)">بوابة مديري الفرق</h1>
+      <p style="color:var(--dim);max-width:70ch;margin-top:10px">كل مخرج بيمر على مدير فريقه قبل التسليم. المدير بيقبل أو يرجّع بمشكلة مسمّاة، وكل إرجاع هنا مسجّل من تشغيلة حقيقية.</p>
+      <div class="gate-sum" style="margin-top:22px">
+        ${gateCell(num(st.send_backs || 0), 'إرجاع')}
+        ${gateCell(num(st.reviews || 0), 'مراجعة')}
+        ${gateCell(st.reviews ? Math.round(((st.reviews_passed || 0) / st.reviews) * 100) + '%' : '—', 'نسبة القبول')}
+        ${gateCell(num(top.length), 'مدير شارك')}
+      </div>
+    </section>
+    ${top.length ? `<section class="section">
+      <div class="section-head"><h2><span class="idx">01</span> أكتر مديرين بيرجّعوا</h2><p>عدد الإرجاعات لكل مدير عبر كل التشغيلات.</p></div>
+      <div class="reviews">
+        ${top.map(([m, n]) => `<div class="review"><span class="rv-m">${esc(m)}</span><span class="rv-s">${num(n)} إرجاع</span></div>`).join('')}
+      </div>
+    </section>` : ''}
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">02</span> كل الإرجاعات</h2><p>بالمشكلة اللي قالها المدير، والأحدث فوق.</p></div>
+      <div class="reviews">
+        ${rows.map((rv) => `<a class="review" href="#/run/${esc(rv.run)}">
+          <span class="rv-m">${esc(rv.manager || 'مدير')}</span>
+          <span class="rv-s">${esc(rv.step)} · محاولة ${num(rv.attempt)} · ${esc(dateAr(rv.at))}</span>
+          <span class="rv-p">${esc(rv.problem)}${rv.fix ? ` — المطلوب: ${esc(rv.fix)}` : ''}</span>
+        </a>`).join('') || '<div class="empty">مفيش إرجاعات مسجّلة.</div>'}
+      </div>
+    </section>
+  </div>`;
+  wire();
+}
+
 async function viewSources() {
   view.innerHTML = `<div class="wrap"><section class="section" style="padding-top:34px"><div class="skeleton" style="width:40%"></div></section></div>`;
   let src;
@@ -546,6 +585,7 @@ async function route() {
   if (seg === 'jobs') { setNav('jobs'); viewJobs(); return; }
   if (seg === 'memory') { setNav('memory'); viewMemory(); return; }
   if (seg === 'sources') { setNav('sources'); viewSources(); return; }
+  if (seg === 'gate') { setNav('gate'); viewGate(); return; }
   if (seg === 'run') { setNav('runs'); await viewRun(arg); return; }
   if (seg === 'how') { setNav('how'); viewHow(); return; }
   setNav('overview'); viewOverview();

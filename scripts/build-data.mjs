@@ -85,6 +85,7 @@ const stats = {
   reviews: reviewed,
   reviews_passed: passed,
   recent_reviews: recentReviews.slice(0, 12),
+  all_send_backs: recentReviews.slice(0, 200),
   per_agent: [...perAgent.values()].sort((a, b) => b.runs - a.runs),
   per_team: org.teams.map((t) => perTeam.get(t.id) || { team: t.id, team_name: t.name_ar, runs: 0 }),
 };
