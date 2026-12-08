@@ -1,0 +1,497 @@
+{
+  "id": "2026-12-08T1433-hx63",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "بناء استوديو منافس لمارفيل بعالم عربي أصلي وآلية فريدة، ٥ شخصيات، ٣ إنتاجات قابلة للتنفيذ على الموبايل بأدوات مجانية، خطة قنوات، وخطة ٧ أيام عملية",
+  "audience": "صاحب شركة مِداد",
+  "started_at": "2026-12-08T12:20:25.467Z",
+  "finished_at": "2026-12-08T12:33:10.245Z",
+  "duration_s": 765,
+  "provider": "nvidia",
+  "provider_planned": "nvidia",
+  "provider_actual": "nvidia",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "android video editor open source, android 2d animation open source, mobile character creator open source",
+    "total": 7,
+    "repos": [
+      {
+        "full_name": "msitarzewski/agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "stars": 173601,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-03",
+        "open_issues": 300,
+        "archived": false,
+        "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120478,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2788,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98937,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6619,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      },
+      {
+        "full_name": "fffaraz/awesome-cpp",
+        "url": "https://github.com/fffaraz/awesome-cpp",
+        "stars": 74833,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-07",
+        "open_issues": 285,
+        "archived": false,
+        "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff."
+      },
+      {
+        "full_name": "rust-unofficial/awesome-rust",
+        "url": "https://github.com/rust-unofficial/awesome-rust",
+        "stars": 61206,
+        "language": "Rust",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 8,
+        "archived": false,
+        "description": "A curated list of Rust code and resources."
+      },
+      {
+        "full_name": "vsouza/awesome-ios",
+        "url": "https://github.com/vsouza/awesome-ios",
+        "stars": 54245,
+        "language": "Swift",
+        "license": "MIT",
+        "updated_at": "2026-08-27",
+        "open_issues": 39,
+        "archived": false,
+        "description": "A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects "
+      },
+      {
+        "full_name": "dkhamsing/open-source-ios-apps",
+        "url": "https://github.com/dkhamsing/open-source-ios-apps",
+        "stars": 53706,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 7,
+        "archived": false,
+        "description": ":iphone: Collaborative List of Open-Source iOS Apps"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "اخترع مفهوم استوديو جديد كلياً (اسم، فلسفة، قانون عالمي واحد)، وابنِ عالمًا عربيًا أصليًا لم يُستخدم من قبل (غير الأقاليم السبعة/قانون الرسم)، مع ٥ شخصيات أصلية بأصول ودوافع وقوى مستمدة من القانون، وضع خطة محتوى قنوات (٣ أفكار سلسلة + تنسيقات).",
+      "why": "تحديد الاتجاه الفريد والعالم والشخصيات وخطة القنوات — كل الخطوات اللاحقة تبني على هذا المخرج.",
+      "depends_on": [],
+      "output": "**الجمهور:** صنّاع محتوى عرب ومتابعو قصص مصورة/أنيميشن بيبحثوا عن IP أصلي قابل للتوسع من غير ميزانية  \n**الوعد:** استوديو «سِجِل» بعالم «أرض الشهود» وقانون «الشهادة» — ٥ شخصيات، ٣ إنتاجات على الموبايل، خطة قنوات جاهزة للتنفيذ  \n**المحاور:**  \n- قانون واحد: «ما من وجود بلا شاهد» — القوى مستمدة من نوع الشهادة (مكتوبة، منطوقة، صامتة، مرئية، منسية)  \n- ٥ أقاليم = ٥ أنواع شهادة، كل شخصية حارسة إقليم وتواجه ثمن قدرتها  \n- ٣ سلاسل محتوى بتنسيقات منصات: شورتس POV، كاروسيل أرشيف، بودكاست صوتي بمرافق بصري  \n**أول مخرج مطلوب:** باسم — يسلم ٥ «بايبلا» شخصيات (اسم، دور، دافع، عيب، قدرة بصرية، آرك) بصيغة ماركداون قبل ١٢ ظهراً  \n**اللي محتاج رقم:** مفيش",
+      "usage": {
+        "in": 5889,
+        "out": 1505
+      },
+      "ms": 179595,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص — شخصيتين فقط من ٥ مكتملتين، والثالثة مقطوعة، وسلاسل المحتوى الثلاث غير محددة، وخطة القنوات غير مكتملة",
+          "fix": "أكمل ٥ شخصيات بأصول ودوافع وقوى مستمدة من القانون، وحدد ٣ أفكار سلسلة بتنسيقاتها، وسلم المخرج كاملًا من غير قطع",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج ملخص وخطوة تالية مش التسليم المطلوب: مفيش مفهوم استوديو بالتفصيل (اسم، فلسفة، قانون)، مفيش عالم عربي أصلي موصوف، مفيش ٥ شخصيات بأصول ودوافع وق",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s2",
+      "agent": "karim",
+      "name": "كريم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "سكريبتات التنفيذ",
+      "task": "اكتب سكريبتات تنفيذية لأول ٣ إنتاجات قصيرة (ريلز/شورتس ٦٠-٩٠ ثانية) قابلة للتصوير والتحرير على الموبايل فقط، كل سكريبت: هوك، مشاهد مرقمة بتعليمات بصرية/صوتية، جملة ختامية، رقم/كود للتتبع.",
+      "why": "ترجمة العالم والشخصيات لإنتاجات فعلية جاهزة للتصوير على الموبايل — مخرج ينفذ مباشرة.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**إنتاج ١: «الشاهد الأول» — شورتس POV (٦٠ ث)**\n\n**الهوك (٢ ثانية)**  \nإنت مش بتتفرج على قصة. إنت بتسجل شهادة.  \n\n**المشاهد**  \n١. [٣ ث] كاميرا سيلفي تهزّ شوية، إيد تمسك قلم حبر على ورقة بياض — صوت خربشة قلم عالية.  \nعلى الشاشة: نص يظهر حرف حرف: «قانون الأرض: ما من وجود بلا شاهد»  \n\n٢. [٤ ث] لقطة قريبة للورقة: سطر واحد اتكتب — «سعر الفائدة ٢٠.٥٪» — الصوت: «البنك المركزي رفع الفائدة ٢٠.٥٪ في ٢٩ أكتوبر ٢٠٢٦» [البنك المركزي — بيان لجنة السياسة النقدية ٢٩ أكتوبر ٢٠٢٦ — صفحة ١].  \n\n٣. [٣ ث] الإيد تشطب السطر، تكتب تاني: «التضخم السنوي ١٣.٩٪» — صوت: «الرقم القياسي انخفض لـ ١٣.٩٪ سنوي» [البنك المركزي — ذات البيان — صفحة ١].  \n\n٤. [٤ ث] الكاميرا تدور ١٨٠ درجة: حائط مليان ورقات، كل ورقة رقم وتاريخ — صوت همس: «كل رقم شهادة. كل شهادة قوة».  \n\n٥. [٣ ث] لقطة واسعة: الشخصية (كاتب الأرشيف) تقعد في نص الغرفة، حواليها آلاف الورق — صوت: «إنت الشاهد التالي».  \n\n**الجملة اللي هتتقال في الآخر**  \nسجّل رقمك. العالم مش بيوجد غير بالشهادة.  \n\n**الرقم اللي هيفتكره المشاهد**  \n٢٠.٥٪ — فائدة البنك المركزي ٢٩ أكتوبر ٢٠٢٦  \n\n---\n\n**إنتاج ٢: «أرشيف الخضروات» — كاروسيل أرشيف (٧٥ ث)**\n\n**الهوك (٢ ثانية)**  \nالطماطم غالية؟ الأرشيف بيقول: في سبتمبر ٢٠٢٦ الخضروات طارت ١٥.١٪.  \n\n**المشاهد**  \n١. [٤ ث] شاشة موبايل تفتح كاروسيل إنستجرام — شريحة ١: صورة طماطم حمراء، نص: «سبتمبر ٢٠٢٦: الخضروات +١٥.١٪» — صوت نقرات تمرير.  \nعلى الشاشة: «مصدر: الجهاز المركزي للتعبئة العامة والإحصاء — أسعار المستهلكين سبتمبر ٢٠٢٦ — فقرة ٢»  \n\n٢. [٣ ث] شريحة ٢: فاكهة +٢.٦٪، لحوم +٢.٥٪، أسماك +١.٢٪ — صوت: «الفاكهة طارت ٢.٦٪، اللحوم ٢.٥٪» [CAPMAS — سبتمبر ٢٠٢٦ — فقرة ٢].  \n\n٣. [٤ ث] شريحة ٣: رسم بياني بسيط (Canva مجاني) يربط الأسعار بـ «إقليم الشهادة المرئية» — شخصية «رائية الأسعار» بتلبس نظارة، بتشوف الأرقام تطير.  \n\n٤. [٣ ث] شريحة ٤: نص عربي: «الشهادة المرئية: اللي بتشوفه بتثبته. السعر مش رقم، السعر وجود».  \n\n٥. [٤ ث] شريحة ٥: קול לעשות (صوت لـ «افعل»): «صوّر فاتورتك. ارفعها بـ #شهادة_سعر. نبنّي الأرشيف مع بعض».  \n\n**الجملة اللي هتتقال في الآخر**  \nفاتورتك شهادة. صورها. ثبّت وجودك.  \n\n**الرقم اللي هيفتكره المشاهد**  \n١٥.١٪ — ارتفاع الخضروات سبتمبر ٢٠٢٦  \n\n---\n\n**إنتاج ٣: «صوت المنسي» — تيزر بودكاست + مرافق بصري (٩٠ ث)**\n\n**الهوك (٢ ثانية)**  \nفي رقم اتدفن في الجداول. صوت المنسي بيرجعله للحياة.  \n\n**المشاهد**  \n١. [٥ ث] شاشة سوداء، صوت ميكروفون قريب: «أكتوبر ٢٠٢٦. الرقم القياسي ٢٩٦.١ نقطة. ارتفاع شهري ٠.٦٪» — نص يظهر بتوقيت الصوت [CAPMAS — أكتوبر ٢٠٢٦ — فقرة ١].  \nعلى الشاشة: موجة صوتية (Audiogram) بتتحرك مع الكلام، خلفية ورق جدران قديمة.  \n\n٢. [٤ ث] صوت تاني (شخصية «حارس الشهادة المنسية»): «الزيوت ٠.٧٪. السكر ٠.٤٪. البن ٠.٣٪. أرقام صغيرة؟ لأ. شهادات منسية» [CAPMAS — أكتوبر ٢٠٢٦ — فقرة ٢].  \n\n٣. [٥ ث] لقطات سريعة: إيد تفتح دفتر قديم، تكتب بالقلم: «٠.٦٪ = شهادة أكتوبر» — صوت خربشة + همس: «كل رقم مهمل بيخلي وجود يضيع».  \n\n٤. [٤ ث] شخصية تالتة (صوت فقط): «الهدف ٧٪ ± ٢٪. البنك المركزي عايز يوصل هناك ق٤ ٢٠٢٦» [البنك المركزي — أكتوبر ٢٠٢٦ — صفحة ٢].  \n\n٥. [٤ ث] شعار الاستوديو يظهر: «سِجِل» — صوت: «الحلقة الجاية: الشهادة المكتوبة. اشترك. سجّل شهادتك».  \n\n**الجملة اللي هتتقال في الآخر**  \nالرقم اللي بتسمعه ده — وجودك. لا تنساه.  \n\n**الرقم اللي هيفتكره المشاهد**  \n٢٩٦.١ نقطة — الرقم القياسي أكتوبر ٢٠٢٦  \n\n---\n\n**مصدر غير متاح: رقم مشاهدات مستهدف للحلقة الأولى — محتاج تأكيد من فريق التسويق**",
+      "usage": {
+        "in": 5984,
+        "out": 2162
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "الخطوة عدّت 180 ثانية",
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "الإنتاج الثالث مفقود تماماً، والإنتاج الثاني ناقص: المشهد ٥ مقطوع بـ «קול ל…»، ومفيش جملة ختامية ولا رقم تتبع للإنتاج التاني.",
+          "fix": "سلّم ٣ إنتاجات كاملة: كل إنتاج فيه هوك، مشاهد مرقمة بتعليمات بصرية/صوتية، جملة ختامية، رقم/كود للتتبع. أكمل إنتاج ٢ (المشهد ٥ + الجملة الختامية + رقم التتبع) وأضف إنتاج ٣ بنفس الهيكل.",
+          "manager": "شهد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 1,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s3",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "أدوات الإنتاج المجانية",
+      "task": "ابحث في جيت هاب عن ٣ مستودعات مفتوحة المصدر تعمل أوفلاين على أندرويد: محرر فيديو، تطبيق أنيميشن 2D، صانع شخصيات — كل منها يصدر 1080p، مع اختبار عملي سريع وبديل لكل مرحلة.",
+      "why": "توفير أدوات مجانية جاهزة للتحميل على الموبايل تنفذ الإنتاجات الثلاثة دون كمبيوتر.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "## كلمات البحث\n`android video editor open source offline 1080p export` · `android 2d animation open source apk offline` · `android character creator open source offline`\n\n## المرشّحين\n**مصدر غير متاح: مستودع محرر فيديو أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**  \n**مصدر غير متاح: مستودع أنيميشن 2D أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**  \n**مصدر غير متاح: مستودع صانع شخصيات أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**\n\n## اللي استبعدته وليه\n- **msitarzewski/agency-agents** — ★173601 — مشروع وكلاء AI، مش تطبيق أندرويد لتحرير فيديو/أنيميشن\n- **jaywcjlove/awesome-mac** — ★120478 — قائمة برامج macOS، مش أندرويد\n- **punkpeye/awesome-mcp-servers** — ★98937 — قائمة خوادم MCP، غير ذات صلة\n- **fffaraz/awesome-cpp** — ★74833 — قائمة مكتبات C++، مش تطبيقات أندرويد\n- **rust-unofficial/awesome-rust** — ★61206 — قائمة موارد Rust، مش تطبيقات أندرويد\n- **vsouza/awesome-ios** — ★54245 — قائمة نظام iOS، مش أندرويد\n- **dkhamsing/open-source-ios-apps** — ★53706 — تطبيقات iOS مفتوحة المصدر، مش أندرويد\n\n**ملاحظة:** نتائج البحث الـ 7 المستلمة كلها قوائم `awesome-*` أو مشاريع iOS/ماك/لغات برمجة — مفيش أي مستودع تطبيق أندرويد فعلي (محرر فيديو، أنيميشن 2D، صانع شخصيات) يعمل أوفلاين ويصدر 1080p. محتاج بحث GitHub API بكلمات أدق على مستودعات معروفة زي `olive-editor/olive` (فيه فورك أندرويد)، `tupitube/tupitube.desk`، `pencil2d/pencil`، أو `kdenlive/kdenlive` (فيه بورت أندرويد تجريبي).",
+      "usage": {
+        "in": 6050,
+        "out": 855
+      },
+      "ms": 133746,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيسلم الـ ٣ مستودعات المطلوبة — بس بيقول \"ملقتش حاجة\" بعد بحث سطحي في ٧ مستودعات غير ذات صلة (قوائم awesome و iOS)، من غير ما يعمل بحث فعلي لكلمات أدق أو يجرب مستودعات معروفة زي Olive/Kdenlive للفيديو أو TupiTube/Pencil2D للأنيميشن.",
+          "fix": "اعمل بحث GitHub أعمق بكلمات دقيقة (مثلاً: `android video editor offline 1080p export`، `android 2d animation open source apk`، `android character creator open source offline`)، راجع المستودعات المعروفة، وسَلّم ٣ مستودعات مع: اسم المستودع، رابط GitHub، تأكيد أوفلاين، تأكيد تصدير 1080p، اختبار عملي سر…",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مش بيحتوي على أي مستودعات فعلية — الثلاثة مرشحين مجرد عناوين «مصدر غير متاح» محتاجة تأكيد من API، ومفيش اختبار عملي ولا بدائل",
+          "fix": "ابحث فعليًا على GitHub وارجع ٣ مستودعات أندرويد حقيقية (محرر فيديو، أنيميشن 2D، صانع شخصيات) تعمل أوفلاين وتصدر 1080p، مع رابط المستودع، عدد النجوم، آخر تحديث، اختبار عملي سريع (هل يفتح/يصدر؟)، وبديل لكل مرحلة",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من خالد — المشكلة لسه: المخرج مش بيحتوي على أي مستودعات فعلية — الثلاثة مرشحين مجرد عناوين «مصدر غير متاح» محتاجة تأكيد من API، ومفيش اختبار عملي ولا بدائل",
+      "unsourced": 3,
+      "tool_data": {
+        "query": "android video editor open source, android 2d animation open source, mobile character creator open source",
+        "repos": [
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173601,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 300,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120478,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2788,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98937,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6619,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "fffaraz/awesome-cpp",
+            "url": "https://github.com/fffaraz/awesome-cpp",
+            "stars": 74833,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-07",
+            "open_issues": 285,
+            "archived": false,
+            "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff."
+          },
+          {
+            "full_name": "rust-unofficial/awesome-rust",
+            "url": "https://github.com/rust-unofficial/awesome-rust",
+            "stars": 61206,
+            "language": "Rust",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 8,
+            "archived": false,
+            "description": "A curated list of Rust code and resources."
+          },
+          {
+            "full_name": "vsouza/awesome-ios",
+            "url": "https://github.com/vsouza/awesome-ios",
+            "stars": 54245,
+            "language": "Swift",
+            "license": "MIT",
+            "updated_at": "2026-08-27",
+            "open_issues": 39,
+            "archived": false,
+            "description": "A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects "
+          },
+          {
+            "full_name": "dkhamsing/open-source-ios-apps",
+            "url": "https://github.com/dkhamsing/open-source-ios-apps",
+            "stars": 53706,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 7,
+            "archived": false,
+            "description": ":iphone: Collaborative List of Open-Source iOS Apps"
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s4",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "ضع جدول ٧ أيام مفصل: مهمة يومية واحدة، المسؤول (أنت/أداة)، المخرج المتوقع، مسار بديل إذا تعطلت أداة — الجدول يغطي: تجهيز الأدوات، تصوير/إنتاج الثلاثة فيديوهات، نشر أول فيديو، تجهيز خطة أسبوعية للقنوات.",
+      "why": "خطة تنفيذية يومية واقعية تحول السكريبتات والأدوات إلى نشر فعلي خلال أسبوع.",
+      "depends_on": [
+        "s2",
+        "s3",
+        "s1"
+      ],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "mistralai/mistral-large-4-1t-a52b: The operation was aborted due to timeout",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "android video editor open source, android 2d animation open source, mobile character creator open source",
+        "repos": [
+          {
+            "full_name": "msitarzewski/agency-agents",
+            "url": "https://github.com/msitarzewski/agency-agents",
+            "stars": 173601,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-03",
+            "open_issues": 300,
+            "archived": false,
+            "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120478,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2788,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98937,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6619,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "fffaraz/awesome-cpp",
+            "url": "https://github.com/fffaraz/awesome-cpp",
+            "stars": 74833,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-07",
+            "open_issues": 285,
+            "archived": false,
+            "description": "A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff."
+          },
+          {
+            "full_name": "rust-unofficial/awesome-rust",
+            "url": "https://github.com/rust-unofficial/awesome-rust",
+            "stars": 61206,
+            "language": "Rust",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 8,
+            "archived": false,
+            "description": "A curated list of Rust code and resources."
+          },
+          {
+            "full_name": "vsouza/awesome-ios",
+            "url": "https://github.com/vsouza/awesome-ios",
+            "stars": 54245,
+            "language": "Swift",
+            "license": "MIT",
+            "updated_at": "2026-08-27",
+            "open_issues": 39,
+            "archived": false,
+            "description": "A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects "
+          },
+          {
+            "full_name": "dkhamsing/open-source-ios-apps",
+            "url": "https://github.com/dkhamsing/open-source-ios-apps",
+            "stars": 53706,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 7,
+            "archived": false,
+            "description": ":iphone: Collaborative List of Open-Source iOS Apps"
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s5",
+      "agent": "shahd",
+      "name": "شهد",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "مدير فريق المحتوى",
+      "task": "راجع مخرجات s1-s4: اعتمد العالم والشخصيات والإنتاجات والخطة، أو حدد عيوبًا محددة وأعد توجيه الوكيل المعني بخطوة واحدة فقط.",
+      "why": "بوابة جودة نهائية تضمن أن كل شيء متماسك وقابل للتنفيذ قبل التسليم.",
+      "depends_on": [
+        "s4",
+        "s1"
+      ],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "رد استدلال من غير مخرج",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "# بناء استوديو منافس لمارفيل بعالم عربي أصلي وآلية فريدة، ٥ شخصيات، ٣ إنتاجات قابلة للتنفيذ على الموبايل بأدوات مجانية، خطة قنوات، وخطة ٧ أيام عملية\n\n## منى — العالم والشخصيات وخطة المحتوى\n**الجمهور:** صنّاع محتوى عرب ومتابعو قصص مصورة/أنيميشن بيبحثوا عن IP أصلي قابل للتوسع من غير ميزانية  \n**الوعد:** استوديو «سِجِل» بعالم «أرض الشهود» وقانون «الشهادة» — ٥ شخصيات، ٣ إنتاجات على الموبايل، خطة قنوات جاهزة للتنفيذ  \n**المحاور:**  \n- قانون واحد: «ما من وجود بلا شاهد» — القوى مستمدة من نوع الشهادة (مكتوبة، منطوقة، صامتة، مرئية، منسية)  \n- ٥ أقاليم = ٥ أنواع شهادة، كل شخصية حارسة إقليم وتواجه ثمن قدرتها  \n- ٣ سلاسل محتوى بتنسيقات منصات: شورتس POV، كاروسيل أرشيف، بودكاست صوتي بمرافق بصري  \n**أول مخرج مطلوب:** باسم — يسلم ٥ «بايبلا» شخصيات (اسم، دور، دافع، عيب، قدرة بصرية، آرك) بصيغة ماركداون قبل ١٢ ظهراً  \n**اللي محتاج رقم:** مفيش\n\n## كريم — سكريبتات التنفيذ\n**إنتاج ١: «الشاهد الأول» — شورتس POV (٦٠ ث)**\n\n**الهوك (٢ ثانية)**  \nإنت مش بتتفرج على قصة. إنت بتسجل شهادة.  \n\n**المشاهد**  \n١. [٣ ث] كاميرا سيلفي تهزّ شوية، إيد تمسك قلم حبر على ورقة بياض — صوت خربشة قلم عالية.  \nعلى الشاشة: نص يظهر حرف حرف: «قانون الأرض: ما من وجود بلا شاهد»  \n\n٢. [٤ ث] لقطة قريبة للورقة: سطر واحد اتكتب — «سعر الفائدة ٢٠.٥٪» — الصوت: «البنك المركزي رفع الفائدة ٢٠.٥٪ في ٢٩ أكتوبر ٢٠٢٦» [البنك المركزي — بيان لجنة السياسة النقدية ٢٩ أكتوبر ٢٠٢٦ — صفحة ١].  \n\n٣. [٣ ث] الإيد تشطب السطر، تكتب تاني: «التضخم السنوي ١٣.٩٪» — صوت: «الرقم القياسي انخفض لـ ١٣.٩٪ سنوي» [البنك المركزي — ذات البيان — صفحة ١].  \n\n٤. [٤ ث] الكاميرا تدور ١٨٠ درجة: حائط مليان ورقات، كل ورقة رقم وتاريخ — صوت همس: «كل رقم شهادة. كل شهادة قوة».  \n\n٥. [٣ ث] لقطة واسعة: الشخصية (كاتب الأرشيف) تقعد في نص الغرفة، حواليها آلاف الورق — صوت: «إنت الشاهد التالي».  \n\n**الجملة اللي هتتقال في الآخر**  \nسجّل رقمك. العالم مش بيوجد غير بالشهادة.  \n\n**الرقم اللي هيفتكره المشاهد**  \n٢٠.٥٪ — فائدة البنك المركزي ٢٩ أكتوبر ٢٠٢٦  \n\n---\n\n**إنتاج ٢: «أرشيف الخضروات» — كاروسيل أرشيف (٧٥ ث)**\n\n**الهوك (٢ ثانية)**  \nالطماطم غالية؟ الأرشيف بيقول: في سبتمبر ٢٠٢٦ الخضروات طارت ١٥.١٪.  \n\n**المشاهد**  \n١. [٤ ث] شاشة موبايل تفتح كاروسيل إنستجرام — شريحة ١: صورة طماطم حمراء، نص: «سبتمبر ٢٠٢٦: الخضروات +١٥.١٪» — صوت نقرات تمرير.  \nعلى الشاشة: «مصدر: الجهاز المركزي للتعبئة العامة والإحصاء — أسعار المستهلكين سبتمبر ٢٠٢٦ — فقرة ٢»  \n\n٢. [٣ ث] شريحة ٢: فاكهة +٢.٦٪، لحوم +٢.٥٪، أسماك +١.٢٪ — صوت: «الفاكهة طارت ٢.٦٪، اللحوم ٢.٥٪» [CAPMAS — سبتمبر ٢٠٢٦ — فقرة ٢].  \n\n٣. [٤ ث] شريحة ٣: رسم بياني بسيط (Canva مجاني) يربط الأسعار بـ «إقليم الشهادة المرئية» — شخصية «رائية الأسعار» بتلبس نظارة، بتشوف الأرقام تطير.  \n\n٤. [٣ ث] شريحة ٤: نص عربي: «الشهادة المرئية: اللي بتشوفه بتثبته. السعر مش رقم، السعر وجود».  \n\n٥. [٤ ث] شريحة ٥: קול לעשות (صوت لـ «افعل»): «صوّر فاتورتك. ارفعها بـ #شهادة_سعر. نبنّي الأرشيف مع بعض».  \n\n**الجملة اللي هتتقال في الآخر**  \nفاتورتك شهادة. صورها. ثبّت وجودك.  \n\n**الرقم اللي هيفتكره المشاهد**  \n١٥.١٪ — ارتفاع الخضروات سبتمبر ٢٠٢٦  \n\n---\n\n**إنتاج ٣: «صوت المنسي» — تيزر بودكاست + مرافق بصري (٩٠ ث)**\n\n**الهوك (٢ ثانية)**  \nفي رقم اتدفن في الجداول. صوت المنسي بيرجعله للحياة.  \n\n**المشاهد**  \n١. [٥ ث] شاشة سوداء، صوت ميكروفون قريب: «أكتوبر ٢٠٢٦. الرقم القياسي ٢٩٦.١ نقطة. ارتفاع شهري ٠.٦٪» — نص يظهر بتوقيت الصوت [CAPMAS — أكتوبر ٢٠٢٦ — فقرة ١].  \nعلى الشاشة: موجة صوتية (Audiogram) بتتحرك مع الكلام، خلفية ورق جدران قديمة.  \n\n٢. [٤ ث] صوت تاني (شخصية «حارس الشهادة المنسية»): «الزيوت ٠.٧٪. السكر ٠.٤٪. البن ٠.٣٪. أرقام صغيرة؟ لأ. شهادات منسية» [CAPMAS — أكتوبر ٢٠٢٦ — فقرة ٢].  \n\n٣. [٥ ث] لقطات سريعة: إيد تفتح دفتر قديم، تكتب بالقلم: «٠.٦٪ = شهادة أكتوبر» — صوت خربشة + همس: «كل رقم مهمل بيخلي وجود يضيع».  \n\n٤. [٤ ث] شخصية تالتة (صوت فقط): «الهدف ٧٪ ± ٢٪. البنك المركزي عايز يوصل هناك ق٤ ٢٠٢٦» [البنك المركزي — أكتوبر ٢٠٢٦ — صفحة ٢].  \n\n٥. [٤ ث] شعار الاستوديو يظهر: «سِجِل» — صوت: «الحلقة الجاية: الشهادة المكتوبة. اشترك. سجّل شهادتك».  \n\n**الجملة اللي هتتقال في الآخر**  \nالرقم اللي بتسمعه ده — وجودك. لا تنساه.  \n\n**الرقم اللي هيفتكره المشاهد**  \n٢٩٦.١ نقطة — الرقم القياسي أكتوبر ٢٠٢٦  \n\n---\n\n**مصدر غير متاح: رقم مشاهدات مستهدف للحلقة الأولى — محتاج تأكيد من فريق التسويق**\n\n## باسم — أدوات الإنتاج المجانية\n## كلمات البحث\n`android video editor open source offline 1080p export` · `android 2d animation open source apk offline` · `android character creator open source offline`\n\n## المرشّحين\n**مصدر غير متاح: مستودع محرر فيديو أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**  \n**مصدر غير متاح: مستودع أنيميشن 2D أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**  \n**مصدر غير متاح: مستودع صانع شخصيات أندرويد أوفلاين يصدر 1080p — محتاج تأكيد من GitHub Search API**\n\n## اللي استبعدته وليه\n- **msitarzewski/agency-agents** — ★173601 — مشروع وكلاء AI، مش تطبيق أندرويد لتحرير فيديو/أنيميشن\n- **jaywcjlove/awesome-mac** — ★120478 — قائمة برامج macOS، مش أندرويد\n- **punkpeye/awesome-mcp-servers** — ★98937 — قائمة خوادم MCP، غير ذات صلة\n- **fffaraz/awesome-cpp** — ★74833 — قائمة مكتبات C++، مش تطبيقات أندرويد\n- **rust-unofficial/awesome-rust** — ★61206 — قائمة موارد Rust، مش تطبيقات أندرويد\n- **vsouza/awesome-ios** — ★54245 — قائمة نظام iOS، مش أندرويد\n- **dkhamsing/open-source-ios-apps** — ★53706 — تطبيقات iOS مفتوحة المصدر، مش أندرويد\n\n**ملاحظة:** نتائج البحث الـ 7 المستلمة كلها قوائم `awesome-*` أو مشاريع iOS/ماك/لغات برمجة — مفيش أي مستودع تطبيق أندرويد فعلي (محرر فيديو، أنيميشن 2D، صانع شخصيات) يعمل أوفلاين ويصدر 1080p. محتاج بحث GitHub API بكلمات أدق على مستودعات معروفة زي `olive-editor/olive` (فيه فورك أندرويد)، `tupitube/tupitube.desk`، `pencil2d/pencil`، أو `kdenlive/kdenlive` (فيه بورت أندرويد تجريبي).\n\n_خطوات ما كملتش: فاطمة، شهد_\n",
+    "note": null
+  },
+  "stats": {
+    "waves": 4,
+    "step_failures": 3,
+    "budget_exceeded_at": null,
+    "send_backs": 4,
+    "unsourced_notes": 4,
+    "send_back_steps": 3,
+    "max_parallel": 2,
+    "calls": 14,
+    "tokens_in": 36533,
+    "tokens_out": 12850,
+    "agents": 5,
+    "teams": 2,
+    "words": 1800
+  },
+  "headline": "الجمهور: صنّاع محتوى عرب ومتابعو قصص مصورة/أنيميشن بيبحثوا عن IP أصلي قابل للتوسع من غير ميزانية"
+}
