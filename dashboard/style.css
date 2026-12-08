@@ -256,8 +256,8 @@ a.chip:hover{color:var(--txt); border-color:var(--line-3)}
   .agents{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .topbar{height:auto; padding-block:10px; flex-wrap:wrap; gap:10px}
-  .nav{order:3; width:100%; overflow-x:auto; padding-bottom:2px}
+  .topbar{height:56px; padding-block:0; flex-wrap:nowrap; gap:10px; position:sticky}
+  .nav{display:none}
   .topbar-meta{margin-inline-start:auto}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pipeline{grid-template-columns:1fr}
@@ -270,3 +270,61 @@ a.chip:hover{color:var(--txt); border-color:var(--line-3)}
   .hero h1{font-size:clamp(26px,7vw,36px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+
+/* ============ بوابة المدير ============ */
+.gate-sum{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.gate-cell{background:var(--panel); padding:18px 16px; display:flex; flex-direction:column; gap:4px}
+.gate-cell strong{font-size:26px; font-weight:600; color:var(--txt); letter-spacing:-.02em}
+.gate-cell span{font-size:12px; color:var(--dim)}
+.gate{border:1px solid var(--line); border-radius:var(--r-sm); padding:12px 14px; margin:14px 0 4px; background:rgba(0,0,0,.2)}
+.gate .tagline{margin-bottom:8px}
+.gate-row{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-top:1px dashed var(--line)}
+.gate-row:first-of-type{border-top:0}
+.gate-v{flex:0 0 auto; font-size:11px; padding:2px 8px; border-radius:99px; font-weight:600}
+.gate-row.ok .gate-v{background:rgba(61,220,151,.14); color:var(--green)}
+.gate-row.back .gate-v{background:rgba(251,113,133,.14); color:var(--red)}
+.gate-t{font-size:12.5px; color:var(--txt-2); line-height:1.65}
+.gate-badge{display:inline-block; margin-inline-start:6px; font-size:11px; color:var(--amber-2); background:rgba(233,180,76,.13); border-radius:99px; padding:1px 7px}
+
+/* ============ سجل المصادر ============ */
+.src-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.src{border:1px solid var(--line); border-radius:var(--r); background:var(--panel); padding:16px 18px; display:flex; flex-direction:column; gap:8px}
+.src.bad{border-color:rgba(251,113,133,.28); background:rgba(251,113,133,.05)}
+.src-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.src-top strong{font-size:15px}
+.src-url{font-size:11.5px; color:var(--blue); word-break:break-all; direction:ltr; text-align:start}
+.src p{font-size:12.5px; color:var(--dim); line-height:1.7}
+.src-meta{display:flex; flex-wrap:wrap; gap:6px; font-size:11px; color:var(--dim-2)}
+.badge.ok{background:rgba(61,220,151,.14); color:var(--green)}
+.badge.bad{background:rgba(251,113,133,.14); color:var(--red)}
+
+/* ============ شريط التبويب السفلي (موبايل) ============ */
+.tabbar{display:none}
+@media (max-width:760px){
+  .tabbar{
+    display:flex; position:fixed; inset-inline:0; bottom:0; z-index:70;
+    background:rgba(9,12,18,.94); backdrop-filter:blur(18px) saturate(150%);
+    border-top:1px solid var(--line-2);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;
+  }
+  .tabbar a{
+    flex:1; min-height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:11px; color:var(--dim); border-radius:10px; padding:4px 2px;
+  }
+  .tabbar a .ti{font-size:15px; line-height:1}
+  .tabbar a.on{color:var(--txt); background:rgba(255,255,255,.07)}
+  .tabbar a:active{background:rgba(255,255,255,.1)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .view{padding-bottom:24px}
+  .gate-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .src-list{grid-template-columns:1fr}
+  .step-head{min-height:56px; padding:14px 14px}
+  .step-ms{font-size:12px}
+  .run-meta{gap:8px}
+  .run-meta .k{font-size:11.5px}
+  .section{padding-top:34px}
+  .btn, .chip{min-height:40px; display:inline-flex; align-items:center}
+  .wrap{width:calc(100% - 32px)}
+}

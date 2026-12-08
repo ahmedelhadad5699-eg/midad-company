@@ -156,6 +156,16 @@ function viewOverview() {
       </div>
     </section>
 
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">بوابة</span> مدير الفريق</h2><p>كل مخرج بيعدي على مدير الفريق قبل ما يتسلّم. المدير بيقبل أو يرجّع بمشكلة مسمّاة، والإرجاع محدود وبيتعدّ.</p></div>
+      <div class="gate-sum">
+        ${gateCell(num(st.send_backs || 0), 'إرجاع من المدير')}
+        ${gateCell(num(st.reviews || 0), 'مراجعة اتعملت')}
+        ${gateCell(st.reviews ? Math.round(((st.reviews_passed || 0) / st.reviews) * 100) + '%' : '—', 'نسبة القبول')}
+        ${gateCell(num(st.unsourced_notes || 0), 'بند «مصدر غير متاح»')}
+      </div>
+    </section>
+
     ${toolsTeam ? `<section class="section">
       <div class="section-head"><h2><span class="idx">02</span> فريق الأدوات</h2><p>مسؤول عن البحث في جيت هاب، وتقييم المستودعات، وتوظيفها جوه الشركة — ببيانات حقيقية من GitHub API، مش تخمين.</p></div>
       <div class="team" style="--hue:${toolsTeam.hue}">
@@ -221,6 +231,46 @@ function viewMap() {
 }
 
 /* ---------- التشغيلات ---------- */
+function gateCell(v, label) {
+  return `<div class="gate-cell"><strong class="mono">${v}</strong><span>${esc(label)}</span></div>`;
+}
+
+async function viewSources() {
+  view.innerHTML = `<div class="wrap"><section class="section" style="padding-top:34px"><div class="skeleton" style="width:40%"></div></section></div>`;
+  let src;
+  try { src = await getJSON('data/sources.json'); } catch { src = { sources: [], not_verified: [] }; }
+  view.innerHTML = `
+  <div class="wrap">
+    <section class="section" style="padding-top:30px">
+      <p class="eyebrow">سجل رسمي · اتأكد ${esc(src.updated || '—')}</p>
+      <h1 style="font-size:clamp(24px,4vw,34px)">مصادر الشركة الرسمية</h1>
+      <p style="color:var(--dim);max-width:70ch;margin-top:10px">فرق الرصد والبحث بتبدأ من هنا، مش من العناوين. أي رقم مش من السجل ده بيتكتب جنبه «مصدر غير متاح» — ومحدش بيخترعه.</p>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">01</span> متأكد منها</h2><p>${num((src.sources || []).length)} جهة، كل رابط اتفتح فعلاً.</p></div>
+      <div class="src-list">
+        ${(src.sources || []).map((x) => `<article class="src">
+          <div class="src-top"><strong>${esc(x.name_ar)}</strong><span class="badge ok">متأكد</span></div>
+          <a class="src-url mono" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>
+          <p>${esc(x.publishes)}</p>
+          <div class="src-meta"><span>${esc(x.cadence || '')}</span>${(x.use_for || []).map((u) => `<span class="mini">${esc(u)}</span>`).join('')}</div>
+        </article>`).join('')}
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2><span class="idx">02</span> مش متأكد منها</h2><p>ممنوع الاستشهاد بيها لحد ما تفتح وتتأكد.</p></div>
+      <div class="src-list">
+        ${(src.not_verified || []).map((x) => `<article class="src bad">
+          <div class="src-top"><strong>${esc(x.name_ar)}</strong><span class="badge bad">غير متاح</span></div>
+          <span class="src-url mono">${esc(x.url)}</span>
+          <p>${esc(x.why)}</p>
+        </article>`).join('') || '<div class="empty">مفيش.</div>'}
+      </div>
+    </section>
+  </div>`;
+  wire();
+}
+
 function viewRuns() {
   view.innerHTML = `
   <div class="wrap">
@@ -254,6 +304,8 @@ async function viewRun(id) {
           <span class="k">الوقت <b>${secs(r.duration_s)}</b></span>
           <span class="k">النداءات <b>${num(r.stats.calls)}</b></span>
           <span class="k">التوكن <b>${num(r.stats.tokens_in + r.stats.tokens_out)}</b></span>
+          <span class="k">إرجاع المدير <b>${num(r.stats.send_backs || 0)}</b></span>
+          <span class="k">مصادر ناقصة <b>${num(r.stats.unsourced_notes || 0)}</b></span>
         </div>
       </div>
     </section>
@@ -281,10 +333,19 @@ async function viewRun(id) {
             <span class="step-n">${i + 1}</span>
             <span class="step-t"><span class="ttl">${esc(s.name)} <span class="mini hue" style="--hue:${hueOf(s.team)}">${esc(s.team_name)}</span> <span style="font-size:11.5px;color:var(--dim-2);font-weight:400">${esc(s.role)}</span></span>
               <span class="task">${esc(s.task)}</span></span>
-            <span class="step-ms">${(s.ms / 1000).toFixed(1)}s</span>
+            <span class="step-ms">${(s.ms / 1000).toFixed(1)}s${s.attempts > 1 ? ` <span class="gate-badge" title="المدير رجّع الشغل">↺ ${s.attempts - 1}</span>` : ''}</span>
           </div>
           <div class="step-body">
             ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
+            ${(s.reviews || []).length ? `<div class="gate">
+              <p class="tagline">بوابة المدير</p>
+              ${s.reviews.map((rv) => `<div class="gate-row ${rv.verdict === 'pass' ? 'ok' : 'back'}">
+                <span class="gate-v">${rv.verdict === 'pass' ? 'قبل' : 'رجّع'}</span>
+                <span class="gate-t">${rv.manager ? esc(rv.manager) : 'بدون مراجعة'} · محاولة ${num(rv.attempt)}${rv.skipped ? ` · ${esc(rv.skipped)}` : ''}${rv.problem ? ` — ${esc(rv.problem)}` : ''}${rv.fix ? ` · المطلوب: ${esc(rv.fix)}` : ''}</span>
+              </div>`).join('')}
+            </div>` : ''}
+            ${s.output_note ? `<p class="why" style="color:var(--amber-2)">${esc(s.output_note)}</p>` : ''}
+            ${s.official ? `<p class="tagline" style="margin-top:14px">رصد رسمي وقت التشغيلة</p><div class="out-list">${s.official.map((o) => `<span>${esc(o.name)} · ${o.error ? 'ما فتحتش' : num(o.count) + ' عنوان'}</span>`).join('')}</div>` : ''}
             ${s.tool_data ? `<p class="tagline" style="margin-top:14px">بيانات حقيقية من GitHub</p><div class="out-list">${s.tool_data.repos.slice(0, 6).map((x) => `<span>${esc(x.full_name)} · ★${num(x.stars)}</span>`).join('')}</div>` : ''}
             <div class="md">${md(s.output)}</div>
           </div>
@@ -453,7 +514,10 @@ function wire() {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAgent(); });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeAgent(); });
 
-function setNav(name) { $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === name)); }
+function setNav(name) {
+  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
+  $$('#tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name));
+}
 
 async function route() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -464,6 +528,7 @@ async function route() {
   if (seg === 'runs') { setNav('runs'); viewRuns(); return; }
   if (seg === 'jobs') { setNav('jobs'); viewJobs(); return; }
   if (seg === 'memory') { setNav('memory'); viewMemory(); return; }
+  if (seg === 'sources') { setNav('sources'); viewSources(); return; }
   if (seg === 'run') { setNav('runs'); await viewRun(arg); return; }
   if (seg === 'how') { setNav('how'); viewHow(); return; }
   setNav('overview'); viewOverview();

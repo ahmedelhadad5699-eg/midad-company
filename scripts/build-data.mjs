@@ -45,12 +45,15 @@ const index = runs.map((r) => ({
 // ---------- الأرقام المجمّعة ----------
 const perAgent = new Map();
 const perTeam = new Map();
-let calls = 0, tokens = 0, words = 0, seconds = 0;
+let calls = 0, tokens = 0, words = 0, seconds = 0, sendBacks = 0, unsourced = 0, reviewed = 0, passed = 0;
 for (const r of runs) {
   calls += r.stats.calls || 0;
   tokens += (r.stats.tokens_in || 0) + (r.stats.tokens_out || 0);
   words += r.stats.words || 0;
   seconds += r.duration_s || 0;
+  sendBacks += r.stats.send_backs || 0;
+  unsourced += r.stats.unsourced_notes || 0;
+  for (const s of r.steps) for (const rv of s.reviews || []) { reviewed += 1; if (rv.verdict === 'pass') passed += 1; }
   for (const s of r.steps) {
     const a = perAgent.get(s.agent) || { agent: s.agent, name: s.name, role: s.role, team: s.team, team_name: s.team_name, runs: 0, ms: 0 };
     a.runs += 1; a.ms += s.ms || 0; perAgent.set(s.agent, a);
@@ -72,6 +75,10 @@ const stats = {
   tokens,
   words,
   seconds,
+  send_backs: sendBacks,
+  unsourced_notes: unsourced,
+  reviews: reviewed,
+  reviews_passed: passed,
   per_agent: [...perAgent.values()].sort((a, b) => b.runs - a.runs),
   per_team: org.teams.map((t) => perTeam.get(t.id) || { team: t.id, team_name: t.name_ar, runs: 0 }),
 };
@@ -91,5 +98,11 @@ try { memory = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'memory', '
 fs.writeFileSync(path.join(OUT, 'jobs.json'), JSON.stringify(jobs, null, 2), 'utf8');
 fs.writeFileSync(path.join(OUT, 'memory.json'), JSON.stringify(memory, null, 2), 'utf8');
 fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify(stats, null, 2), 'utf8');
+
+// سجل المصادر الرسمية بيتنشر مع اللوحة، عشان اللي بيقرا يشوف إيه اللي متأكد منه وإيه اللي لأ
+try {
+  const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'sources.json'), 'utf8'));
+  fs.writeFileSync(path.join(OUT, 'sources.json'), JSON.stringify(src, null, 2), 'utf8');
+} catch {}
 
 console.log(`بيانات اللوحة: ${agents.length} وكيل · ${runs.length} تشغيلة · ${calls} نداء · ${words} كلمة`);
