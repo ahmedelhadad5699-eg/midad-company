@@ -375,7 +375,7 @@ function withTimeout(promise, ms, step) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 100000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 90000);
 
 async function runStep(step) {
   const started = Date.now();
@@ -385,7 +385,8 @@ async function runStep(step) {
     system: promptFor(step.agent),
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
-    maxTokens: 1000,
+    // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير والمخرج يطلع فاضي.
+    maxTokens: 2200,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);

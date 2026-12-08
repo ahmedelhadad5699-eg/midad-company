@@ -8,7 +8,7 @@
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
-const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 75000);
+const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 45000);
 const timeoutSignal = () => AbortSignal.timeout(HTTP_TIMEOUT_MS);
 
 export function providerInfo() {
@@ -95,14 +95,17 @@ async function attempt(p, opts) {
 
 // موديلات NVIDIA: القائمة بتتظبط من كتالوج المزوّد نفسه وقت التشغيل، لأن NVIDIA بتشيل موديلات
 // من غير إعلان (زي meta/llama-3.3-70b-instruct اللي اتقفل 2026-08-26 ورجّع 410).
+// قياس فعلي (٨ ديسمبر): ultra بترد في ~٢٦ ثانية بمخرج كامل، وmistral/kimi/glm بيعلّقوا أكتر من
+// ٤٠ ثانية، وlightning بترجع استدلال بس. فالموديلات البطيئة بتتحط آخر القائمة وبتتقفل أول ما تفشل.
 const NVIDIA_PREF = (process.env.NVIDIA_MODELS ||
-  'nvidia/nemotron-3-ultra-550b-a55b,mistralai/mistral-large-4-1t-a52b,moonshotai/kimi-k3.1-pro,z-ai/glm-5.3-flash,nvidia/nemotron-3.5-lightning-30b-a3b,google/gemma-3-12b-it')
+  'nvidia/nemotron-3-ultra-550b-a55b,nvidia/nemotron-3.5-lightning-30b-a3b,mistralai/mistral-large-4-1t-a52b')
   .split(',')
   .map((m) => m.trim())
   .filter(Boolean);
 
 const NOT_CHAT = /embed|clip|guard|safety|detector|retriever|translate|calibration|pii|cosmos|riva|omni-30b-a3b-reasoning/i;
 let nvidiaCatalogue;
+const deadModels = new Set();
 
 async function nvidiaAvailable() {
   if (nvidiaCatalogue !== undefined) return nvidiaCatalogue;
@@ -131,17 +134,29 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
   let lastErr;
   for (let i = 0; i < list.length; i++) {
     const m = list[i];
-    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(),
+    // موديل علّق أو مش موجود مرة، مش بنضيّع فيه محاولة تانية في نفس التشغيلة.
+    if (deadModels.has(m)) continue;
+    let res;
+    try {
+      res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
-    });
+      });
+    } catch (err) {
+      deadModels.add(m);
+      lastErr = new Error(`${m}: ${String(err.message).slice(0, 50)}`);
+      console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — مش هجرّبه تاني في التشغيلة`);
+      if (i < list.length - 1) continue;
+      throw lastErr;
+    }
     const text = await res.text();
     if (!res.ok) {
       const err = httpErr(res, text);
       lastErr = err;
       // مفتاح غلط أو صلاحية ناقصة: مفيش فايدة نجرّب موديلات تانية.
       if (res.status === 401 || res.status === 403) throw err;
+      if (res.status === 404 || res.status === 410) deadModels.add(m);
       if ((res.status === 404 || res.status === 410) && i < list.length - 1) {
         console.error(`  … موديل ${m} مش متاح على NVIDIA (${res.status})، بجرّب ${list[i + 1]}`);
         continue;
