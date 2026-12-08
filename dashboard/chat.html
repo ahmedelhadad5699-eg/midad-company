@@ -205,7 +205,7 @@ a{color:var(--gold)}
         messages: []
       };
       if (kind === 'all') {
-        t.messages.push({ role: 'sys', ts: Date.now(), text: 'اكتب توجيهك هنا. التشغيلة الكاملة بتاخد من ٥ لـ ٨ دقايق وبترجعلك نتيجة واحدة. سيب الصفحة وارجع، التشغيلة بتكمل لوحدها.' });
+        t.messages.push({ role: 'sys', ts: Date.now(), text: 'اكتب توجيهك هنا. التشغيلة الكاملة بتاخد من ٥ لـ ١٥ دقيقة وبترجعلك نتيجة واحدة. سيب الصفحة وارجع، التشغيلة بتكمل لوحدها.' });
       } else if (kind === 'lead') {
         t.messages.push({ role: 'sys', ts: Date.now(), text: 'ليلى وسالم بيردوا مع بعض في رد واحد على أي حاجة تكتبها.' });
       } else if (agent) {
@@ -417,7 +417,7 @@ a{color:var(--gold)}
         try { var d = JSON.parse(r.body); st = d.status; concl = d.conclusion; } catch (e) { }
         var el = Math.round((Date.now() - started) / 1000);
         note.text = (st === 'queued' ? 'التشغيلة في الطابور… ' : 'الشركة بتشتغل… ') + fmtDur(el) +
-          ' · عادة ٥-٨ دقايق، سيبها وارجع';
+          ' · عادة ٥-١٥ دقيقة، سيبها وارجع';
         render();
         if (st === 'completed') {
           if (concl && concl !== 'success') {
