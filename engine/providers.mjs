@@ -9,7 +9,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
 const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 45000);
-const timeoutSignal = () => AbortSignal.timeout(HTTP_TIMEOUT_MS);
+const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
 
 export function providerInfo() {
   const forced = process.env.PROVIDER || '';
@@ -76,14 +76,16 @@ async function attempt(p, opts) {
   if (p === 'echo') return { ...(await echo(body)), provider: p };
 
   let lastErr;
-  const tries = p === 'pollinations' ? 2 : 2;
+  // NVIDIA: محاولة واحدة لكل موديل — إعادة نفس الموديل البطيء بتاكل مهلتين وبتضيّع الخطوة.
+  const tries = p === 'nvidia' ? 1 : 2;
   for (let n = 1; n <= tries; n++) {
     try {
       const res = p === 'nvidia' ? await nvidia(body) : p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
       return { ...res, provider: p };
     } catch (err) {
       lastErr = err;
-      const retriable = err.status === 429 || (err.status >= 500 && err.status < 600) || err.status === undefined;
+      const timedOut = /abort|timeout/i.test(String(err.message || ''));
+      const retriable = !timedOut && (err.status === 429 || (err.status >= 500 && err.status < 600) || err.status === undefined);
       if (!retriable || n === tries) break;
       const wait = err.retryAfter ? err.retryAfter * 1000 : n === 1 ? 4000 : 12000;
       console.error(`  … محاولة ${n} فشلت (${err.status || 'شبكة'}): ${String(err.message).slice(0, 90)}. هستنى ${Math.round(wait / 1000)} ثانية`);
@@ -122,7 +124,7 @@ async function nvidiaAvailable() {
   return nvidiaCatalogue;
 }
 
-async function nvidia({ system, user, temperature, maxTokens, model }) {
+async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }) {
   const key = process.env.NVIDIA_API_KEY;
   if (!key) throw new Error('NVIDIA_API_KEY مش موجود');
   const avail = await nvidiaAvailable();
@@ -138,7 +140,7 @@ async function nvidia({ system, user, temperature, maxTokens, model }) {
     if (deadModels.has(m)) continue;
     let res;
     try {
-      res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(),
+      res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(timeoutMs),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),

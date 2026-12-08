@@ -284,44 +284,77 @@ log(`  التوجيه: ${clip(directive, 120)}\n`);
 log('① التوجيه بيتم توزيعه…');
 const servedBy = new Set();
 const modelsUsed = new Set();
-const planRaw = await callModel({
-  system: PLAN_SYSTEM,
-  user: planPrompt(),
-  temperature: 0.3,
-  maxTokens: 2000,
-  provider: prov.name,
-  model: prov.model,
-});
-servedBy.add(planRaw.provider || prov.name);
-modelsUsed.add(planRaw.model || prov.model);
-let planJson = await planJsonOrRepair(planRaw, planRaw.provider || prov.name, planRaw.model || prov.model);
+// الموزّع بيقرا كتالوج الشركة كله (٥٢ وكيل) فنداءه أطول من نداء خطوة عادية: مهلته أوسع،
+// وأي فشل فيه بينزل على خطة احتياطية بدل ما يوقّع التشغيلة.
+const PLAN_TIMEOUT_MS = Number(process.env.PLAN_TIMEOUT_MS || 100000);
+let planRaw = null;
+try {
+  planRaw = await callModel({
+    system: PLAN_SYSTEM,
+    user: planPrompt(),
+    temperature: 0.3,
+    maxTokens: 2000,
+    timeoutMs: PLAN_TIMEOUT_MS,
+    provider: prov.name,
+    model: prov.model,
+  });
+} catch (err) {
+  log(`  … الموزّع ما ردّش (${String(err.message).slice(0, 90)}) — خطة احتياطية ثابتة`);
+}
+if (planRaw) {
+  servedBy.add(planRaw.provider || prov.name);
+  modelsUsed.add(planRaw.model || prov.model);
+}
+let planJson = { objective: directive.slice(0, 120), audience: 'صاحب الشركة' };
 let planFallback = false;
 let steps;
-try {
-  steps = validatePlan(planJson);
-} catch (err) {
-  log(`  … التوزيع مرفوض (${err.message}) — محاولة تانية بمعرّفات صريحة`);
-  const retry = await callModel({
-    system: PLAN_SYSTEM,
-    user: `${planPrompt()}
-
-مهم: استخدم معرّفات الوكلاء من القائمة حرفياً زي ما هي (mona مش منى)، وردك JSON صحيح بس.`,
-    temperature: 0.2,
-    maxTokens: 2000,
-    provider: planRaw.provider || prov.name,
-    model: planRaw.model || prov.model,
-  });
-  servedBy.add(retry.provider || prov.name);
-  modelsUsed.add(retry.model || prov.model);
-  planJson = await planJsonOrRepair(retry, retry.provider || prov.name, retry.model || prov.model);
+if (planRaw) {
+  try {
+    planJson = await planJsonOrRepair(planRaw, planRaw.provider || prov.name, planRaw.model || prov.model);
+  } catch (err) {
+    log(`  … رد الموزّع مش قابل للقراءة (${String(err.message).slice(0, 70)})`);
+    planRaw = null;
+  }
+}
+if (planRaw) {
   try {
     steps = validatePlan(planJson);
-  } catch (err2) {
-    log(`  … التوزيع فشل مرتين (${err2.message}) — خطة احتياطية ثابتة`);
-    planJson = fallbackPlan();
-    steps = validatePlan(planJson);
-    planFallback = true;
+  } catch (err) {
+    log(`  … التوزيع مرفوض (${err.message}) — محاولة تانية بمعرّفات صريحة`);
+    let retry = null;
+    try {
+      retry = await callModel({
+        system: PLAN_SYSTEM,
+        user: `${planPrompt()}
+
+مهم: استخدم معرّفات الوكلاء من القائمة حرفياً زي ما هي (mona مش منى)، وردك JSON صحيح بس.`,
+        temperature: 0.2,
+        maxTokens: 2000,
+        timeoutMs: PLAN_TIMEOUT_MS,
+        provider: planRaw.provider || prov.name,
+        model: planRaw.model || prov.model,
+      });
+    } catch (err3) {
+      log(`  … المحاولة التانية ما ردّتش (${String(err3.message).slice(0, 80)})`);
+    }
+    if (retry) {
+      servedBy.add(retry.provider || prov.name);
+      modelsUsed.add(retry.model || prov.model);
+      try {
+        planJson = await planJsonOrRepair(retry, retry.provider || prov.name, retry.model || prov.model);
+        steps = validatePlan(planJson);
+      } catch (err2) {
+        log(`  … التوزيع فشل مرتين (${String(err2.message).slice(0, 70)})`);
+        steps = null;
+      }
+    }
   }
+}
+if (!steps) {
+  log('  … خطة احتياطية ثابتة');
+  planJson = fallbackPlan();
+  steps = validatePlan(planJson);
+  planFallback = true;
 }
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 
@@ -348,9 +381,9 @@ if (steps.some((s) => s.team === 'monitor')) {
 log(`  الهدف: ${state.plan.objective}`);
 log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' → ')}\n`);
 
-let calls = 1;
-let tokensIn = planRaw.usage.in;
-let tokensOut = planRaw.usage.out;
+let calls = planRaw ? 1 : 0;
+let tokensIn = planRaw?.usage?.in || 0;
+let tokensOut = planRaw?.usage?.out || 0;
 
 // الخطوات اللي مش معتمدة على بعض بتشتغل في نفس الموجة — الوقت بيروح في النداءات مش في الانتظار.
 const depthOf = new Map();
