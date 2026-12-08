@@ -449,14 +449,14 @@ function withTimeout(promise, ms, step) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 180000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
 const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
 // سقف زمن للتشغيلة كلها. المراجعة ما بتتخطاش أبداً لأجل الوقت: المدير هو خط الدفاع الوحيد
 // قبل صاحب الشركة. لو السقف خلص، التشغيلة بتوقف وتفشل بصوت عالي عند الخطوة اللي وقفت عندها —
 // تشغيلة فاشلة بتتعاد، وشغل عدّى من غير مراجعة ما بيتصلحش.
-const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 780000);
+const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 900000);
 const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
 
@@ -528,7 +528,8 @@ async function runStep(step) {
       user: feedback ? `${base}\n\nمديرك رجّع الشغل ده قبل كده، ودي المشكلة:\n${feedback}\nصلّحها في المخرج ده بالظبط.` : base,
       temperature: agentById.get(step.agent).temperature ?? 0.6,
       // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
-      maxTokens: 900,
+      // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
+      maxTokens: 1400,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);

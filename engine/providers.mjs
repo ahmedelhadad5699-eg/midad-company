@@ -8,7 +8,7 @@
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
-const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 50000);
+const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 70000);
 const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
 
 export function providerInfo() {
