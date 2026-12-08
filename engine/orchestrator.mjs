@@ -214,6 +214,8 @@ ${depsBlock}
 ${digest}
 
 سلّم مخرجك النهائي بس، بالشكل اللي في تعليماتك، بالعربي المصري. مفيش مقدمات ومفيش اعتذار ومفيش كلام عن نفسك.
+لو رقم أو معلومة مش متاحة عندك، اكتب سطر واحد بالشكل ده بالظبط: «مصدر غير متاح: <اسم الرقم> — محتاج تأكيد من <الجهة>» وكمّل باقي المخرج.
+ممنوع تخترع رقم أو رابط. الرقم اللي مش متأكد منه بيتحذف، والسطر اللي بيقول إنه ناقص أهم من رقم مخترع.
 خلي المخرج مركز: أقصى ٣٥٠ كلمة، ولو عايز تسرد ٥ حاجات اختصر كل واحدة في سطرين.`;
 }
 
@@ -232,7 +234,7 @@ ${memoryBlock}
 
 شغل الفريق بالترتيب:
 
-${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${s.failed ? `[مخرج ناقص: ${s.error}]` : clip(s.output, 2400)}`).join('\n\n')}
+${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${s.failed ? `[مخرج ناقص: ${s.error}]` : clip(s.output, 2400)}${s.unsourced ? `\n[${s.unsourced} بند مصدره مش متاح — لازم يظهر في التسليم كتحذير]` : ''}`).join('\n\n')}
 
 سلّم النتيجة النهائية في ماركداون بالعربي المصري، بالعناوين دي بالظبط وبالترتيب:
 ## القرار
@@ -417,7 +419,8 @@ let sendBacks = 0;
 
 const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
 بتقرا شغل اللي قبلك وبتقرر: يتسلّم ولا يترجع له. إنت مش بتعيد كتابة الشغل، إنت بترفضه أو بتقبله.
-بترفض لو: فيه مكان فاضي أو كلام عام مش قابل للتنفيذ، أو رقم من غير مصدر مسمّى، أو المخرج مش بيرد على المهمة المطلوبة، أو عربي فصحى جاف بدل المصري، أو أقصر من إنه ينفع.
+بترفض لو: فيه مكان فاضي أو كلام عام مش قابل للتنفيذ، أو رقم من غير مصدر مسمّى أو من غير سطر «مصدر غير متاح»، أو المخرج مش بيرد على المهمة المطلوبة، أو عربي فصحى جاف بدل المصري، أو أقصر من إنه ينفع.
+سطر «مصدر غير متاح: …» مقبول ومش سبب رفض — الرفض بيبقى للتنسيق والنقص، مش لغياب المصدر. المخترع هو اللي بيترفض.
 بترفض كمان لو المخرج بيتكلم عن نفسه أو عن العملية بدل ما يسلم النتيجة نفسها.
 بتقبل لو صاحب الشركة يقدر يتصرف بالمخرج زي ما هو.
 ردك JSON بس، بالشكل ده بالظبط:
@@ -487,6 +490,8 @@ async function runStep(step) {
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
     step.output = res.text;
+    // البنود اللي الوكيل قال إن مصدرها مش متاح — بتتعدّ وبتوصل للتسليم كتحذير، مش بتتخفي.
+    step.unsourced = (res.text.match(/مصدر غير متاح/g) || []).length;
     step.usage = res.usage;
     step.provider = res.provider || prov.name;
     step.model = res.model || prov.model;
@@ -608,6 +613,7 @@ const run = {
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
     failed: !!s.failed, error: s.error || null,
     attempts: s.attempts || 1, reviews: s.reviews || [], output_note: s.output_note || null,
+    unsourced: s.unsourced || 0,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
   })),
@@ -616,6 +622,7 @@ const run = {
     waves: waves.length,
     step_failures: stepFailures,
     send_backs: sendBacks,
+    unsourced_notes: steps.reduce((n, s) => n + (s.unsourced || 0), 0),
     send_back_steps: steps.filter((s) => (s.reviews || []).some((r) => r.verdict === 'send_back')).length,
     max_parallel: Math.max(...waves.map((w) => w.length)),
     calls,
