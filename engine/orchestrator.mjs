@@ -488,7 +488,7 @@ function withTimeout(promise, ms, step) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 180000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 200000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
 const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
@@ -570,7 +570,9 @@ async function runStep(step) {
       // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
       // المحاولة الأخيرة بعد إرجاع المدير بتاخد ضعف الميزانية: الإرجاع معناه إن المخرج اتقطع،
       // وتكرار نفس الميزانية بيرجّع نفس القطع.
-      maxTokens: attempt > MAX_SEND_BACKS ? 4000 : 2200,
+      maxTokens: attempt > MAX_SEND_BACKS ? 3000 : 2200,
+      // النافذة على قد الميزانية: ٢٢٠٠ توكن في ٧٠ ثانية = رد مقطوع أو فاضي.
+      timeoutMs: attempt > MAX_SEND_BACKS ? 165000 : 100000,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
