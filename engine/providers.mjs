@@ -8,7 +8,7 @@
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
-const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 45000);
+const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 50000);
 const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
 
 export function providerInfo() {
@@ -110,6 +110,7 @@ const NVIDIA_PREF = (process.env.NVIDIA_MODELS ||
 const NOT_CHAT = /embed|clip|guard|safety|detector|retriever|translate|calibration|pii|cosmos|riva|omni-30b-a3b-reasoning/i;
 let nvidiaCatalogue;
 const deadModels = new Set();
+const strikes = new Map();
 
 async function nvidiaAvailable() {
   if (nvidiaCatalogue !== undefined) return nvidiaCatalogue;
@@ -148,9 +149,13 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
       body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
       });
     } catch (err) {
-      deadModels.add(m);
+      // الموديل الشغّال الوحيد ما يتقفلش من أول تعليقة: التعليق ممكن يكون زحمة لحظية.
+      // القفل بعد محاولتين فاشلتين، أو فوراً لو الموديل مش موجود أصلاً.
+      const n = (strikes.get(m) || 0) + 1;
+      strikes.set(m, n);
+      if (n >= 2) deadModels.add(m);
       lastErr = new Error(`${m}: ${String(err.message).slice(0, 50)}`);
-      console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — مش هجرّبه تاني في التشغيلة`);
+      console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — محاولة ${n}${n >= 2 ? '، مش هجرّبه تاني في التشغيلة' : ''}`);
       if (i < list.length - 1) continue;
       throw lastErr;
     }
@@ -161,6 +166,7 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
       // مفتاح غلط أو صلاحية ناقصة: مفيش فايدة نجرّب موديلات تانية.
       if (res.status === 401 || res.status === 403) throw err;
       if (res.status === 404 || res.status === 410) deadModels.add(m);
+      if (res.status === 429) strikes.set(m, (strikes.get(m) || 0) + 1);
       if ((res.status === 404 || res.status === 410) && i < list.length - 1) {
         console.error(`  … موديل ${m} مش متاح على NVIDIA (${res.status})، بجرّب ${list[i + 1]}`);
         continue;

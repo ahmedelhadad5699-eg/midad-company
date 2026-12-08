@@ -420,7 +420,7 @@ async function runStep(step) {
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
     // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
-    maxTokens: 900,
+    maxTokens: 700,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);
