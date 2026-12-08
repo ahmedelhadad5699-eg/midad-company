@@ -60,7 +60,7 @@ function sourcesBlock(team) {
   return `سجل المصادر الرسمية اللي لازم تتحقق منه (اتفتح واتأكد يوم ${SOURCES.updated}):
 ${list}
 ${bad ? `\nمواقع مش متأكدة — ممنوع الاستشهاد بيها:\n${bad}\n` : ''}
-القاعدة: أي رقم في مخرجك لازم يكون من السجل ده، أو من بلوك المستندات الرسمية (اسم البيان + التاريخ + الصفحة/الفقرة)، أو من عنوان حقيقي وصلك، ومعاه اسم الجهة والتاريخ. الرقم اللي جاي من المستندات الرسمية بالصفحة أو الفقرة مصدره مكتمل — ممنوع تكتب جنبه إنه محتاج رابط أو تحقق. لو الرقم مش موجود، اكتب «مصدر غير متاح: …» ومتخترعش.`;
+القاعدة: أي رقم في مخرجك لازم يكون من السجل ده أو من عنوان حقيقي وصلك، ومعاه اسم الجهة والتاريخ. لو الرقم مش موجود، اكتب «مصدر غير متاح: …» ومتخترعش.`;
 }
 const agentById = new Map(org.agents.map((a) => [a.id, a]));
 const teamById = new Map(org.teams.map((t) => [t.id, t]));
@@ -222,9 +222,6 @@ function validatePlan(plan) {
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n)}…` : s);
 
-// فريق الأدوات: المطلوب تطبيقات مسماة مجانية تشتغل على الموبايل، مش قوائم روابط.
-const TOOLS_RULE = `قاعدة فريق الأدوات: المخرج لازم يكون تطبيقات وأدوات مسماة بالاسم (مثال: CapCut للمونتاج، Canva للأغلفة، FlipaClip للأنيميشن، Ibis Paint للرسم، Pixabay/Freesound للأصوات، Unsplash للخلفيات) — مجانية وتشتغل على موبايل من غير كمبيوتر. لكل أداة: المرحلة اللي بتخدمها، ليه هي، واختبار عملي ١٠ ثواني (تثبيت → تجربة → تصدير 1080p). قوائم زي awesome-lists أو مستودعات مكتبات مش إجابة ومش بتتقبل — لو مفيش أداة متحققة، اكتب «مصدر غير متاح: أداة <المرحلة>» واذكر أقرب بديل مجاني تعرفه.`;
-
 function stepPrompt(step, steps) {
   const deps = step.depends_on.map((d) => steps.find((s) => s.id === d)).filter(Boolean);
   const done = steps.filter((s) => s.output && !step.depends_on.includes(s.id));
@@ -250,7 +247,7 @@ ${lessonsBlock(step.agent)}
 مهمتك إنت بالتحديد: ${step.task}
 سبب وجود الخطوة: ${step.why}
 
-${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}${step.official_data ? officialBlock(step.official_data) + '\n\n' : ''}${step.doc_block ? step.doc_block + '\n\n' : ''}${step.team === 'tools' ? TOOLS_RULE + '\n\n' : ''}اللي وصلك من زمايلك:
+${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}${step.official_data ? officialBlock(step.official_data) + '\n\n' : ''}${step.doc_block ? step.doc_block + '\n\n' : ''}اللي وصلك من زمايلك:
 ${depsBlock}
 
 لمحة عن باقي الشغل اللي اتعمل:
@@ -521,7 +518,7 @@ ${clip(step.output, 1800)}
     system: REVIEW_SYSTEM(manager, team.name_ar),
     user: brief,
     temperature: 0.2,
-    maxTokens: 500,
+    maxTokens: 700,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);
@@ -563,7 +560,7 @@ async function runStep(step) {
       // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
       // المحاولة الأخيرة بعد إرجاع المدير بتاخد ضعف الميزانية: الإرجاع معناه إن المخرج اتقطع،
       // وتكرار نفس الميزانية بيرجّع نفس القطع.
-      maxTokens: attempt > MAX_SEND_BACKS ? 2800 : 1400,
+      maxTokens: attempt > MAX_SEND_BACKS ? 4000 : 2200,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
