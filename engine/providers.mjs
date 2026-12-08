@@ -10,12 +10,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // مهلة لكل طلب: نداء معلّق ما يعلّقش التشغيلة كلها.
 const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 70000);
 const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
+// سقف صارم لكل مزوّد: لو ما ردّش في الوقت ده، بنسيب عليه ونكمّل على اللي بعده
+// بدل ما نستنى لحد ما وقت التشغيلة كله يروح في انتظار مزوّد واحد.
+const CALL_CAP_MS = { gemini: 55000, nvidia: 110000 };
+const capFor = (p) => CALL_CAP_MS[p] || HTTP_TIMEOUT_MS;
 
 export function providerInfo() {
   const forced = process.env.PROVIDER || '';
   if (forced) return { name: forced, ...details(forced) };
-  if (process.env.NVIDIA_API_KEY) return { name: 'nvidia', ...details('nvidia') };
+  // Gemini Flash الأول: بيرد في ثانيتين، وNVIDIA وراه احتياطي. القرار ده مبني على قياس:
+  // ١٥٠ ثانية تعليق من NVIDIA بياكلوا ميزانية التشغيلة كلها.
   if (process.env.GEMINI_API_KEY) return { name: 'gemini', ...details('gemini') };
+  if (process.env.NVIDIA_API_KEY) return { name: 'nvidia', ...details('nvidia') };
   if (process.env.GITHUB_TOKEN) return { name: 'github-models', ...details('github-models') };
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_BASE_URL) return { name: 'openai-compat', ...details('openai-compat') };
   return { name: 'echo', ...details('echo') };
@@ -52,9 +58,10 @@ function chainFor(primary) {
   order.push(primary);
   // Gemini Flash (الطبقة المجانية من Google AI Studio) ورا المزوّد الأساسي مباشرة:
   // NVIDIA بيرجع فاضي أو بيقطع النداء على فترات، والتشغيلة ما تقعش عشان كده.
-  for (const p of ['gemini', 'github-models', 'pollinations']) {
+  for (const p of ['gemini', 'nvidia', 'github-models', 'pollinations']) {
     if (p === primary) continue;
     if (p === 'gemini' && !process.env.GEMINI_API_KEY) continue;
+    if (p === 'nvidia' && !process.env.NVIDIA_API_KEY) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
     // مع مزوّد بمفتاح، github-models بيرجّع 400 فاضي — مفيش فايدة منه وبيلخبط السجل.
     if (p === 'github-models' && primary !== 'github-models') continue;
@@ -152,7 +159,7 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
   const sysFor = (m) => (/nemotron/i.test(m) ? `${system}\ndetailed thinking off` : system);
   const call = async (m, budget, ms) => {
     const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      signal: timeoutSignal(ms || timeoutMs),
+      signal: timeoutSignal(Math.min(ms || timeoutMs || capFor('nvidia'), capFor('nvidia'))),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ model: m, temperature, max_tokens: budget, messages: [{ role: 'system', content: sysFor(m) }, { role: 'user', content: user }] }),
@@ -277,10 +284,10 @@ async function pollinations({ system, user, temperature, maxTokens, model }) {
   };
 }
 
-async function gemini({ system, user, temperature, maxTokens, model }) {
+async function gemini({ system, user, temperature, maxTokens, model, timeoutMs }) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY مش موجود');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: timeoutSignal(),
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { signal: timeoutSignal(Math.min(timeoutMs || capFor('gemini'), capFor('gemini'))),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
