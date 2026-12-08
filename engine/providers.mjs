@@ -12,7 +12,7 @@ const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 70000);
 const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
 // سقف صارم لكل مزوّد: لو ما ردّش في الوقت ده، بنسيب عليه ونكمّل على اللي بعده
 // بدل ما نستنى لحد ما وقت التشغيلة كله يروح في انتظار مزوّد واحد.
-const CALL_CAP_MS = { gemini: 55000, nvidia: 110000 };
+const CALL_CAP_MS = { gemini: 55000, nvidia: 90000 };
 const capFor = (p) => CALL_CAP_MS[p] || HTTP_TIMEOUT_MS;
 
 export function providerInfo() {
@@ -20,7 +20,9 @@ export function providerInfo() {
   if (forced) return { name: forced, ...details(forced) };
   // Gemini Flash الأول: بيرد في ثانيتين، وNVIDIA وراه احتياطي. القرار ده مبني على قياس:
   // ١٥٠ ثانية تعليق من NVIDIA بياكلوا ميزانية التشغيلة كلها.
-  if (process.env.GEMINI_API_KEY) return { name: 'gemini', ...details('gemini') };
+  // Gemini مقتول دلوقتي: الطبقة المجانية مش متاحة لحساب Google اللي عندنا (كل المشاريع Restricted).
+  // بيتفعّل بس لما مفتاح من حساب مؤهّل يتحط وGEMINI_ENABLED=1.
+  if (process.env.GEMINI_API_KEY && process.env.GEMINI_ENABLED === '1') return { name: 'gemini', ...details('gemini') };
   if (process.env.NVIDIA_API_KEY) return { name: 'nvidia', ...details('nvidia') };
   if (process.env.GITHUB_TOKEN) return { name: 'github-models', ...details('github-models') };
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_BASE_URL) return { name: 'openai-compat', ...details('openai-compat') };
@@ -51,7 +53,7 @@ const degraded = new Set();
 
 function chainFor(primary) {
   const order = [];
-  if (degraded.has(primary) && primary !== 'gemini' && process.env.GEMINI_API_KEY) {
+  if (degraded.has(primary) && primary !== 'gemini' && process.env.GEMINI_API_KEY && process.env.GEMINI_ENABLED === '1') {
     order.push('gemini');
     console.error(`  … ${primary} اتبهدل في التشغيلة دي — بنكمّل على gemini`);
   }
@@ -60,7 +62,7 @@ function chainFor(primary) {
   // NVIDIA بيرجع فاضي أو بيقطع النداء على فترات، والتشغيلة ما تقعش عشان كده.
   for (const p of ['gemini', 'nvidia', 'github-models', 'pollinations']) {
     if (p === primary) continue;
-    if (p === 'gemini' && !process.env.GEMINI_API_KEY) continue;
+    if (p === 'gemini' && (!process.env.GEMINI_API_KEY || process.env.GEMINI_ENABLED !== '1')) continue;
     if (p === 'nvidia' && !process.env.NVIDIA_API_KEY) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
     // مع مزوّد بمفتاح، github-models بيرجّع 400 فاضي — مفيش فايدة منه وبيلخبط السجل.

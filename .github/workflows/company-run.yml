@@ -21,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +36,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
-          # PROVIDER مش متثبت: المحرك بيختار NVIDIA لو المفتاح موجود، وبعده GitHub Models، وبعده Pollinations
+          # المزوّد الأساسي دلوقتي NVIDIA بس، بسقف ٩٠ ثانية للنداء الواحد (المحرك في engine/providers.mjs).
+          # GEMINI_ENABLED مش متظبط: مفتاح Gemini موجود بس الحساب مش مؤهّل للطبقة المجانية.
         run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 5
       - name: حفظ التشغيلة في المستودع
         run: |
