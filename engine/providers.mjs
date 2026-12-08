@@ -139,9 +139,9 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
   // nemotron بيسرف توكنز استدلال قبل أي مخرج؛ إيقاف التفكير بيخلي الرد يوصل كامل في ~٢٣ ثانية
   // بدل ما ياخد الميزانية كلها في التفكير ويسيب المخرج مقطوع.
   const sysFor = (m) => (/nemotron/i.test(m) ? `${system}\ndetailed thinking off` : system);
-  const call = async (m, budget) => {
+  const call = async (m, budget, ms) => {
     const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      signal: timeoutSignal(timeoutMs),
+      signal: timeoutSignal(ms || timeoutMs),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ model: m, temperature, max_tokens: budget, messages: [{ role: 'system', content: sysFor(m) }, { role: 'user', content: user }] }),
@@ -157,11 +157,12 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
     if (deadModels.has(m)) continue;
     const attempts = i === 0 ? 2 : 1;
     for (let n = 1; n <= attempts; n++) {
-      // المحاولة التانية بمخرج أقصر: النداء اللي عدّى المدة كان بيكتب أكتر من طاقته.
-      const budget = n === 1 ? maxTokens : Math.max(400, Math.round(maxTokens * 0.7));
+      // المحاولة التانية بميزانية أكبر ووقت أطول: الرد اللي رجع فاضي كان استدلال خد الميزانية
+      // كلها قبل ما يبدأ يكتب، فالتقليل بيضمن فشل تاني.
+      const budget = n === 1 ? maxTokens : maxTokens * 2;
       let out;
       try {
-        out = await call(m, budget);
+        out = await call(m, budget, timeoutMs * (n === 1 ? 1 : 1.5));
       } catch (err) {
         const k = (strikes.get(m) || 0) + 1;
         strikes.set(m, k);

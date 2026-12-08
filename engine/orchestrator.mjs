@@ -409,7 +409,7 @@ function withTimeout(promise, ms, step) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 115000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
 
 async function runStep(step) {
   const started = Date.now();
