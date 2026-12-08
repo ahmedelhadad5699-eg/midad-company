@@ -42,8 +42,11 @@ function details(name) {
 // التشغيلة ما بتموتش لو المزوّد الأساسي اترفض أو خلص حصته.
 function chainFor(primary) {
   const order = [primary];
-  for (const p of ['github-models', 'pollinations']) {
+  // Gemini Flash (الطبقة المجانية من Google AI Studio) ورا المزوّد الأساسي مباشرة:
+  // NVIDIA بيرجع فاضي أو بيقطع النداء على فترات، والتشغيلة ما تقعش عشان كده.
+  for (const p of ['gemini', 'github-models', 'pollinations']) {
     if (p === primary) continue;
+    if (p === 'gemini' && !process.env.GEMINI_API_KEY) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
     // مع مزوّد بمفتاح، github-models بيرجّع 400 فاضي — مفيش فايدة منه وبيلخبط السجل.
     if (p === 'github-models' && primary !== 'github-models') continue;

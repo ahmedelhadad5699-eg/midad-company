@@ -762,12 +762,31 @@ const run = {
   headline,
 };
 
+// أرضية التشغيلة: لو المخرج فاضي أو قصير بشكل مش قابل للاستخدام، التشغيلة بتتسجّل فاشلة
+// وما بتتسلّمدش — تسليم ٣٤ كلمة أسوأ من مفيش تسليم.
+const producedSteps = steps.filter((s) => (s.output || '').trim().length >= 200);
+const floorFailed =
+  producedSteps.length < 2 ||
+  run.stats.words < 300 ||
+  (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2);
+if (floorFailed) {
+  run.status = 'failed';
+  run.fail_reason = `مخرج أقل من الأرضية: ${producedSteps.length}/${steps.length} خطوة ليها مخرج، ${run.stats.words} كلمة، ${run.stats.step_failures} خطوة فاشلة`;
+  run.final = { ...run.final, output: '', note: 'التشغيلة فشلت قبل التسليم — مفيش final.md' };
+}
+
 saveRun(run);
 
 const dir = path.join(RUNS, runId);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'run.json'), JSON.stringify(run, null, 2), 'utf8');
-fs.writeFileSync(path.join(dir, 'final.md'), `# ${state.plan.objective}\n\n**التوجيه:** ${directive}\n\n${finalRes.text}\n`, 'utf8');
+if (run.status === 'failed') {
+  log(`✗ ${run.fail_reason}`);
+  log('  مفيش تسليم: التشغيلة اتسجلت فاشلة في السجل، ومفيش final.md');
+  process.exitCode = 1;
+} else {
+  fs.writeFileSync(path.join(dir, 'final.md'), `# ${state.plan.objective}\n\n**التوجيه:** ${directive}\n\n${finalRes.text}\n`, 'utf8');
+}
 
 const indexPath = path.join(RUNS, 'index.json');
 let index = [];
