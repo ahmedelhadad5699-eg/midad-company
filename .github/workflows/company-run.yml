@@ -37,6 +37,9 @@ jobs:
           GEMINI_ENABLED: '1'
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_REQUIRED: '1'
           # المزوّد الأساسي دلوقتي NVIDIA بس، بسقف ٩٠ ثانية للنداء الواحد (المحرك في engine/providers.mjs).
           # Gemini أساسي بمفتاح من حساب مؤهّل (dragondg66666)، وسقف ٥٥ ثانية للنداء، وNVIDIA احتياطي بسقف ٩٠ ثانية
         run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 6

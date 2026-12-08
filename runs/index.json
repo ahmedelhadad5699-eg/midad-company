@@ -1,5 +1,139 @@
 [
   {
+    "id": "2026-12-08T2110-slsh",
+    "directive": "اعمل عالم وشخصيات وإنتاجات وخلّي الأرقام موثقة",
+    "headline": "- قرار تجريبي واحد.",
+    "objective": "تجربة مسار قاعدة البيانات",
+    "date": "2026-12-08T19:10:11.007Z",
+    "duration_s": 4,
+    "provider": "openai-compat",
+    "model": "gpt-4o-mini",
+    "agents": [
+      {
+        "agent": "yassin",
+        "name": "ياسين",
+        "team": "research",
+        "team_name": "بحث",
+        "role": "بحث وأرقام موثقة",
+        "ms": 15
+      },
+      {
+        "agent": "mona",
+        "name": "منى",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "العالم والشخصيات وخطة المحتوى",
+        "ms": 5
+      },
+      {
+        "agent": "karim",
+        "name": "كريم",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "سكريبتات التنفيذ",
+        "ms": 9
+      },
+      {
+        "agent": "adham",
+        "name": "أدهم",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "أفكار المحتوى والتقويم",
+        "ms": 8
+      },
+      {
+        "agent": "fatma",
+        "name": "فاطمة",
+        "team": "tools",
+        "team_name": "تنفيذ وأدوات",
+        "role": "خطة التنفيذ والجدولة",
+        "ms": 4
+      }
+    ],
+    "stats": {
+      "waves": 4,
+      "step_failures": 0,
+      "budget_exceeded_at": null,
+      "send_backs": 1,
+      "unsourced_notes": 0,
+      "send_back_steps": 1,
+      "max_parallel": 2,
+      "calls": 14,
+      "tokens_in": 140,
+      "tokens_out": 280,
+      "agents": 5,
+      "teams": 3,
+      "words": 5812
+    }
+  },
+  {
+    "id": "2026-12-08T2109-g2wm",
+    "directive": "اعمل عالم وشخصيات وإنتاجات وخلّي الأرقام موثقة",
+    "headline": "- قرار تجريبي واحد.",
+    "objective": "تجربة مسار قاعدة البيانات",
+    "date": "2026-12-08T19:10:00.703Z",
+    "duration_s": 7,
+    "provider": "openai-compat",
+    "model": "gpt-4o-mini",
+    "agents": [
+      {
+        "agent": "yassin",
+        "name": "ياسين",
+        "team": "research",
+        "team_name": "بحث",
+        "role": "بحث وأرقام موثقة",
+        "ms": 16
+      },
+      {
+        "agent": "mona",
+        "name": "منى",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "العالم والشخصيات وخطة المحتوى",
+        "ms": 6
+      },
+      {
+        "agent": "karim",
+        "name": "كريم",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "سكريبتات التنفيذ",
+        "ms": 10
+      },
+      {
+        "agent": "adham",
+        "name": "أدهم",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "أفكار المحتوى والتقويم",
+        "ms": 9
+      },
+      {
+        "agent": "fatma",
+        "name": "فاطمة",
+        "team": "tools",
+        "team_name": "تنفيذ وأدوات",
+        "role": "خطة التنفيذ والجدولة",
+        "ms": 4
+      }
+    ],
+    "stats": {
+      "waves": 4,
+      "step_failures": 0,
+      "budget_exceeded_at": null,
+      "send_backs": 1,
+      "unsourced_notes": 0,
+      "send_back_steps": 1,
+      "max_parallel": 2,
+      "calls": 14,
+      "tokens_in": 140,
+      "tokens_out": 280,
+      "agents": 5,
+      "teams": 3,
+      "words": 5812
+    }
+  },
+  {
     "id": "2026-12-08T2045-lc58",
     "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
     "headline": "استوديو «شفرة» ينطلق من القاهرة بعالم «السيليكون الحي»: الحمض النووي كود `C++` قابل للتنفيذ، القانون `while(life){execute();}`، ٥ شخصيات أصلية (المترجم، المتغير، الحلقة، ريكيرشن، الجذر) بعيوب درامية مقفولة في الـ `logic` مش الـ `syntax`. أول ٣ إنتاجات رأسية (Shorts) بتتنفذ ١٠٠٪ على الموبايل بأدوات مجانية بلا علامة مائية: VN للمونتاج، Snapseed للصور، Lexis Audio للصوت. خطة ٧ أيام تبدأ السبت بكتابة الدستور وتنتهي الجمعة بالنشر والتقرير.",
@@ -2334,122 +2468,6 @@
       "agents": 5,
       "teams": 3,
       "words": 2346
-    }
-  },
-  {
-    "id": "2026-12-06T2116-yfz9",
-    "directive": "عايز الشركة تدور على أدوات مفتوحة المصدر على جيت هاب تنفعنا في توليد الصور والشغل على الفيديو، وتقولي أنهي واحدة نعتمدها وإزاي نركبها عندنا من غير أي فلوس.",
-    "headline": "- مافيش أداة اتعمدت للإنتاج، ومفيش خطوات تركيب مؤكدة لحد دلوقتي.",
-    "objective": "البحث عن أدوات مفتوحة المصدر لتوليد الصور والعمل على الفيديو، واختيار الأنسب وتركيبها دون تكلفة.",
-    "date": "2026-12-06T19:16:27.814Z",
-    "duration_s": 283,
-    "provider": "pollinations",
-    "provider_actual": "pollinations",
-    "model": "openai/gpt-4o-mini",
-    "job": null,
-    "agents": [
-      {
-        "agent": "bassem",
-        "name": "باسم",
-        "team": "tools",
-        "team_name": "أدوات",
-        "role": "استكشاف المستودعات",
-        "ms": 45275
-      },
-      {
-        "agent": "doaa",
-        "name": "دعاء",
-        "team": "tools",
-        "team_name": "أدوات",
-        "role": "تقييم الأدوات",
-        "ms": 46536
-      },
-      {
-        "agent": "salem",
-        "name": "سالم",
-        "team": "lead",
-        "team_name": "قيادة",
-        "role": "مدير المنتج والتقنية",
-        "ms": 46658
-      },
-      {
-        "agent": "hazem",
-        "name": "حازم",
-        "team": "tech",
-        "team_name": "تقنية",
-        "role": "تطوير وبرمجة",
-        "ms": 47008
-      },
-      {
-        "agent": "salma",
-        "name": "سلمى",
-        "team": "tech",
-        "team_name": "تقنية",
-        "role": "جودة ومراجعة",
-        "ms": 46893
-      }
-    ],
-    "stats": {
-      "calls": 7,
-      "tokens_in": 8059,
-      "tokens_out": 3439,
-      "agents": 5,
-      "teams": 3,
-      "words": 1388
-    }
-  },
-  {
-    "id": "2026-12-06T1836-vlzd",
-    "directive": "عايز خطة محتوى لمدة أسبوعين لصفحة المصنع (سراير ومستلزمات أطفال): المحاور، وأول سكريبت جاهز للتصوير، وجدول نشر، وإيه اللي نقيسه بعد أسبوعين.",
-    "headline": "- نعتمد خطة مبدئية لمدة أسبوعين، بثلاث منشورات أسبوعيًا: الأحد والثلاثاء والخميس.",
-    "objective": "إعداد خطة محتوى عملية لمدة أسبوعين لصفحة مصنع سراير ومستلزمات أطفال، تشمل المحاور وأول سكريبت وجدول النشر ومؤشرات القياس.",
-    "date": "2026-12-06T16:36:42.658Z",
-    "duration_s": 236,
-    "provider": "pollinations (احتياطي مجاني)",
-    "provider_actual": "pollinations",
-    "model": "openai/gpt-4o-mini",
-    "job": null,
-    "agents": [
-      {
-        "agent": "mona",
-        "name": "منى",
-        "team": "content",
-        "team_name": "محتوى",
-        "role": "تخطيط المحتوى",
-        "ms": 44078
-      },
-      {
-        "agent": "karim",
-        "name": "كريم",
-        "team": "content",
-        "team_name": "محتوى",
-        "role": "كتابة سكريبت",
-        "ms": 47694
-      },
-      {
-        "agent": "fatma",
-        "name": "فاطمة",
-        "team": "ops",
-        "team_name": "إدارة",
-        "role": "جدولة ونشر",
-        "ms": 46554
-      },
-      {
-        "agent": "mariam",
-        "name": "مريم",
-        "team": "research",
-        "team_name": "بحث",
-        "role": "تحليلات وأرقام",
-        "ms": 45348
-      }
-    ],
-    "stats": {
-      "calls": 6,
-      "tokens_in": 5157,
-      "tokens_out": 2435,
-      "agents": 4,
-      "teams": 3,
-      "words": 1142
     }
   }
 ]

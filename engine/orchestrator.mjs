@@ -5,6 +5,22 @@ import path from 'node:path';
 import { callModel, providerInfo } from './providers.mjs';
 import { scoutTools, toolBlock } from './toolscout.mjs';
 import { loadMemory, memoryDigest, saveRun } from './memory.mjs';
+import {
+  dbEnabled,
+  dbRequired,
+  dbTarget,
+  syncRoster,
+  startRun,
+  patchRun,
+  saveSteps,
+  saveRules,
+  saveFigures,
+  loadContext,
+  rulesBlock,
+  figuresBlock,
+  priorStepsBlock,
+  contextSummary,
+} from './db.mjs';
 import { fetchHeadlines, feedBlock, fetchOfficial, officialBlock } from './feeds.mjs';
 import { readDocuments, documentsBlock } from './docs.mjs';
 
@@ -68,6 +84,36 @@ const teamById = new Map(org.teams.map((t) => [t.id, t]));
 const memory = loadMemory();
 const memoryBlock = memoryDigest(memory);
 
+// قاعدة بيانات الشركة: القواعد والأرقام المحفوظة بتتقرا قبل التوزيع، فالخطة بتبني على اللي قبلها.
+// لو القاعدة مطلوبة (SUPABASE_REQUIRED=1) ومش راضية ترد، التشغيلة بتفشل هنا قبل ما تتصرف
+// ولا توكن — مش بتكمّل بذاكرة فاضية كأن مفيش حاجة محفوظة.
+const db = {
+  enabled: dbEnabled(),
+  required: dbRequired(),
+  target: dbTarget(),
+  reads: { rules: 0, figures: 0, steps: 0 },
+  writes: { teams: 0, agents: 0, runs: 0, steps: 0, rules: 0, figures: 0 },
+  errors: [],
+};
+let dbCtx = { rules: [], figures: [], steps: [] };
+if (db.required && !db.enabled) {
+  console.error('✗ قاعدة البيانات مطلوبة (SUPABASE_REQUIRED=1) ومفيش SUPABASE_URL أو SUPABASE_SERVICE_KEY — التشغيلة مش هتشتغل من غير ذاكرة');
+  process.exit(3);
+}
+if (db.enabled) {
+  try {
+    dbCtx = await loadContext();
+    db.reads = contextSummary(dbCtx);
+  } catch (err) {
+    console.error(`✗ ${err.message}`);
+    process.exit(3);
+  }
+}
+const dbRulesBlock = rulesBlock(dbCtx);
+const dbFiguresBlock = figuresBlock(dbCtx);
+const dbPriorBlock = priorStepsBlock(dbCtx);
+const dbContextBlock = [dbRulesBlock, dbFiguresBlock, dbPriorBlock].filter(Boolean).join('\n\n');
+
 // دروس كل وكيل: كل إرجاع من مديره بيتحول لسطر بيتقرا في المرات الجاية. الشركة بتتعلم من
 // إرجاعاتها بدل ما تكرر نفس الغلطة، والسجل محفوظ في المستودع مع التشغيلات.
 const LESSONS_PATH = path.join(ROOT, 'company', 'memory', 'lessons.json');
@@ -124,7 +170,7 @@ ${roster()}
 - لو التوجيه محتاج أداة أو مستودع أو حل جاهز من جيت هاب، لازم تدخل وكيل من فريق أدوات (tools) في الخطة، وتحط في tool_query كلمات بحث إنجليزي قصيرة (٢-٤ كلمات) للمستودعات. لو مش محتاج، سيب tool_query فاضية.
 
 ${memoryBlock}
-
+${dbContextBlock ? `\n${dbContextBlock}\n` : ''}
 التوجيه من صاحب الشركة:
 """
 ${directive}
@@ -272,7 +318,7 @@ ${directive}
 الجمهور: ${state.plan.audience}
 
 ${memoryBlock}
-
+${dbContextBlock ? `\n${dbContextBlock}\n` : ''}
 ${sourcesBlock(step.team)}
 ${lessonsBlock(step.agent)}
 
@@ -442,6 +488,35 @@ if (!steps) {
 }
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 
+// معرّف التشغيلة من وقت البداية: بيتسجل في القاعدة قبل أول نداء موديل، فالتشغيلة بتتعرف
+// من أول لحظة حتى لو وقعت في النص.
+const stamp = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false,
+}).format(startedAt).replace(' ', 'T').replace(':', '');
+const runId = `${stamp}-${Math.random().toString(36).slice(2, 6)}`;
+
+if (db.enabled) {
+  try {
+    const rosterRows = await syncRoster(org);
+    db.writes.teams = rosterRows.teams;
+    db.writes.agents = rosterRows.agents;
+    await startRun({
+      id: runId,
+      directive,
+      objective: state.plan.objective,
+      audience: state.plan.audience,
+      provider_planned: prov.name,
+      started_at: startedAt.toISOString(),
+    });
+    db.writes.runs = 1;
+    log(`  ⇢ قاعدة البيانات ${db.target}: روستر ${rosterRows.agents} وكيل + التشغيلة ${runId}`);
+  } catch (err) {
+    db.errors.push(String(err.message));
+    log(`  … قاعدة البيانات: ${String(err.message).slice(0, 120)}`);
+  }
+}
+
 // فريق الأدوات بيشتغل على بيانات حقيقية: بننفّذ بحث GitHub هنا ونمرّره للوكيل
 let toolSearch = null;
 const needsTools = steps.some((s) => s.team === 'tools');
@@ -478,6 +553,16 @@ if ((SOURCES.documents || []).length) {
   log(`    ${okDocs}/${docs.length} مستند اتقرا · ${totalFigs} رقم مقتبس`);
   const block = documentsBlock(docs);
   for (const s of steps) s.doc_block = block;
+  // الأرقام المقتبسة بتتحفظ بمصدرها وتاريخها وصفحتها، فالتشغيلة الجاية بتبدأ منها.
+  if (db.enabled) {
+    try {
+      db.writes.figures = await saveFigures(runId, docs);
+      log(`    ${db.writes.figures} رقم اتسجل في قاعدة البيانات`);
+    } catch (err) {
+      db.errors.push(String(err.message));
+      log(`    … الأرقام ما اتسجلتش: ${String(err.message).slice(0, 100)}`);
+    }
+  }
 }
 
 // فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
@@ -529,6 +614,8 @@ const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
 const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 900000);
 const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
+// كل إرجاع من مدير بيتحوّل لقاعدة في القاعدة، والوكيل بيقراها قبل ما يشتغل بعد كده.
+const pendingRules = [];
 
 const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
 بتقرا شغل اللي قبلك وبتقرر: يتسلّم ولا يترجع له. إنت مش بتعيد كتابة الشغل، إنت بترفضه أو بتقبله.
@@ -639,6 +726,7 @@ async function runStep(step) {
     const arr = LESSONS[step.agent] || (LESSONS[step.agent] = []);
     arr.unshift({ at: new Date().toISOString().slice(0, 10), manager: review.manager, problem: review.problem, fix: review.fix });
     LESSONS[step.agent] = arr.slice(0, 20);
+    pendingRules.push({ agent: step.agent, manager: review.manager, problem: review.problem, fix: review.fix });
     if (attempt > MAX_SEND_BACKS) {
       step.output_note = `عدّى بعد ${MAX_SEND_BACKS} إرجاع من ${review.manager} — المشكلة لسه: ${review.problem}`;
       log(`   ! ${step.name} وصل للحد الأقصى من الإرجاع — بيتسلّم مع ملاحظة المدير`);
@@ -679,6 +767,19 @@ for (const wave of waves) {
       }
     }),
   );
+}
+
+// الخطوات ومخرجاتها والقواعد اللي طلعت من الإرجاعات بتتحفظ قبل التجميع: التسليم نفسه
+// لو وقع بعد كده، شغل الفريق يبقى محفوظ ومقروء في التشغيلة اللي بعدها.
+if (db.enabled) {
+  try {
+    db.writes.steps = await saveSteps(runId, steps);
+    db.writes.rules = await saveRules(runId, pendingRules);
+    log(`  ⇢ قاعدة البيانات: ${db.writes.steps} خطوة و${db.writes.rules} قاعدة اتسجلوا`);
+  } catch (err) {
+    db.errors.push(String(err.message));
+    log(`  … الخطوات ما اتسجلتش: ${String(err.message).slice(0, 120)}`);
+  }
 }
 
 // تسليم بديل جاهز من مخرجات الخطوات لو التجميع نفسه فشل.
@@ -737,11 +838,6 @@ if (looksCut && stepsChars > synth.length) {
 }
 
 const finishedAt = new Date();
-const stamp = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', hour12: false,
-}).format(finishedAt).replace(' ', 'T').replace(':', '');
-const runId = `${stamp}-${Math.random().toString(36).slice(2, 6)}`;
 
 const headline = (finalRes.text.split('\n').find((l) => l.trim() && !l.startsWith('#')) || directive).replace(/\*\*/g, '').trim();
 
@@ -810,6 +906,30 @@ if (floorFailed) {
     ? `التسليم مقطوع (آخر حرف: «${finalTail.slice(-1)}») — مش بيتسلّمد`
     : `مخرج أقل من الأرضية: ${producedSteps.length}/${steps.length} خطوة ليها مخرج، ${run.stats.words} كلمة، ${run.stats.step_failures} خطوة فاشلة`;
   run.final = { ...run.final, output: '', note: 'التشغيلة فشلت قبل التسليم — مفيش final.md' };
+}
+
+// الحالة النهائية والتوقيت والمزوّد اللي خدم فعلاً بيرجعوا للقاعدة. لو الكتابة وقعت في النص،
+// التشغيلة بتتسجل db_degraded — شغل الفريق بيتسلّم، بس النقص مكتوب مش مخفي.
+if (db.enabled) {
+  if (!run.status) run.status = 'complete';
+  if (db.errors.length && run.status !== 'failed') run.status = 'db_degraded';
+  run.db = db;
+  try {
+    await patchRun(runId, {
+      status: run.status,
+      fail_reason: run.fail_reason || null,
+      provider_actual: run.provider_actual,
+      model_actual: run.model_actual,
+      finished_at: run.finished_at,
+      duration_s: run.duration_s,
+      words: run.stats.words,
+      stats: run.stats,
+    });
+  } catch (err) {
+    db.errors.push(String(err.message));
+    run.db = db;
+    log(`  … حالة التشغيلة ما اتسجلتش في القاعدة: ${String(err.message).slice(0, 120)}`);
+  }
 }
 
 saveRun(run);
