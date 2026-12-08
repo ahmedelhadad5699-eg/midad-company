@@ -36,6 +36,8 @@ jobs:
             "0 6 * * 1") echo "job=tools-scout" >> $GITHUB_OUTPUT ;;
             *) echo "job=content-plan" >> $GITHUB_OUTPUT ;;
           esac
+      - name: pdftotext (لقراءة أرقام البيانات الرسمية)
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - name: تشغيل المهمة
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

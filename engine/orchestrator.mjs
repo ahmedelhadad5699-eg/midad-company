@@ -6,6 +6,7 @@ import { callModel, providerInfo } from './providers.mjs';
 import { scoutTools, toolBlock } from './toolscout.mjs';
 import { loadMemory, memoryDigest, saveRun } from './memory.mjs';
 import { fetchHeadlines, feedBlock, fetchOfficial, officialBlock } from './feeds.mjs';
+import { readDocuments, documentsBlock } from './docs.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const RUNS = path.join(ROOT, 'runs');
@@ -66,6 +67,20 @@ const teamById = new Map(org.teams.map((t) => [t.id, t]));
 
 const memory = loadMemory();
 const memoryBlock = memoryDigest(memory);
+
+// دروس كل وكيل: كل إرجاع من مديره بيتحول لسطر بيتقرا في المرات الجاية. الشركة بتتعلم من
+// إرجاعاتها بدل ما تكرر نفس الغلطة، والسجل محفوظ في المستودع مع التشغيلات.
+const LESSONS_PATH = path.join(ROOT, 'company', 'memory', 'lessons.json');
+let LESSONS = {};
+try { LESSONS = JSON.parse(fs.readFileSync(LESSONS_PATH, 'utf8')); } catch { LESSONS = {}; }
+
+function lessonsBlock(agentId) {
+  const list = (LESSONS[agentId] || []).slice(0, 3);
+  if (!list.length) return '';
+  return `دروس من إرجاعات مديرك قبل كده — متكررهاش:\n${list
+    .map((l, i) => `${i + 1}. ${l.problem}${l.fix ? ` — المطلوب: ${l.fix}` : ''}`)
+    .join('\n')}`;
+}
 
 function promptFor(agentId) {
   const agent = agentById.get(agentId);
@@ -227,11 +242,12 @@ ${directive}
 ${memoryBlock}
 
 ${sourcesBlock(step.team)}
+${lessonsBlock(step.agent)}
 
 مهمتك إنت بالتحديد: ${step.task}
 سبب وجود الخطوة: ${step.why}
 
-${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}${step.official_data ? officialBlock(step.official_data) + '\n\n' : ''}اللي وصلك من زمايلك:
+${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}${step.official_data ? officialBlock(step.official_data) + '\n\n' : ''}${step.doc_block ? step.doc_block + '\n\n' : ''}اللي وصلك من زمايلك:
 ${depsBlock}
 
 لمحة عن باقي الشغل اللي اتعمل:
@@ -410,6 +426,19 @@ if (steps.some((s) => s.team === 'monitor' || s.team === 'research')) {
   }
 }
 
+// المستندات الرسمية: بنقرا الأرقام من البيان نفسه (PDF) بالصفحة. لو المستند ما فتحش،
+// الوكيل بيكتب «مصدر غير متاح» ومش بيستنتج رقم.
+let docs = [];
+if ((SOURCES.documents || []).length) {
+  log('  ⇢ مستندات رسمية: قراءة الأرقام من البيان نفسه');
+  docs = await readDocuments(SOURCES.documents);
+  const okDocs = docs.filter((d) => d.figures.length).length;
+  const totalFigs = docs.reduce((a, d) => a + d.figures.length, 0);
+  log(`    ${okDocs}/${docs.length} مستند اتقرا · ${totalFigs} رقم مقتبس`);
+  const block = documentsBlock(docs);
+  for (const s of steps) s.doc_block = block;
+}
+
 // فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
 let feed = null;
 if (steps.some((s) => s.team === 'monitor')) {
@@ -463,7 +492,7 @@ let sendBacks = 0;
 const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
 بتقرا شغل اللي قبلك وبتقرر: يتسلّم ولا يترجع له. إنت مش بتعيد كتابة الشغل، إنت بترفضه أو بتقبله.
 بترفض لو: فيه مكان فاضي أو كلام عام مش قابل للتنفيذ، أو رقم من غير مصدر مسمّى أو من غير سطر «مصدر غير متاح»، أو المخرج مش بيرد على المهمة المطلوبة، أو عربي فصحى جاف بدل المصري، أو أقصر من إنه ينفع.
-سطر «مصدر غير متاح: …» مقبول ومش سبب رفض — الرفض بيبقى للتنسيق والنقص، مش لغياب المصدر. المخترع هو اللي بيترفض.
+الرقم اللي جاي من مستند رسمي لازم يكون معاه اسم البيان والتاريخ والصفحة زي ما وصل في بلوك المستندات؛ رقم من غير الصفحة دي بترجّعه. وسطر «مصدر غير متاح: …» مقبول ومش سبب رفض — الرفض بيبقى للتنسيق والنقص، مش لغياب المصدر. المخترع هو اللي بيترفض.
 بترفض كمان لو المخرج بيتكلم عن نفسه أو عن العملية بدل ما يسلم النتيجة نفسها.
 بتقبل لو صاحب الشركة يقدر يتصرف بالمخرج زي ما هو.
 ردك JSON بس، بالشكل ده بالظبط:
@@ -561,6 +590,10 @@ async function runStep(step) {
     }
     sendBacks += 1;
     log(`   ↺ ${review.manager} رجّع شغل ${step.name}: ${review.problem}`);
+    // الدرس بيتحفظ على الوكيل نفسه، وبيظهرله في التشغيلة الجاية.
+    const arr = LESSONS[step.agent] || (LESSONS[step.agent] = []);
+    arr.unshift({ at: new Date().toISOString().slice(0, 10), manager: review.manager, problem: review.problem, fix: review.fix });
+    LESSONS[step.agent] = arr.slice(0, 20);
     if (attempt > MAX_SEND_BACKS) {
       step.output_note = `عدّى بعد ${MAX_SEND_BACKS} إرجاع من ${review.manager} — المشكلة لسه: ${review.problem}`;
       log(`   ! ${step.name} وصل للحد الأقصى من الإرجاع — بيتسلّم مع ملاحظة المدير`);
@@ -665,6 +698,7 @@ const run = {
   company: { name: org.company.name_ar, mark: org.company.mark },
   feed: feed ? { topic: feed.topic, items: feed.items } : null,
   tool_search: toolSearch ? { query: toolSearch.query, total: toolSearch.total, repos: toolSearch.repos } : null,
+  documents: docs.length ? docs.map((d) => ({ id: d.id, name_ar: d.name_ar, date: d.date, url: d.url, figures: d.figures.length, error: d.error || null })) : null,
   steps: steps.map((s) => ({
     id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
@@ -716,6 +750,14 @@ index = [
   ...index.filter((r) => r.id !== run.id),
 ].slice(0, 40);
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 2), 'utf8');
+
+// دروس الوكلاء بتتحفظ مع المستودع، فالوكيل بيدخل التشغيلة الجاية وهو فاكر إيه اللي اترفض قبل كده.
+try {
+  fs.mkdirSync(path.dirname(LESSONS_PATH), { recursive: true });
+  fs.writeFileSync(LESSONS_PATH, JSON.stringify(LESSONS, null, 2), 'utf8');
+} catch (err) {
+  log(`  … دروس الوكلاء ما اتحفظتش (${String(err.message).slice(0, 60)})`);
+}
 
 log('▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜');
 log(`  خلصت في ${run.duration_s} ثانية · ${run.stats.calls} نداء · ${run.stats.agents} وكيل · ${run.stats.teams} فرق`);
