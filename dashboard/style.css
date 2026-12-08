@@ -365,3 +365,7 @@ h2{letter-spacing:-.015em}
   .gate-t{font-size:12px}
   .directive{font-size:12.5px}
 }
+
+.review.mgr{grid-template-columns:1fr auto; align-items:center; padding:14px 16px}
+.review.mgr .rv-m{font-size:13.5px; color:var(--txt)}
+.review.mgr .rv-n{font-size:15px; color:var(--amber-2); font-weight:600}

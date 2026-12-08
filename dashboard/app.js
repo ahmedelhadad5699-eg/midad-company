@@ -264,7 +264,7 @@ async function viewGate() {
     ${top.length ? `<section class="section">
       <div class="section-head"><h2><span class="idx">01</span> أكتر مديرين بيرجّعوا</h2><p>عدد الإرجاعات لكل مدير عبر كل التشغيلات.</p></div>
       <div class="reviews">
-        ${top.map(([m, n]) => `<div class="review"><span class="rv-m">${esc(m)}</span><span class="rv-s">${num(n)} إرجاع</span></div>`).join('')}
+        ${top.map(([m, n]) => `<div class="review mgr"><span class="rv-m">${esc(m)}</span><span class="rv-n mono">${num(n)}</span></div>`).join('')}
       </div>
     </section>` : ''}
     <section class="section">
