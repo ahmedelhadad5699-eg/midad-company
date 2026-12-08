@@ -189,7 +189,7 @@ function stepPrompt(step, steps) {
   const deps = step.depends_on.map((d) => steps.find((s) => s.id === d)).filter(Boolean);
   const done = steps.filter((s) => s.output && !step.depends_on.includes(s.id));
   const depsBlock = deps.length
-    ? deps.map((d) => `### ${d.name} — ${d.role}\n${clip(d.output, 2200)}`).join('\n\n')
+    ? deps.map((d) => `### ${d.name} — ${d.role}\n${clip(d.output, 1400)}`).join('\n\n')
     : 'مفيش — إنت أول واحد بيشتغل على المهمة دي.';
   const digest = done.length
     ? done.map((d) => `- ${d.name} (${d.role}): ${clip(d.output.split('\n').filter(Boolean)[0] || '', 160)}`).join('\n')
@@ -409,7 +409,7 @@ function withTimeout(promise, ms, step) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 90000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 115000);
 
 async function runStep(step) {
   const started = Date.now();
@@ -420,7 +420,7 @@ async function runStep(step) {
     user: stepPrompt(step, steps),
     temperature: agentById.get(step.agent).temperature ?? 0.6,
     // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
-    maxTokens: 700,
+    maxTokens: 600,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);

@@ -136,59 +136,65 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
   let list = avail && avail.size ? wanted.filter((m) => avail.has(m)) : wanted;
   if (!list.length) list = avail && avail.size ? [...avail].slice(0, 3) : wanted;
 
-  let lastErr;
-  for (let i = 0; i < list.length; i++) {
-    const m = list[i];
-    // موديل علّق أو مش موجود مرة، مش بنضيّع فيه محاولة تانية في نفس التشغيلة.
-    if (deadModels.has(m)) continue;
-    let res;
-    try {
-      res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { signal: timeoutSignal(timeoutMs),
+  const call = async (m, budget) => {
+    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      signal: timeoutSignal(timeoutMs),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ model: m, temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
-      });
-    } catch (err) {
-      // الموديل الشغّال الوحيد ما يتقفلش من أول تعليقة: التعليق ممكن يكون زحمة لحظية.
-      // القفل بعد محاولتين فاشلتين، أو فوراً لو الموديل مش موجود أصلاً.
-      const n = (strikes.get(m) || 0) + 1;
-      strikes.set(m, n);
-      if (n >= 2) deadModels.add(m);
-      lastErr = new Error(`${m}: ${String(err.message).slice(0, 50)}`);
-      console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — محاولة ${n}${n >= 2 ? '، مش هجرّبه تاني في التشغيلة' : ''}`);
-      if (i < list.length - 1) continue;
-      throw lastErr;
-    }
-    const text = await res.text();
-    if (!res.ok) {
-      const err = httpErr(res, text);
-      lastErr = err;
-      // مفتاح غلط أو صلاحية ناقصة: مفيش فايدة نجرّب موديلات تانية.
-      if (res.status === 401 || res.status === 403) throw err;
-      if (res.status === 404 || res.status === 410) deadModels.add(m);
-      if (res.status === 429) strikes.set(m, (strikes.get(m) || 0) + 1);
-      if ((res.status === 404 || res.status === 410) && i < list.length - 1) {
-        console.error(`  … موديل ${m} مش متاح على NVIDIA (${res.status})، بجرّب ${list[i + 1]}`);
+      body: JSON.stringify({ model: m, temperature, max_tokens: budget, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+    });
+    return { res, text: await res.text() };
+  };
+
+  let lastErr;
+  // الموديل الأول هو الشغّال فعلاً، وبياخد محاولتين متتاليتين قبل ما نغيّر الموديل:
+  // التبديل لباقي الكتالوج بيضيّع الخطوة، لأنهم إما بيعلّقوا أو بيرجّعوا استدلال من غير مخرج.
+  for (let i = 0; i < list.length; i++) {
+    const m = list[i];
+    if (deadModels.has(m)) continue;
+    const attempts = i === 0 ? 2 : 1;
+    for (let n = 1; n <= attempts; n++) {
+      // المحاولة التانية بمخرج أقصر: النداء اللي عدّى المدة كان بيكتب أكتر من طاقته.
+      const budget = n === 1 ? maxTokens : Math.max(400, Math.round(maxTokens * 0.7));
+      let out;
+      try {
+        out = await call(m, budget);
+      } catch (err) {
+        const k = (strikes.get(m) || 0) + 1;
+        strikes.set(m, k);
+        if (k >= 2) deadModels.add(m);
+        lastErr = new Error(`${m}: ${String(err.message).slice(0, 50)}`);
+        console.error(`  … ${m} معلّق/فشل (${String(err.message).slice(0, 40)}) — محاولة ${n}/${attempts}`);
         continue;
       }
-      throw err;
-    }
-    const data = parseBody(text);
-    const msg = data.choices?.[0]?.message || {};
-    // موديلات الاستدلال بتحط جزء من الرد في reasoning_content؛ لو content فاضي بنقرا منه
-    // بدل ما التشغيلة تفشل برد فاضي.
-    const content = (msg.content || '').trim();
-    const reasoning = (msg.reasoning_content || '').trim();
-    if (!content) {
-      // الاستدلال مش مخرج. بدل ما نسيب NVIDIA ونهرب لمزوّد بطيء، بنجرّب موديل تاني عنده.
-      lastErr = new Error(reasoning ? 'رد استدلال من غير مخرج' : 'رد فاضي');
-      if (i < list.length - 1) {
-        console.error(`  … ${m} رجّع استدلال بدون مخرج — بجرّب ${list[i + 1]}`);
+      const { res, text } = out;
+      if (!res.ok) {
+        const err = httpErr(res, text);
+        lastErr = err;
+        if (res.status === 401 || res.status === 403) throw err;
+        if (res.status === 404 || res.status === 410) {
+          deadModels.add(m);
+          console.error(`  … موديل ${m} مش متاح على NVIDIA (${res.status})`);
+          break;
+        }
+        if (res.status === 429) {
+          strikes.set(m, (strikes.get(m) || 0) + 1);
+          continue;
+        }
+        throw err;
+      }
+      const data = parseBody(text);
+      const msg = data.choices?.[0]?.message || {};
+      // موديلات الاستدلال بتحط جزء من الرد في reasoning_content؛ لو content فاضي فده مش مخرج.
+      const content = (msg.content || '').trim();
+      const reasoning = (msg.reasoning_content || '').trim();
+      if (!content) {
+        lastErr = new Error(reasoning ? 'رد استدلال من غير مخرج' : 'رد فاضي');
+        console.error(`  … ${m} رجّع ${reasoning ? 'استدلال' : 'رد'} بدون مخرج — محاولة ${n}/${attempts}`);
         continue;
       }
-      throw lastErr;
+      return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
     }
-    return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
   }
   throw lastErr || new Error('NVIDIA: مفيش موديل متاح');
 }
