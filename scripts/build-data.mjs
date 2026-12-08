@@ -46,6 +46,7 @@ const index = runs.map((r) => ({
 const perAgent = new Map();
 const perTeam = new Map();
 let calls = 0, tokens = 0, words = 0, seconds = 0, sendBacks = 0, unsourced = 0, reviewed = 0, passed = 0;
+const recentReviews = [];
 for (const r of runs) {
   calls += r.stats.calls || 0;
   tokens += (r.stats.tokens_in || 0) + (r.stats.tokens_out || 0);
@@ -53,7 +54,11 @@ for (const r of runs) {
   seconds += r.duration_s || 0;
   sendBacks += r.stats.send_backs || 0;
   unsourced += r.stats.unsourced_notes || 0;
-  for (const s of r.steps) for (const rv of s.reviews || []) { reviewed += 1; if (rv.verdict === 'pass') passed += 1; }
+  for (const s of r.steps) for (const rv of s.reviews || []) {
+    reviewed += 1;
+    if (rv.verdict === 'pass') passed += 1;
+    if (rv.verdict === 'send_back') recentReviews.push({ run: r.id, step: s.name, agent: s.agent, manager: rv.manager || '', problem: rv.problem || '', fix: rv.fix || '', attempt: rv.attempt || 1, at: r.finished_at });
+  }
   for (const s of r.steps) {
     const a = perAgent.get(s.agent) || { agent: s.agent, name: s.name, role: s.role, team: s.team, team_name: s.team_name, runs: 0, ms: 0 };
     a.runs += 1; a.ms += s.ms || 0; perAgent.set(s.agent, a);
@@ -79,6 +84,7 @@ const stats = {
   unsourced_notes: unsourced,
   reviews: reviewed,
   reviews_passed: passed,
+  recent_reviews: recentReviews.slice(0, 12),
   per_agent: [...perAgent.values()].sort((a, b) => b.runs - a.runs),
   per_team: org.teams.map((t) => perTeam.get(t.id) || { team: t.id, team_name: t.name_ar, runs: 0 }),
 };

@@ -164,6 +164,13 @@ function viewOverview() {
         ${gateCell(st.reviews ? Math.round(((st.reviews_passed || 0) / st.reviews) * 100) + '%' : '—', 'نسبة القبول')}
         ${gateCell(num(st.unsourced_notes || 0), 'بند «مصدر غير متاح»')}
       </div>
+      ${(st.recent_reviews || []).length ? `<div class="reviews">
+        ${st.recent_reviews.slice(0, 6).map((rv) => `<a class="review" href="#/run/${esc(rv.run)}">
+          <span class="rv-m">${esc(rv.manager || 'مدير')}</span>
+          <span class="rv-s">رجّع شغل ${esc(rv.step)} · محاولة ${num(rv.attempt)}</span>
+          <span class="rv-p">${esc(rv.problem)}</span>
+        </a>`).join('')}
+      </div>` : ''}
     </section>
 
     ${toolsTeam ? `<section class="section">

@@ -328,3 +328,14 @@ a.chip:hover{color:var(--txt); border-color:var(--line-3)}
   .btn, .chip{min-height:40px; display:inline-flex; align-items:center}
   .wrap{width:calc(100% - 32px)}
 }
+
+/* ============ آخر إرجاعات المديرين ============ */
+.reviews{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-top:0; border-radius:0 0 var(--r) var(--r); overflow:hidden}
+.review{display:grid; grid-template-columns:76px 1fr; gap:2px 12px; padding:13px 16px; background:var(--panel); transition:.16s var(--ease)}
+.review:hover{background:var(--panel-2)}
+.rv-m{font-size:12px; color:var(--amber-2); font-weight:600}
+.rv-s{font-size:11.5px; color:var(--dim-2)}
+.rv-p{grid-column:1/-1; font-size:12.5px; color:var(--txt-2); line-height:1.6}
+@media (max-width:760px){
+  .review{grid-template-columns:1fr; gap:2px; padding:12px 14px}
+}
