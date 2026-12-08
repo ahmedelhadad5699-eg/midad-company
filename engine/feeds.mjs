@@ -6,7 +6,8 @@ export async function fetchHeadlines(topic = 'الاقتصاد المصري', li
   url.searchParams.set('gl', 'EG');
   url.searchParams.set('ceid', 'EG:ar');
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'midad-company/2.0' } });
+    // مهلة صريحة: من غيرها النداء بيفضل معلّق ويوقف التشغيلة كلها (حصل مرة وخدت التشغيلة لسقف الـ20 دقيقة).
+    const res = await fetch(url, { headers: { 'User-Agent': 'midad-company/2.0' }, signal: AbortSignal.timeout(20000) });
     if (!res.ok) return { topic, items: [], note: `RSS رجّع ${res.status}` };
     const xml = await res.text();
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, limit).map((m) => {
