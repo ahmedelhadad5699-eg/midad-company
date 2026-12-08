@@ -453,9 +453,10 @@ const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
 const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
-// ميزانية زمن للتشغيلة كلها: بوابة المدير ما تسحبش التشغيلة لضعف وقتها. لما الميزانية تخلص،
-// الشغل بيتسلّم مع ملاحظة إن المراجعة اتخطت، والسجل بيقول كده بصراحة.
-const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 330000);
+// سقف زمن للتشغيلة كلها. المراجعة ما بتتخطاش أبداً لأجل الوقت: المدير هو خط الدفاع الوحيد
+// قبل صاحب الشركة. لو السقف خلص، التشغيلة بتوقف وتفشل بصوت عالي عند الخطوة اللي وقفت عندها —
+// تشغيلة فاشلة بتتعاد، وشغل عدّى من غير مراجعة ما بيتصلحش.
+const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 780000);
 const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
 
@@ -544,9 +545,7 @@ async function runStep(step) {
     tokensOut += res.usage.out;
 
     let review;
-    if (overBudget()) {
-      review = { verdict: 'pass', problem: '', fix: '', manager: '', skipped: 'ميزانية التشغيلة خلصت — المراجعة اتخطت' };
-    } else try {
+    try {
       review = await reviewStep(step);
     } catch (err) {
       // مراجعة فشلت (شبكة/مهلة): الشغل بيتسلّم، بس مكتوب إنه عدّى من غير مراجعة.
@@ -561,11 +560,6 @@ async function runStep(step) {
     }
     sendBacks += 1;
     log(`   ↺ ${review.manager} رجّع شغل ${step.name}: ${review.problem}`);
-    if (overBudget()) {
-      step.output_note = `المدير رجّع الشغل، والتشغيلة عدّت ميزانية الوقت فاتسلّم زي ما هو: ${review.problem}`;
-      log(`   ! ميزانية التشغيلة خلصت — ${step.name} بيتسلّم مع ملاحظة المدير`);
-      break;
-    }
     if (attempt > MAX_SEND_BACKS) {
       step.output_note = `عدّى بعد ${MAX_SEND_BACKS} إرجاع من ${review.manager} — المشكلة لسه: ${review.problem}`;
       log(`   ! ${step.name} وصل للحد الأقصى من الإرجاع — بيتسلّم مع ملاحظة المدير`);
@@ -579,10 +573,19 @@ async function runStep(step) {
 }
 
 let stepFailures = 0;
+let budgetStopAt = null;
 for (const wave of waves) {
   if (wave.length > 1) log(`  ⇉ ${wave.length} وكلاء بيشتغلوا مع بعض: ${wave.map((s) => s.name).join('، ')}`);
   await Promise.all(
     wave.map(async (s) => {
+      if (overBudget()) {
+        budgetStopAt = budgetStopAt || s.name;
+        stepFailures += 1;
+        s.failed = true;
+        s.error = 'ميزانية التشغيلة خلصت قبل ما الخطوة تبدأ';
+        log(`   ✗ ${s.name}: ميزانية التشغيلة خلصت — التشغيلة بتوقف`);
+        return;
+      }
       try {
         await runStep(s);
       } catch (err) {
@@ -608,9 +611,13 @@ function fallbackFinal(list) {
 }
 
 log('③ سالم بيجمّع النتيجة النهائية…');
+if (budgetStopAt) {
+  log(`✗ ميزانية التشغيلة خلصت عند «${budgetStopAt}» — مفيش تجميع، والتشغيلة بتفشل بصوت عالي`);
+}
 // provider هنا لازم يكون اسم مزوّد حقيقي؛ قبل كده كان سلسلة نصية فكان بيتحوّل لمزوّد تاني ويوقع التشغيلة.
 let finalRes = null;
 try {
+  if (budgetStopAt) throw new Error('ميزانية التشغيلة خلصت');
   finalRes = await callModel({
     system: FINAL_SYSTEM,
     user: finalPrompt(steps),
@@ -671,6 +678,7 @@ const run = {
   stats: {
     waves: waves.length,
     step_failures: stepFailures,
+    budget_exceeded_at: budgetStopAt,
     send_backs: sendBacks,
     unsourced_notes: steps.reduce((n, s) => n + (s.unsourced || 0), 0),
     send_back_steps: steps.filter((s) => (s.reviews || []).some((r) => r.verdict === 'send_back')).length,
@@ -714,3 +722,9 @@ log(`  ${run.stats.tokens_in + run.stats.tokens_out} توكن · ${run.stats.wor
 log(`  النتيجة: runs/${runId}/final.md`);
 log('▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟');
 console.log(`\n${finalRes.text}\n`);
+
+// السقف اتخطى: التشغيلة بتفشل بصوت عالي، والسجل محفوظ عشان يتقرأ ويتعاد.
+if (budgetStopAt) {
+  console.error(`✗ ميزانية التشغيلة خلصت عند «${budgetStopAt}» — السجل محفوظ في runs/${runId}/`);
+  process.exitCode = 1;
+}
