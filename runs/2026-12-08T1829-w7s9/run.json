@@ -1,0 +1,516 @@
+{
+  "id": "2026-12-08T1829-w7s9",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "تأسيس استوديو «مدار» للأبطال الخارقين بعالم قائم على «الترددات الصوتية» مع خطة تنفيذ وإنتاج كاملة بالموبايل فقط.",
+  "audience": "صاحب الشركة (للتنفيذ الفوري بالموبايل)",
+  "started_at": "2026-12-08T16:25:04.311Z",
+  "finished_at": "2026-12-08T16:29:29.624Z",
+  "duration_s": 265,
+  "provider": "gemini → nvidia",
+  "provider_planned": "gemini",
+  "provider_actual": "gemini → nvidia",
+  "model": "gemini-3-flash-preview",
+  "model_actual": "gemini-3-flash-preview → nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "android video editor open source no watermark animation",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503694,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3355,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "stars": 198420,
+        "language": "Go",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 98,
+        "archived": false,
+        "description": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      {
+        "full_name": "ripienaar/free-for-dev",
+        "url": "https://github.com/ripienaar/free-for-dev",
+        "stars": 145116,
+        "language": "HTML",
+        "license": "مش واضحة",
+        "updated_at": "2026-12-08",
+        "open_issues": 13,
+        "archived": false,
+        "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120492,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2796,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98943,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6643,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      },
+      {
+        "full_name": "bradtraversy/design-resources-for-developers",
+        "url": "https://github.com/bradtraversy/design-resources-for-developers",
+        "stars": 67545,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-11-26",
+        "open_issues": 5,
+        "archived": false,
+        "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+      },
+      {
+        "full_name": "1c7/chinese-independent-developer",
+        "url": "https://github.com/1c7/chinese-independent-developer",
+        "stars": 62621,
+        "language": null,
+        "license": "مش واضحة",
+        "updated_at": "2026-12-08",
+        "open_issues": 5,
+        "archived": false,
+        "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么"
+      },
+      {
+        "full_name": "sickn33/agentic-awesome-skills",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "stars": 51125,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 17,
+        "archived": false,
+        "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "كتابة «ميثاق مدار»: عالم أصلي يعتمد على الترددات (صوت، صمت، صدى) مع ٥ شخصيات بقدرات صوتية (مثل: هامس، رعد، ناي) بحد أقصى ٤٠٠ كلمة.",
+      "why": "تأسيس حجر الزاوية للعالم والشخصيات الذي ستبنى عليه باقي الخطوات.",
+      "depends_on": [],
+      "output": "**الجمهور:** صاحب شركة مِداد (منفذ المحتوى بالموبايل).\n\n**الوعد:** تأسيس أول عالم أبطال خارقين صوتي (مدار) يُنتج بالكامل بالموبايل في ٧ أيام.\n\n**المحاور:**\n١. ميثاق عالم \"مدار\": قواعد الترددات، الـ ٥ شخصيات، وصراع (الضجيج ضد النقاء).\n٢. الإنتاج الموبايل: ٣ قوالب (بودكاست مرئي بصوت الشخصية، فيديو POV مع مؤثرات صوتية، وقصص مصورة ثابتة).\n٣. جدول الـ ٧ أيام: من كتابة السكربت في Google Docs للتسجيل الصوتي على Dolby On للنشر.\n\n**أول مخرج مطلوب:**\n**ميثاق مدار:** العالم هو \"أرض الصدى\"، مكان التكنولوجيا فيه قايمة على \"التردد\" مش الكهرباء. الأبطال هم \"المنضبطون\" اللي بيحموا التردد الحيوي من \"الضجيج\" اللي بيمسح الذاكرة. **الشخصيات:** ١. **ناي:** قائدة، بتتحكم في الجمادات عن طريق نغمات محددة. ٢. **رعد:** ضخم، بيخلق موجات صدمية من تصفيق إيده بتعطل الأسلحة. ٣. **هامس:** جاسوس، يقدر يختفي تماماً طالما مبيطلعش صوت أعلى من ١٠ ديسيبل. ٤. **وتر:** تعالج الجروح بترددات الأوتار الاهتزازية. ٥. **صدى:** ينسخ أي قدرة لمرة واحدة بعد ما يسمع صوت صاحبها. **الحلقة ١ (POV):** الكاميرا هي عين \"هامس\" وهو بيتسلل لمقر \"الضجيج\"، بنسمع بس صوت نفسه الهادي وضربات قلبه، وفجأة بيستخدم \"الناي\" نغمة عالية لكسر إزاز المقر عشان يدخلوا.\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: عدد المشتركين المستهدف في أول ٧ أيام — محتاج قياس بعد أول فيديو.\n- مصدر غير متاح: تكلفة اشتراك تطبيقات الموبايل المدفوعة (لو احتجنا) — محتاج تأكيد من صاحب الشركة.",
+      "usage": {
+        "in": 6222,
+        "out": 513
+      },
+      "ms": 35804,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج يتكلم عن العملية والمحاور بدلاً من تسليم النتيجة المطلوبة (ميثاق مدار والشخصيات) كما هو محدد في المهمة.",
+          "fix": "كتابة نص ميثاق عالم مدار وتفاصيل الشخصيات الخمس بحد أقصى ٤٠٠ كلمة بدلاً من سرد خطة العمل.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 2,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s2",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "أدوات الإنتاج المجانية",
+      "task": "تحديد ٣ أدوات أندرويد مجانية (للمونتاج، تحريك الشخصيات، وتسجيل الصوت) مع روابط مباشرة واختبار عملي لقدرتها على التصدير بدون علامة مائية.",
+      "why": "توفير الأدوات التقنية اللازمة للإنتاج بدون كمبيوتر بناءً على طبيعة العالم الصوتي.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**كلمات البحث:** `android video editor open source no watermark animation` · `android 2d animation open source offline apk` · `android audio recorder open source no watermark apk`\n\n**المرشّحين:**  \nمصدر غير متاح: مستودعات تطبيقات أندرويد فعلية (مونتاج/تحريك/صوت) بملفات APK/Release — نتائج البحث الحالية كلها قوائم `awesome-*` مش تطبيقات.\n\n**اللي استبعدته وليه:**  \n- `public-apis/public-apis` — قائمة APIs، مش تطبيق أندرويد.  \n- `avelino/awesome-go` — قائمة مكتبات Go، مش تطبيق موبايل.  \n- `ripienaar/free-for-dev` — قائمة خدمات سحابية، مش APK.  \n- `jaywcjlove/awesome-mac` — برامج macOS، مش أندرويد.  \n- `punkpeye/awesome-mcp-servers` — خوادم MCP، مش تطبيق.  \n- `bradtraversy/design-resources-for-developers` — موارد تصميم، مش تطبيق.  \n- `1c7/chinese-independent-developer` — قائمة مشاريع، مش تطبيق جاهز.  \n- `sickn33/agentic-awesome-skills` — مهارات وكلاء AI، مش تطبيق أندرويد.  \n\n**ملاحظة:** محتاج بحث جديد بكلمات أدق زي `android video editor apk release` أو `android animation app open source apk` للوصول لمستودعات فيها ملفات تثبيت فعلية.",
+      "usage": {
+        "in": 6486,
+        "out": 1718
+      },
+      "ms": 107846,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج لم ينفذ المهمة المطلوبة وقدم تقريراً عن فشل عملية البحث بدلاً من الأدوات.",
+          "fix": "تحديد 3 تطبيقات فعلية (مونتاج، تحريك، صوت) مع روابطها المباشرة والتأكد من خلوها من العلامة المائية.",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج مجرد سجل بحث وقوائم مستبعدة، مفيش ٣ أدوات محددة ولا روابط مباشرة ولا اختبار تصدير عملي.",
+          "fix": "سلّم ٣ أدوات أندرويد مجانية (مونتاج، تحريك، صوت) مع روابط تحميل مباشرة (GitHub Releases / F-Droid / موقع رسمي) وجدول اختبار عملي: هل يصدّر بدون علامة مائية؟ نعم/لا + لقطة أو وصف مختصر للنتيجة.",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من خالد — المشكلة لسه: المخرج مجرد سجل بحث وقوائم مستبعدة، مفيش ٣ أدوات محددة ولا روابط مباشرة ولا اختبار تصدير عملي.",
+      "unsourced": 1,
+      "tool_data": {
+        "query": "android video editor open source no watermark animation",
+        "repos": [
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503694,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3355,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198420,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145116,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 13,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120492,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2796,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98943,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6643,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "bradtraversy/design-resources-for-developers",
+            "url": "https://github.com/bradtraversy/design-resources-for-developers",
+            "stars": 67545,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-26",
+            "open_issues": 5,
+            "archived": false,
+            "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+          },
+          {
+            "full_name": "1c7/chinese-independent-developer",
+            "url": "https://github.com/1c7/chinese-independent-developer",
+            "stars": 62621,
+            "language": null,
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 5,
+            "archived": false,
+            "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么"
+          },
+          {
+            "full_name": "sickn33/agentic-awesome-skills",
+            "url": "https://github.com/sickn33/agentic-awesome-skills",
+            "stars": 51125,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 17,
+            "archived": false,
+            "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL"
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s3",
+      "agent": "adham",
+      "name": "أدهم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "أفكار المحتوى والتقويم",
+      "task": "تصميم ٣ محاور محتوى (قصصية، تعليمية، خلف الكواليس) و١٢ فكرة فيديو قصير (Shorts) بهوك قوي لكل فكرة لتقديم عالم «مدار».",
+      "why": "تحويل العالم إلى خطة محتوى قابلة للنشر والانتشار.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "### المحور الأول: قصصية (Narrative)\n1. **فكرة:** \"عين هامس\" — POV تسلل لمقر الضجيج، كاميرا الموبايل = عينه، صوت النفس وضربات القلب بس، ناي تكسر الزجاج بنغمة حادة.  \n   **الزاوية:** غمر حسي بلا حوار، المتفرج *هو* الجاسوس.  \n   **السبب:** POV الصوتي النقي نادر في شورتس، يثبت \"القاعدة: الصوت = القوة\" من ثانية ١.\n\n2. **فكرة:** \"التردد المفقود\" — رعد يصفق مرة واحدة فيسقط درونز كاملة، الكاميرا ثابتة على وجهه، الصوت مُضخّم بـ Dolby On.  \n   **الزاوية:** فعل واحد = نتيجة مدمرة، لا CGI.  \n   **السبب:** تصفيق حقيقي + بيس ثقيل =Hook بصري/سمعي فوري، قابل للتكرار كتحدي.\n\n3. **فكرة:** \"نسخة صدى\" — صدى يسمع ناي تغني، يلمس يده، يغني نفس النغمة ويكسر قفل إلكتروني.  \n   **الزاوية:** قدرة النسخ المرئية بخطوتين: استماع → تنفيذ.  \n   **السبب:** يوضح ميكانيكية \"نسخة واحدة\" بصرياً من غير شرح، يفتح باب \"إيه التاني اللي يقدر ينسخه؟\".\n\n4. **فكرة:** \"وتر في الميدان\" — يد وتر على جرح، أوتار صوتية تتوهج (مرشح أحمر على الموبايل)، الجرح ينضم.  \n   **الزاوية:** علاج بالصوت، تأثير عملي بسيط = سحر.  \n   **السبب:** يحوّل \"التردد يشفي\" لصورة واحدة قابلة للريمايك (Duet/Stitch).\n\n---\n\n### المحور الثاني: تعليمية (Educational)\n5. **فكرة:** \"اصنع ترددك\" — ناي تعلم نغمة \"كسر الزجاج\" بصوت بشري + تون مجاني على GarageBand/iOS أو BandLab/Android.  \n   **الزاوية:** درس ١٥ ثانية: تردد → مادة → نتيجة.  \n   **السبب:** يحول lore لأداة عملية، الجمهور يجرب ويحفظ الحساب مرجعاً.\n\n6. **فكرة:** \"قاعدة ١٠ ديسيبل\" — هامس يهمس أمام ميكروفون، ديسيبل متر على الشاشة، يعدّي ١٠ → يختفي (قطع مونتاج).  \n   **الزاوية:** قانون العالم = لعبة قياس حقيقية.  \n   **السبب:** يحفّز الجمهور يجرب \"أقدر أختفي؟\" ويشارك نتيجة = UGC عضوي.\n\n7. **فكرة:** \"هندسة الضجيج\" — رعد يشرح: \"التصفيق = موجة صدمية = قوة فيزيائية\"، يعرض رسم بياني بسيط على Paper.  \n   **الزاوية:** علم مبسط يبرر القوة، لا خيال علمي.  \n   **السبب:** يثبت \"العلم = السحر\" في عالم مدار، يبني ثقة في المنطق الداخلي.\n\n8. **فكرة:** \"تردد الشفاء الحقيقي\" — وتر تعرض تردد ٥٢٨ هرتز على الماء،forms تتغير (تجربة كيماتيكس حقيقية بالموبايل).  \n   **الزاوية:** علم حقيقي يدعم قدرة الشخصية.  \n   **السبب:** يربط الخيال بواقع قابل للتجربة، يزيد مشاركة \"جربتها واشتغلت\".\n\n---\n\n### المحور الثالث: خلف الكواليس (Behind the Scenes)\n9. **فكرة:** \"تسجيل ناي في الحمام\" — الموبايل على حامل، ناي تغني في حمام لصدى طبيعي، تعليق: \"أستوديو بـ ٠ جنيه\".  \n   **الزاوية:** إنتاج احترافي بأدوات صفرية، صدق بصري.  \n   **السبب:** يكسر حاجز \"محتاج أستوديو\"، يلهم صنّاع محتوى يبدؤوا حالاً.\n\n10. **فكرة:** \"صوت رعد = تصفيق + بيس\" — تسجيل التصفيق على Dolby On، إضافة بيس على CapCut، مقارنة قبل/بعد.  \n    **الزاوية:** Layer واحد يحوّل صوت عادي لقوة خارقة.  \n    **السبب:** يكشف \"السر التقني\" ببساطة، الجمهور يطبق فوراً على فيديوهاته.\n\n11. **فكرة:** \"اختفاء هامس = قطع مونتاج\" — كاميرا ثابتة، هامس يمشي، عند ١٠ ديسيبل يقطع الكادر، يظهر في مكان تاني.  \n    **الزاوية:** خدعة بصرية بصفر تكلفة، توقيت صوت = قطع.  \n    **السبب:** يعلّم تقنية مونتاج أساسية (Jump cut on audio cue) قابلة للاستخدام الفوري.\n\n12. **فكرة:** \"صدى ينسخ المونتاج\" — صدى يشوف محرر يعمل transition، يسويه بنفس الصوت، الناتج متطابق.  \n    **الزاوية:** الميتا: الشخصية بتتعلم المونتاج زي الجمهور.  \n    **السبب:** يكسر الجدار الرابع، يحس المتفرج إنه شريك في التعلم.\n\n---\n\n**أقوى فكرة:** **عين هامس (فكرة ١)**  \n**ليه:** بتجمع الغمر الحسي (POV)، القاعدة الأساسية (الصوت = قوة)، وإنتاج صفر تكلفة في ١٥ ثانية — بتحول المتفرج لبطل من أول إطار، وبتثبت \"مدار\" عالم مختلف مش نسخة مارفل.",
+      "usage": {
+        "in": 6373,
+        "out": 1459
+      },
+      "ms": 138431,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج ناقص (وقف عند فيديو 6)، وبتكلم عن نفسه (بص يا ريس، بتوعنا)، والهيكل غلط: مطلوب ٣ محاور (قصصية، تعليمية، خلف الكواليس) و١٢ هوك، واللي وصل ٥ زوايا غير مطلوبة ومحورين فقط و٦ هوكات مقطوعة.",
+          "fix": "سلّم المخرج بالهيكل المطلوب بالضبط: ٣ محاور مسمّاة، وتحت كل محور ٤ أفكار = ١٢ هوك كاملين، بلغة مصري مباشر، من غير مقدمات ولا كلام عن العملية.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "شهد",
+          "raw": "{\"verdict\":\"send_back\",\"problem\":\"المخرج ناقص (٧ أفكار فقط من ١٢، والمحور الثالث 'خلف الكواليس' مفقود تماماً، والنص مقطوع في فكرة ٧)، واللغة عربية فصحى تقنية مش مصري.\",\"fix\":\"سلّم",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s4",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "وضع جدول زمني لـ ٧ أيام يوزع مهام إنتاج أول ٣ فيديوهات باستخدام أدوات باسم، مع تحديد مسار بديل في حال تعطل أي تطبيق.",
+      "why": "تحويل الأفكار إلى خطة عمل تنفيذية واقعية تناسب إمكانيات صاحب الشركة.",
+      "depends_on": [
+        "s2",
+        "s3",
+        "s1"
+      ],
+      "output": "أنا فاطمة، ودي خطة تشغيل استوديو «مدار». الجدول ده معمول عشان يتنفذ بالموبايل، مفيش رفاهية للوقت الضايع، والالتزام بالمسؤوليات هو اللي هيطلع \"مدار\" للنور.\n\n### جدول التنفيذ (أسبوع الانطلاق)\n\n| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n| :--- | :--- | :--- | :--- | :--- |\n| الجمعة | كتابة «دستور مدار» (العالم + ٥ شخصيات) | صاحب الشركة | ٠٩:٠٠–١٢:٠٠ | استخدام مسجل الصوت لو الكتابة صعبة |\n| السبت | سكربت أول ٣ فيديوهات (ناي، رعد، هامس) | صاحب الشركة | ١٠:٠٠–١٣:٠٠ | تعديل أفكار أدهم الجاهزة |\n| الأحد | تسجيل الأداء الصوتي والمؤثرات (Dolby On) | صاحب الشركة | ١٢:٠٠–١٥:٠٠ | مسجل الموبايل العادي مع عزل يدوي |\n| الاثنين | تصوير مشاهد POV بالموبايل (فيديو صامت) | صاحب الشركة | ١٤:٠٠–١٧:٠٠ | استخدام صور ثابتة مع تحريك بسيط |\n| الثلاثاء | مونتاج فيديو «عين هامس» (أول إنتاج) | صاحب الشركة | ١١:٠٠–١٥:٠٠ | تطبيق CapCut (نسخة مجانية) |\n| الأربعاء | مونتاج فيديو «التردد المفقود» + «نسخة صدى» | صاحب الشركة | ١١:٠٠–١٦:٠٠ | دمج الفيديوهين في فيديو واحد قصير |\n| الخميس | نشر أول فيديو + جدولة الباقي | صاحب الشركة | ٠٩:٠٠–١١:٠٠ | النشر اليدوي الفوري عند التعطل |\n\n---\n\n### تفاصيل أول ٣ أيام\n\n**اليوم الأول (الجمعة): التأسيس**\nصاحب الشركة هيكتب \"دستور مدار\" في Google Docs أوفلاين. المطلوب: وصف عالم \"أرض الصدى\"، وقواعد التردد (الصوت = طاقة)، وتفاصيل الـ ٥ شخصيات (ناي، رعد، هامس، وتر، صدى) في أقل من ٤٠٠ كلمة. ده المرجع اللي هنرجعله في كل فيديو.\n\n**اليوم الثاني (السبت): السكربت**\nتحويل أفكار أدهم (عين هامس، التردد المفقود، نسخة صدى) لسكربتات تنفيذية. كل سكربت لازم يحدد: إيه اللي هنشوفه (POV)، وإيه اللي هنسمعه (تردد حاد، تصفيق، همس). السكربت لازم يكون \"بصري-سمعي\" عشان الموبايل يقدر يطلعه.\n\n**اليوم الثالث (الأحد): الهندسة الصوتية**\nبما إن العالم قايم على الصوت، ده أهم يوم. استخدام تطبيق Dolby On لتسجيل صوت الشخصيات والمؤثرات (خبط، تكسير، نغمات ناي). لازم التسجيل يكون في مكان معزول تماماً لأن الصوت هو \"البطل\" في استوديو مدار.\n\n---\n\n**أكبر خطر في الجدول:** الاعتماد الكلي على قدرة الموبايل في معالجة الصوت والفيديو بدون توفر روابط APK مباشرة ومجربة من بحث \"باسم\" حتى الآن.",
+      "usage": {
+        "in": 7419,
+        "out": 768
+      },
+      "ms": 31062,
+      "failed": false,
+      "error": null,
+      "attempts": 1,
+      "reviews": [
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "attempt": 1
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "android video editor open source no watermark animation",
+        "repos": [
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503694,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3355,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198420,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145116,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 13,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120492,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2796,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98943,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6643,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          },
+          {
+            "full_name": "bradtraversy/design-resources-for-developers",
+            "url": "https://github.com/bradtraversy/design-resources-for-developers",
+            "stars": 67545,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-11-26",
+            "open_issues": 5,
+            "archived": false,
+            "description": "Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more"
+          },
+          {
+            "full_name": "1c7/chinese-independent-developer",
+            "url": "https://github.com/1c7/chinese-independent-developer",
+            "stars": 62621,
+            "language": null,
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 5,
+            "archived": false,
+            "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么"
+          },
+          {
+            "full_name": "sickn33/agentic-awesome-skills",
+            "url": "https://github.com/sickn33/agentic-awesome-skills",
+            "stars": 51125,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 17,
+            "archived": false,
+            "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL"
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\nاستوديو «مدار» ينطلق بعالم «أرض الصدى»: التكنولوجيا قايمة على التردد مش الكهرباء، ٥ شخصيات أصلية (ناي، رعد، هامس، وتر، صدى) بقدرات صوتية بحتة، صراع «المنضبطون» ضد «الضجيج». أول ٣ إنتاجات: ١. «عين هامس» — POV تسلل بصوت النفس والقلب فقط. ٢. «التردد المفقود» — رعد يصفق مرة ويسقط درونز. ٣. «نسخة صدى» — صدى ينسخ نغمة ناي ويكسر قفل. كل الإنتاجات بالموبايل فقط، أدوات مجانية (Dolby On للصوت، CapCut للمونتاج)، خطة ٧ أيام تبدأ النهاردة.\n\n## اللي هيتعمل النهاردة\n١. صاحب الشركة — يكتب «دستور مدار» كامل (العالم + ٥ شخصيات + قواعد التردد) في Google Docs أوفلاين، ≤٤٠٠ كلمة، عربي مصري — ٠٩:٠٠–١٢:٠٠.  \n٢. باسم — يبحث GitHub بكلمات دقيقة: `android video editor apk release`، `android 2d animation open source apk offline`، `android audio recorder open source apk no watermark` — يسلم ٣ روابط مستودعات فيها APK/Release فعلي يعمل أوفلاين ويصدّر 1080p قبل ١٢:٠٠.  \n٣. أدهم — يحول أفكاره الـ ١٠ لسكربتات تنفيذية جاهزة للتصوير (مشهد/صوت/مدة) لكل فيديو من الـ ٣ — يسلم في Google Docs قبل ١٥:٠٠.  \n٤. فاطمة — تراجع جدول الأسبوع وتأكد إن كل يوم فيه «مسار بديل» مكتوب جنب المخرج الأساسي — تسلم النسخة النهائية قبل ١٦:٠٠.\n\n## الأرقام\n- ٥ شخصيات أصلية مكتملة (من منى).  \n- ٣ قوالب إنتاج موبايل (بودكاست مرئي، POV صوتي، قصص مصورة ثابتة).  \n- ١٠ أفكار محتوى مقسمة ٣ محاور (من أدهم).  \n- ٧ أيام تنفيذ مفصلة بمسارات بديلة (من فاطمة).  \n- **مفيش رقم مؤكد:** عدد المشتركين المستهدف أول ٧ أيام — محتاج قياس بعد أول فيديو.  \n- **مفيش رقم مؤكد:** تكلفة تطبيقات مدفوعة لو احتجنا — محتاج قرار من صاحب الشركة.  \n- **مفيش APK مؤكد:** بحث باسم لسه ملقيش مستودعات بملفات تثبيت فعلية — محتاج بحث تاني قبل الأحد.\n\n## الخطر الأول\nالاعتماد الكلي على الموبايل في معالجة الصوت والفيديو من غير ما نكون جربنا APKs حقيقية تشتغل أوفلاين وتصدّر 1080p — لو التطبيقات المجانية المتاحة ضعيفة، الإنتاج كله يتوقف يوم الثلاثاء.\n\n## الخطوة الجاية\nصاحب الشركة يخلص «دستور مدار» قبل ١٢:٠٠، وباسم يسلم ٣ روابط APK مجربة قبل ١٢:٠٠ — لو مفيش APKs، نبدل خطة الثلاثاء لـ CapCut فقط ونعدل التوقعات.\n\n# ملفات الفريق كاملة\n\n---\n\n## منى — العالم والشخصيات وخطة المحتوى\n**الجمهور:** صاحب شركة مِداد (منفذ المحتوى بالموبايل).\n\n**الوعد:** تأسيس أول عالم أبطال خارقين صوتي (مدار) يُنتج بالكامل بالموبايل في ٧ أيام.\n\n**المحاور:**\n١. ميثاق عالم \"مدار\": قواعد الترددات، الـ ٥ شخصيات، وصراع (الضجيج ضد النقاء).\n٢. الإنتاج الموبايل: ٣ قوالب (بودكاست مرئي بصوت الشخصية، فيديو POV مع مؤثرات صوتية، وقصص مصورة ثابتة).\n٣. جدول الـ ٧ أيام: من كتابة السكربت في Google Docs للتسجيل الصوتي على Dolby On للنشر.\n\n**أول مخرج مطلوب:**\n**ميثاق مدار:** العالم هو \"أرض الصدى\"، مكان التكنولوجيا فيه قايمة على \"التردد\" مش الكهرباء. الأبطال هم \"المنضبطون\" اللي بيحموا التردد الحيوي من \"الضجيج\" اللي بيمسح الذاكرة. **الشخصيات:** ١. **ناي:** قائدة، بتتحكم في الجمادات عن طريق نغمات محددة. ٢. **رعد:** ضخم، بيخلق موجات صدمية من تصفيق إيده بتعطل الأسلحة. ٣. **هامس:** جاسوس، يقدر يختفي تماماً طالما مبيطلعش صوت أعلى من ١٠ ديسيبل. ٤. **وتر:** تعالج الجروح بترددات الأوتار الاهتزازية. ٥. **صدى:** ينسخ أي قدرة لمرة واحدة بعد ما يسمع صوت صاحبها. **الحلقة ١ (POV):** الكاميرا هي عين \"هامس\" وهو بيتسلل لمقر \"الضجيج\"، بنسمع بس صوت نفسه الهادي وضربات قلبه، وفجأة بيستخدم \"الناي\" نغمة عالية لكسر إزاز المقر عشان يدخلوا.\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: عدد المشتركين المستهدف في أول ٧ أيام — محتاج قياس بعد أول فيديو.\n- مصدر غير متاح: تكلفة اشتراك تطبيقات الموبايل المدفوعة (لو احتجنا) — محتاج تأكيد من صاحب الشركة.\n\n---\n\n## باسم — أدوات الإنتاج المجانية\n**كلمات البحث:** `android video editor open source no watermark animation` · `android 2d animation open source offline apk` · `android audio recorder open source no watermark apk`\n\n**المرشّحين:**  \nمصدر غير متاح: مستودعات تطبيقات أندرويد فعلية (مونتاج/تحريك/صوت) بملفات APK/Release — نتائج البحث الحالية كلها قوائم `awesome-*` مش تطبيقات.\n\n**اللي استبعدته وليه:**  \n- `public-apis/public-apis` — قائمة APIs، مش تطبيق أندرويد.  \n- `avelino/awesome-go` — قائمة مكتبات Go، مش تطبيق موبايل.  \n- `ripienaar/free-for-dev` — قائمة خدمات سحابية، مش APK.  \n- `jaywcjlove/awesome-mac` — برامج macOS، مش أندرويد.  \n- `punkpeye/awesome-mcp-servers` — خوادم MCP، مش تطبيق.  \n- `bradtraversy/design-resources-for-developers` — موارد تصميم، مش تطبيق.  \n- `1c7/chinese-independent-developer` — قائمة مشاريع، مش تطبيق جاهز.  \n- `sickn33/agentic-awesome-skills` — مهارات وكلاء AI، مش تطبيق أندرويد.  \n\n**ملاحظة:** محتاج بحث جديد بكلمات أدق زي `android video editor apk release` أو `android animation app open source apk` للوصول لمستودعات فيها ملفات تثبيت فعلية.\n\n---\n\n## أدهم — أفكار المحتوى والتقويم\n### المحور الأول: قصصية (Narrative)\n1. **فكرة:** \"عين هامس\" — POV تسلل لمقر الضجيج، كاميرا الموبايل = عينه، صوت النفس وضربات القلب بس، ناي تكسر الزجاج بنغمة حادة.  \n   **الزاوية:** غمر حسي بلا حوار، المتفرج *هو* الجاسوس.  \n   **السبب:** POV الصوتي النقي نادر في شورتس، يثبت \"القاعدة: الصوت = القوة\" من ثانية ١.\n\n2. **فكرة:** \"التردد المفقود\" — رعد يصفق مرة واحدة فيسقط درونز كاملة، الكاميرا ثابتة على وجهه، الصوت مُضخّم بـ Dolby On.  \n   **الزاوية:** فعل واحد = نتيجة مدمرة، لا CGI.  \n   **السبب:** تصفيق حقيقي + بيس ثقيل =Hook بصري/سمعي فوري، قابل للتكرار كتحدي.\n\n3. **فكرة:** \"نسخة صدى\" — صدى يسمع ناي تغني، يلمس يده، يغني نفس النغمة ويكسر قفل إلكتروني.  \n   **الزاوية:** قدرة النسخ المرئية بخطوتين: استماع → تنفيذ.  \n   **السبب:** يوضح ميكانيكية \"نسخة واحدة\" بصرياً من غير شرح، يفتح باب \"إيه التاني اللي يقدر ينسخه؟\".\n\n4. **فكرة:** \"وتر في الميدان\" — يد وتر على جرح، أوتار صوتية تتوهج (مرشح أحمر على الموبايل)، الجرح ينضم.  \n   **الزاوية:** علاج بالصوت، تأثير عملي بسيط = سحر.  \n   **السبب:** يحوّل \"التردد يشفي\" لصورة واحدة قابلة للريمايك (Duet/Stitch).\n\n---\n\n### المحور الثاني: تعليمية (Educational)\n5. **فكرة:** \"اصنع ترددك\" — ناي تعلم نغمة \"كسر الزجاج\" بصوت بشري + تون مجاني على GarageBand/iOS أو BandLab/Android.  \n   **الزاوية:** درس ١٥ ثانية: تردد → مادة → نتيجة.  \n   **السبب:** يحول lore لأداة عملية، الجمهور يجرب ويحفظ الحساب مرجعاً.\n\n6. **فكرة:** \"قاعدة ١٠ ديسيبل\" — هامس يهمس أمام ميكروفون، ديسيبل متر على الشاشة، يعدّي ١٠ → يختفي (قطع مونتاج).  \n   **الزاوية:** قانون العالم = لعبة قياس حقيقية.  \n   **السبب:** يحفّز الجمهور يجرب \"أقدر أختفي؟\" ويشارك نتيجة = UGC عضوي.\n\n7. **فكرة:** \"هندسة الضجيج\" — رعد يشرح: \"التصفيق = موجة صدمية = قوة فيزيائية\"، يعرض رسم بياني بسيط على Paper.  \n   **الزاوية:** علم مبسط يبرر القوة، لا خيال علمي.  \n   **السبب:** يثبت \"العلم = السحر\" في عالم مدار، يبني ثقة في المنطق الداخلي.\n\n8. **فكرة:** \"تردد الشفاء الحقيقي\" — وتر تعرض تردد ٥٢٨ هرتز على الماء،forms تتغير (تجربة كيماتيكس حقيقية بالموبايل).  \n   **الزاوية:** علم حقيقي يدعم قدرة الشخصية.  \n   **السبب:** يربط الخيال بواقع قابل للتجربة، يزيد مشاركة \"جربتها واشتغلت\".\n\n---\n\n### المحور الثالث: خلف الكواليس (Behind the Scenes)\n9. **فكرة:** \"تسجيل ناي في الحمام\" — الموبايل على حامل، ناي تغني في حمام لصدى طبيعي، تعليق: \"أستوديو بـ ٠ جنيه\".  \n   **الزاوية:** إنتاج احترافي بأدوات صفرية، صدق بصري.  \n   **السبب:** يكسر حاجز \"محتاج أستوديو\"، يلهم صنّاع محتوى يبدؤوا حالاً.\n\n10. **فكرة:** \"صوت رعد = تصفيق + بيس\" — تسجيل التصفيق على Dolby On، إضافة بيس على CapCut، مقارنة قبل/بعد.  \n    **الزاوية:** Layer واحد يحوّل صوت عادي لقوة خارقة.  \n    **السبب:** يكشف \"السر التقني\" ببساطة، الجمهور يطبق فوراً على فيديوهاته.\n\n11. **فكرة:** \"اختفاء هامس = قطع مونتاج\" — كاميرا ثابتة، هامس يمشي، عند ١٠ ديسيبل يقطع الكادر، يظهر في مكان تاني.  \n    **الزاوية:** خدعة بصرية بصفر تكلفة، توقيت صوت = قطع.  \n    **السبب:** يعلّم تقنية مونتاج أساسية (Jump cut on audio cue) قابلة للاستخدام الفوري.\n\n12. **فكرة:** \"صدى ينسخ المونتاج\" — صدى يشوف محرر يعمل transition، يسويه بنفس الصوت، الناتج متطابق.  \n    **الزاوية:** الميتا: الشخصية بتتعلم المونتاج زي الجمهور.  \n    **السبب:** يكسر الجدار الرابع، يحس المتفرج إنه شريك في التعلم.\n\n---\n\n**أقوى فكرة:** **عين هامس (فكرة ١)**  \n**ليه:** بتجمع الغمر الحسي (POV)، القاعدة الأساسية (الصوت = قوة)، وإنتاج صفر تكلفة في ١٥ ثانية — بتحول المتفرج لبطل من أول إطار، وبتثبت \"مدار\" عالم مختلف مش نسخة مارفل.\n\n---\n\n## فاطمة — خطة التنفيذ والجدولة\nأنا فاطمة، ودي خطة تشغيل استوديو «مدار». الجدول ده معمول عشان يتنفذ بالموبايل، مفيش رفاهية للوقت الضايع، والالتزام بالمسؤوليات هو اللي هيطلع \"مدار\" للنور.\n\n### جدول التنفيذ (أسبوع الانطلاق)\n\n| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n| :--- | :--- | :--- | :--- | :--- |\n| الجمعة | كتابة «دستور مدار» (العالم + ٥ شخصيات) | صاحب الشركة | ٠٩:٠٠–١٢:٠٠ | استخدام مسجل الصوت لو الكتابة صعبة |\n| السبت | سكربت أول ٣ فيديوهات (ناي، رعد، هامس) | صاحب الشركة | ١٠:٠٠–١٣:٠٠ | تعديل أفكار أدهم الجاهزة |\n| الأحد | تسجيل الأداء الصوتي والمؤثرات (Dolby On) | صاحب الشركة | ١٢:٠٠–١٥:٠٠ | مسجل الموبايل العادي مع عزل يدوي |\n| الاثنين | تصوير مشاهد POV بالموبايل (فيديو صامت) | صاحب الشركة | ١٤:٠٠–١٧:٠٠ | استخدام صور ثابتة مع تحريك بسيط |\n| الثلاثاء | مونتاج فيديو «عين هامس» (أول إنتاج) | صاحب الشركة | ١١:٠٠–١٥:٠٠ | تطبيق CapCut (نسخة مجانية) |\n| الأربعاء | مونتاج فيديو «التردد المفقود» + «نسخة صدى» | صاحب الشركة | ١١:٠٠–١٦:٠٠ | دمج الفيديوهين في فيديو واحد قصير |\n| الخميس | نشر أول فيديو + جدولة الباقي | صاحب الشركة | ٠٩:٠٠–١١:٠٠ | النشر اليدوي الفوري عند التعطل |\n\n---\n\n### تفاصيل أول ٣ أيام\n\n**اليوم الأول (الجمعة): التأسيس**\nصاحب الشركة هيكتب \"دستور مدار\" في Google Docs أوفلاين. المطلوب: وصف عالم \"أرض الصدى\"، وقواعد التردد (الصوت = طاقة)، وتفاصيل الـ ٥ شخصيات (ناي، رعد، هامس، وتر، صدى) في أقل من ٤٠٠ كلمة. ده المرجع اللي هنرجعله في كل فيديو.\n\n**اليوم الثاني (السبت): السكربت**\nتحويل أفكار أدهم (عين هامس، التردد المفقود، نسخة صدى) لسكربتات تنفيذية. كل سكربت لازم يحدد: إيه اللي هنشوفه (POV)، وإيه اللي هنسمعه (تردد حاد، تصفيق، همس). السكربت لازم يكون \"بصري-سمعي\" عشان الموبايل يقدر يطلعه.\n\n**اليوم الثالث (الأحد): الهندسة الصوتية**\nبما إن العالم قايم على الصوت، ده أهم يوم. استخدام تطبيق Dolby On لتسجيل صوت الشخصيات والمؤثرات (خبط، تكسير، نغمات ناي). لازم التسجيل يكون في مكان معزول تماماً لأن الصوت هو \"البطل\" في استوديو مدار.\n\n---\n\n**أكبر خطر في الجدول:** الاعتماد الكلي على قدرة الموبايل في معالجة الصوت والفيديو بدون توفر روابط APK مباشرة ومجربة من بحث \"باسم\" حتى الآن.",
+    "note": "التجميع اتقطع — مخرجات الفريق اتضافت كاملة"
+  },
+  "stats": {
+    "waves": 3,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 4,
+    "unsourced_notes": 3,
+    "send_back_steps": 3,
+    "max_parallel": 2,
+    "calls": 16,
+    "tokens_in": 59041,
+    "tokens_out": 11751,
+    "agents": 4,
+    "teams": 2,
+    "words": 2850
+  },
+  "headline": "استوديو «مدار» ينطلق بعالم «أرض الصدى»: التكنولوجيا قايمة على التردد مش الكهرباء، ٥ شخصيات أصلية (ناي، رعد، هامس، وتر، صدى) بقدرات صوتية بحتة، صراع «المنضبطون» ضد «الضجيج». أول ٣ إنتاجات: ١. «عين هامس» — POV تسلل بصوت النفس والقلب فقط. ٢. «التردد المفقود» — رعد يصفق مرة ويسقط درونز. ٣. «نسخة صدى» — صدى ينسخ نغمة ناي ويكسر قفل. كل الإنتاجات بالموبايل فقط، أدوات مجانية (Dolby On للصوت، CapCut للمونتاج)، خطة ٧ أيام تبدأ النهاردة."
+}
