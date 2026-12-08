@@ -317,6 +317,16 @@ async function viewRun(id) {
       </div>
     </section>
 
+    ${(r.steps.some((s) => (s.reviews || []).length)) ? `<section class="section">
+      <div class="section-head"><h2><span class="idx">00</span> بوابة المدير</h2><p>${num(r.stats.send_backs || 0)} إرجاع قبل التسليم. كل مخرج عدّى على مدير فريقه.</p></div>
+      <div class="gate-sum">
+        ${gateCell(num(r.stats.send_backs || 0), 'إرجاع')}
+        ${gateCell(num(r.steps.reduce((n, s) => n + (s.reviews || []).filter((v) => v.verdict === 'pass').length, 0)), 'قبول')}
+        ${gateCell(num(new Set(r.steps.flatMap((s) => (s.reviews || []).map((v) => v.manager).filter(Boolean))).size), 'مدير شارك')}
+        ${gateCell(num(r.stats.unsourced_notes || 0), 'مصدر غير متاح')}
+      </div>
+    </section>` : ''}
+
     <section class="section">
       <div class="section-head"><h2><span class="idx">01</span> مسار الشغل</h2><button class="btn sm" id="play">شغّل المسار</button></div>
       <div class="track" id="track">

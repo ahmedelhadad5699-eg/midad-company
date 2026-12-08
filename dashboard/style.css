@@ -339,3 +339,29 @@ a.chip:hover{color:var(--txt); border-color:var(--line-3)}
 @media (max-width:760px){
   .review{grid-template-columns:1fr; gap:2px; padding:12px 14px}
 }
+
+/* ============ ضبط الطباعة والمسافات ============ */
+:root{--lh-body:1.85; --lh-tight:1.45}
+body{line-height:var(--lh-body)}
+h1{line-height:var(--lh-tight); letter-spacing:-.02em}
+h2{letter-spacing:-.015em}
+.md{line-height:var(--lh-body); font-size:15px}
+.md p, .md li{max-width:68ch}
+.md h2, .md h3{margin-top:1.5em; margin-bottom:.5em}
+.md h2:first-child, .md h3:first-child{margin-top:0}
+.md table{font-size:13px}
+.directive{line-height:1.9}
+.run-head h1{font-size:clamp(22px,3.4vw,32px)}
+.section-head h2{font-size:clamp(17px,2.2vw,21px)}
+.section-head p{max-width:62ch; line-height:1.7}
+@media (max-width:760px){
+  .md{font-size:14.5px}
+  .md p, .md li{max-width:100%}
+  .run-head h1{font-size:clamp(21px,6vw,26px); line-height:1.5}
+  .section{padding-top:30px}
+  .section-head{margin-bottom:16px}
+  .step-t .ttl{font-size:13.5px}
+  .task{font-size:12px; line-height:1.6}
+  .gate-t{font-size:12px}
+  .directive{font-size:12.5px}
+}
