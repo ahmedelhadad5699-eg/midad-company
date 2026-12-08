@@ -346,7 +346,7 @@ try {
     system: PLAN_SYSTEM,
     user: planPrompt(),
     temperature: 0.3,
-    maxTokens: 2000,
+    maxTokens: 1400,
     timeoutMs: PLAN_TIMEOUT_MS,
     provider: prov.name,
     model: prov.model,
@@ -382,7 +382,7 @@ if (planRaw) {
 
 مهم: استخدم معرّفات الوكلاء من القائمة حرفياً زي ما هي (mona مش منى)، وردك JSON صحيح بس.`,
         temperature: 0.2,
-        maxTokens: 2000,
+        maxTokens: 1400,
         timeoutMs: PLAN_TIMEOUT_MS,
         provider: planRaw.provider || prov.name,
         model: planRaw.model || prov.model,
