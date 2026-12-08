@@ -39,7 +39,7 @@ jobs:
           MODEL: ${{ inputs.model }}
           # المزوّد الأساسي دلوقتي NVIDIA بس، بسقف ٩٠ ثانية للنداء الواحد (المحرك في engine/providers.mjs).
           # Gemini أساسي بمفتاح من حساب مؤهّل (dragondg66666)، وسقف ٥٥ ثانية للنداء، وNVIDIA احتياطي بسقف ٩٠ ثانية
-        run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 5
+        run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 6
       - name: حفظ التشغيلة في المستودع
         run: |
           git config user.name "Midad Company"

@@ -201,8 +201,13 @@ function validatePlan(plan) {
     });
     if (steps.length >= maxSteps) break;
   }
-  // خطة بخطوتين بتسلّم ربع المطلوب (حصلت: ٧٧٩ كلمة من غير شخصيات ولا إنتاجات). أقل حاجة ٣ خطوات.
-  if (steps.length < 3) throw new Error('الخطة فيها أقل من ٣ خطوات — الشركة بتسلّم ناقص');
+  // أرضية الخطة: ٥ خطوات على الأقل، ولازم فيها الدور اللي بيكتب العالم والشخصيات والإنتاجات (منى)
+  // والدور اللي بيقرا الأرقام من المستندات الرسمية (ياسين). خطة من غيرهم بتسلّم ناقص ومرفوضة.
+  if (steps.length < 5) throw new Error('الخطة فيها أقل من ٥ خطوات — الشركة بتسلّم ناقص');
+  const planned = new Set(steps.map((s) => s.agent));
+  if (!planned.has('mona')) throw new Error('الخطة مفيهاش منى (العالم والشخصيات والإنتاجات) — الشركة بتسلّم ناقص');
+  if (!planned.has('yassin')) throw new Error('الخطة مفيهاش ياسين (الأرقام من المستندات الرسمية) — مفيش اقتباسات');
+
   // عالم واحد لكل تشغيلة: أول خطوة هي المرجع، وكل خطوة تانية بتعتمد عليها.
   // قبل كده خطوتين محتوى كانوا بيشتغلوا مع بعض فطلعوا عالمين مختلفين من نفس الأمر.
   const anchor = steps[0];
@@ -766,13 +771,19 @@ const run = {
 // أرضية التشغيلة: لو المخرج فاضي أو قصير بشكل مش قابل للاستخدام، التشغيلة بتتسجّل فاشلة
 // وما بتتسلّمدش — تسليم ٣٤ كلمة أسوأ من مفيش تسليم.
 const producedSteps = steps.filter((s) => (s.output || '').trim().length >= 200);
+// التسليم المقطوع ما بيتسلّمدش: لو آخر حرف مش علامة إتمام، التشغيلة فاشلة.
+const finalTail = String(run.final.output || '').trim();
+const truncatedFinal = finalTail.length > 0 && !'».!:؟)'.includes(finalTail.slice(-1));
 const floorFailed =
   producedSteps.length < 2 ||
   run.stats.words < 300 ||
+  truncatedFinal ||
   (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2);
 if (floorFailed) {
   run.status = 'failed';
-  run.fail_reason = `مخرج أقل من الأرضية: ${producedSteps.length}/${steps.length} خطوة ليها مخرج، ${run.stats.words} كلمة، ${run.stats.step_failures} خطوة فاشلة`;
+  run.fail_reason = truncatedFinal
+    ? `التسليم مقطوع (آخر حرف: «${finalTail.slice(-1)}») — مش بيتسلّمد`
+    : `مخرج أقل من الأرضية: ${producedSteps.length}/${steps.length} خطوة ليها مخرج، ${run.stats.words} كلمة، ${run.stats.step_failures} خطوة فاشلة`;
   run.final = { ...run.final, output: '', note: 'التشغيلة فشلت قبل التسليم — مفيش final.md' };
 }
 
