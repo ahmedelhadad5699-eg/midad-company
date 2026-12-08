@@ -136,12 +136,15 @@ async function nvidia({ system, user, temperature, maxTokens, model, timeoutMs }
   let list = avail && avail.size ? wanted.filter((m) => avail.has(m)) : wanted;
   if (!list.length) list = avail && avail.size ? [...avail].slice(0, 3) : wanted;
 
+  // nemotron بيسرف توكنز استدلال قبل أي مخرج؛ إيقاف التفكير بيخلي الرد يوصل كامل في ~٢٣ ثانية
+  // بدل ما ياخد الميزانية كلها في التفكير ويسيب المخرج مقطوع.
+  const sysFor = (m) => (/nemotron/i.test(m) ? `${system}\ndetailed thinking off` : system);
   const call = async (m, budget) => {
     const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
       signal: timeoutSignal(timeoutMs),
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ model: m, temperature, max_tokens: budget, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+      body: JSON.stringify({ model: m, temperature, max_tokens: budget, messages: [{ role: 'system', content: sysFor(m) }, { role: 'user', content: user }] }),
     });
     return { res, text: await res.text() };
   };
