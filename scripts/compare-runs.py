@@ -40,7 +40,7 @@ def report(path):
         "citations": len(re.findall(r"صفحة\s*\d+|فقرة\s*\d+", every)),
         "unsourced": stats.get("unsourced_notes"),
         "worlds": worlds(every),
-        "characters": len(re.findall(r"\|\s*\*\*[^*]{2,30}\*\*\s*\|", every)),
+        "characters": len(re.findall(r"\|\s*\*\*[^*]{2,40}\*\*[^|]{0,60}\|", every)),
         "productions": len(re.findall(r"إنتاج\s*[١٢٣1-3]\b", every)),
         "has_7_days": bool(re.search(r"(السبت|يوم\s*١|اليوم الأول)", every)),
         "truncated_final": final.rstrip()[-1:] not in "».!:؟)",
