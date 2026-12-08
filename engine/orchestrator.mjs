@@ -402,7 +402,12 @@ if (steps.some((s) => s.team === 'monitor' || s.team === 'research')) {
   official = await fetchOfficial(SOURCES, 6);
   const okCount = official.sources.filter((x) => x.items.length).length;
   log(`  ⇢ رصد رسمي: ${okCount}/${official.sources.length} جهة فتحت`);
-  for (const s of steps) if (s.team === 'monitor' || s.team === 'research') s.official_data = official;
+  // الرصد الرسمي بيوصل لكل خطوة بتكتب أرقام — مش لفريق الرصد بس. الفرق التانية بتاخده مختصر.
+  const trimmed = { sources: official.sources.map((x) => ({ ...x, items: x.items.slice(0, 3) })) };
+  for (const s of steps) {
+    const full = s.team === 'monitor' || s.team === 'research';
+    s.official_data = full ? official : trimmed;
+  }
 }
 
 // فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
