@@ -1,5 +1,56 @@
 [
   {
+    "id": "2026-12-08T1438-b053",
+    "directive": "اكتب سطر واحد قصير: اختبار حفظ التشغيلة المتزامن (ب)",
+    "headline": "- اختبار حفظ التشغيلة المتزامن (ب) محتاج طابع زمني ISO 8601 من مصدر نظامي موثوق",
+    "objective": "اختبار حفظ التشغيلة المتزامن بكتابة سطر واحد موثق بالتوقيت",
+    "date": "2026-12-08T12:38:38.892Z",
+    "duration_s": 291,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "agents": [
+      {
+        "agent": "mona",
+        "name": "منى",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "العالم والشخصيات وخطة المحتوى",
+        "ms": 14790
+      },
+      {
+        "agent": "yassin",
+        "name": "ياسين",
+        "team": "research",
+        "team_name": "بحث",
+        "role": "بحث وأرقام موثقة",
+        "ms": 74295
+      },
+      {
+        "agent": "karim",
+        "name": "كريم",
+        "team": "content",
+        "team_name": "محتوى",
+        "role": "سكريبتات التنفيذ",
+        "ms": 133153
+      }
+    ],
+    "stats": {
+      "waves": 3,
+      "step_failures": 2,
+      "budget_exceeded_at": null,
+      "send_backs": 3,
+      "unsourced_notes": 1,
+      "send_back_steps": 2,
+      "max_parallel": 1,
+      "calls": 14,
+      "tokens_in": 38780,
+      "tokens_out": 7800,
+      "agents": 3,
+      "teams": 2,
+      "words": 192
+    }
+  },
+  {
     "id": "2026-12-08T1419-w8qn",
     "directive": "وصلتوا لايه بالفعل النهارده",
     "headline": "- أربع مهام حاسمة قبل الظهر: بحث جيت هاب ٣ أدوات موبايل (باسم)، سكريبت ريلز ٢+٣ وشورتس Idee ١ (كريم)، ٥ أرقام موثقة بتاريخ ٧-٨ ديسمبر (سيف).",
