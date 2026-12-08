@@ -1,0 +1,558 @@
+{
+  "id": "2026-12-08T1514-y5wk",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقد",
+  "audience": "صاحب الشركة",
+  "started_at": "2026-12-08T13:03:25.224Z",
+  "finished_at": "2026-12-08T13:14:18.367Z",
+  "duration_s": 653,
+  "provider": "nvidia",
+  "provider_planned": "nvidia",
+  "provider_actual": "nvidia",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_actual": "nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": true,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": {
+    "topic": "الاقتصاد المصري",
+    "items": [
+      {
+        "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+        "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "هل يواجه الاقتصاد المصري شبح الركود التضخمي؟ خبراء يوضحون - Masrawy",
+        "date": "Mon, 07 Dec 2026 11:56:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+        "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+        "source": ""
+      },
+      {
+        "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+        "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "الوديعة السعودية لمصر تتحول إلى دين طويل الأجل والقاهرة غير معنية بقرض جديد من صندوق النقد - مونت كارلو الدولية",
+        "date": "Mon, 07 Dec 2026 07:42:11 GMT",
+        "source": ""
+      },
+      {
+        "title": "الاقتصاد المصري يستعد لمرحلة جديدة مع انتهاء برنامج صندوق النقد الدولي - CNN Arabic",
+        "date": "Sun, 06 Dec 2026 21:07:47 GMT",
+        "source": ""
+      },
+      {
+        "title": "خبير اقتصادي: ارتفاع أسعار الطاقة والشحن يضغط على الاقتصاد المصري - صدى البلد",
+        "date": "Sun, 06 Dec 2026 16:24:00 GMT",
+        "source": ""
+      },
+      {
+        "title": "قرار جمهوري بتحويل حصة من عوائد جهاز مستقبل مصر إلى الخزانة العامة سنوياً - ايكونومي بلس",
+        "date": "Mon, 07 Dec 2026 17:07:35 GMT",
+        "source": ""
+      }
+    ]
+  },
+  "tool_search": {
+    "query": "developer tools",
+    "total": 8,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 549379,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503657,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3348,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "donnemartin/system-design-primer",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "stars": 379709,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-09-15",
+        "open_issues": 653,
+        "archived": false,
+        "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+      },
+      {
+        "full_name": "nilbuild/developer-roadmap",
+        "url": "https://github.com/nilbuild/developer-roadmap",
+        "stars": 373524,
+        "language": "TypeScript",
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-04",
+        "open_issues": 8,
+        "archived": false,
+        "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers."
+      },
+      {
+        "full_name": "jwasham/coding-interview-university",
+        "url": "https://github.com/jwasham/coding-interview-university",
+        "stars": 365516,
+        "language": null,
+        "license": "CC-BY-SA-4.0",
+        "updated_at": "2026-11-07",
+        "open_issues": 29,
+        "archived": false,
+        "description": "A complete computer science study plan to become a software engineer."
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "stars": 344288,
+        "language": null,
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-06",
+        "open_issues": 0,
+        "archived": false,
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+      },
+      {
+        "full_name": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "stars": 342536,
+        "language": "Shell",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 239,
+        "archived": false,
+        "description": "Skills for Real Engineers. Straight from my .agents directory."
+      },
+      {
+        "full_name": "vinta/awesome-python",
+        "url": "https://github.com/vinta/awesome-python",
+        "stars": 338767,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-05",
+        "open_issues": 24,
+        "archived": false,
+        "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "yassin",
+      "name": "ياسين",
+      "team": "research",
+      "team_name": "بحث",
+      "role": "بحث وأرقام موثقة",
+      "task": "هات المعلومة والمصادر المطلوبة للتوجيه، وحدد اللي ناقص.",
+      "why": "بدون معلومة موثقة الباقي تخمين",
+      "depends_on": [],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "mistralai/mistral-large-4-1t-a52b: The operation was aborted due to timeout",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": {
+        "topic": "الاقتصاد المصري",
+        "items": [
+          {
+            "title": "الصناعات التحويلية تقود نمو الاقتصاد المصري.. 3 قطاعات تفتح فرصا جديدة للإنتاج - اليوم السابع",
+            "date": "Tue, 08 Dec 2026 08:19:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "هل يواجه الاقتصاد المصري شبح الركود التضخمي؟ خبراء يوضحون - Masrawy",
+            "date": "Mon, 07 Dec 2026 11:56:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "تطوير ميناء \"السخنة\" يعزز مكانة مصر ويرفع تنافسية الاقتصاد المصري - موقع الأهرام التعاوني والزراعي",
+            "date": "Tue, 08 Dec 2026 11:46:37 GMT",
+            "source": ""
+          },
+          {
+            "title": "ارتفاع جديد لسعر الدولار في مصر - العربية",
+            "date": "Tue, 08 Dec 2026 08:59:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "الوديعة السعودية لمصر تتحول إلى دين طويل الأجل والقاهرة غير معنية بقرض جديد من صندوق النقد - مونت كارلو الدولية",
+            "date": "Mon, 07 Dec 2026 07:42:11 GMT",
+            "source": ""
+          },
+          {
+            "title": "الاقتصاد المصري يستعد لمرحلة جديدة مع انتهاء برنامج صندوق النقد الدولي - CNN Arabic",
+            "date": "Sun, 06 Dec 2026 21:07:47 GMT",
+            "source": ""
+          },
+          {
+            "title": "خبير اقتصادي: ارتفاع أسعار الطاقة والشحن يضغط على الاقتصاد المصري - صدى البلد",
+            "date": "Sun, 06 Dec 2026 16:24:00 GMT",
+            "source": ""
+          },
+          {
+            "title": "قرار جمهوري بتحويل حصة من عوائد جهاز مستقبل مصر إلى الخزانة العامة سنوياً - ايكونومي بلس",
+            "date": "Mon, 07 Dec 2026 17:07:35 GMT",
+            "source": ""
+          }
+        ]
+      },
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 6,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "حوّل التوجيه لخطة قابلة للتنفيذ على مخرجات الخطوة السابقة.",
+      "why": "التنفيذ محتاج ترتيب",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "رد استدلال من غير مخرج",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "agent": "karim",
+      "name": "كريم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "سكريبتات التنفيذ",
+      "task": "اكتب المخرج النهائي بناءً على الخطة.",
+      "why": "المخرج المطلوب",
+      "depends_on": [
+        "s2",
+        "s1"
+      ],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "رد استدلال من غير مخرج",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "راجع النص والاتساق قبل التسليم.",
+      "why": "مراجعة قبل التسليم",
+      "depends_on": [
+        "s3",
+        "s1"
+      ],
+      "output": "",
+      "usage": {
+        "in": 0,
+        "out": 0
+      },
+      "ms": 0,
+      "failed": true,
+      "error": "رد استدلال من غير مخرج",
+      "attempts": 1,
+      "reviews": [],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "developer tools",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549379,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503657,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3348,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "donnemartin/system-design-primer",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "stars": 379709,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-09-15",
+            "open_issues": 653,
+            "archived": false,
+            "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards."
+          },
+          {
+            "full_name": "nilbuild/developer-roadmap",
+            "url": "https://github.com/nilbuild/developer-roadmap",
+            "stars": 373524,
+            "language": "TypeScript",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-04",
+            "open_issues": 8,
+            "archived": false,
+            "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers."
+          },
+          {
+            "full_name": "jwasham/coding-interview-university",
+            "url": "https://github.com/jwasham/coding-interview-university",
+            "stars": 365516,
+            "language": null,
+            "license": "CC-BY-SA-4.0",
+            "updated_at": "2026-11-07",
+            "open_issues": 29,
+            "archived": false,
+            "description": "A complete computer science study plan to become a software engineer."
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344288,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "mattpocock/skills",
+            "url": "https://github.com/mattpocock/skills",
+            "stars": 342536,
+            "language": "Shell",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 239,
+            "archived": false,
+            "description": "Skills for Real Engineers. Straight from my .agents directory."
+          },
+          {
+            "full_name": "vinta/awesome-python",
+            "url": "https://github.com/vinta/awesome-python",
+            "stars": 338767,
+            "language": "Python",
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-05",
+            "open_issues": 24,
+            "archived": false,
+            "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\""
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": [
+        {
+          "id": "cbe",
+          "url": "https://www.cbe.org.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "capmas",
+          "url": "https://www.capmas.gov.eg/",
+          "count": 0,
+          "error": null
+        },
+        {
+          "id": "mof",
+          "url": "https://www.mof.gov.eg/",
+          "count": 3,
+          "error": null
+        },
+        {
+          "id": "cabinet",
+          "url": "https://www.cabinet.gov.eg/",
+          "count": 3,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "# اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقد\n\n\n\n_خطوات ما كملتش: ياسين، منى، كريم، فاطمة_\n",
+    "note": null
+  },
+  "stats": {
+    "waves": 4,
+    "step_failures": 4,
+    "budget_exceeded_at": null,
+    "send_backs": 0,
+    "unsourced_notes": 0,
+    "send_back_steps": 0,
+    "max_parallel": 1,
+    "calls": 4,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agents": 4,
+    "teams": 3,
+    "words": 34
+  },
+  "headline": "_خطوات ما كملتش: ياسين، منى، كريم، فاطمة_"
+}
