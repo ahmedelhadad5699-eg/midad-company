@@ -34,10 +34,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_ENABLED: '1'
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
           # المزوّد الأساسي دلوقتي NVIDIA بس، بسقف ٩٠ ثانية للنداء الواحد (المحرك في engine/providers.mjs).
-          # GEMINI_ENABLED مش متظبط: مفتاح Gemini موجود بس الحساب مش مؤهّل للطبقة المجانية.
+          # Gemini أساسي بمفتاح من حساب مؤهّل (dragondg66666)، وسقف ٥٥ ثانية للنداء، وNVIDIA احتياطي بسقف ٩٠ ثانية
         run: node engine/orchestrator.mjs --directive "$DIRECTIVE" --max-steps 5
       - name: حفظ التشغيلة في المستودع
         run: |
