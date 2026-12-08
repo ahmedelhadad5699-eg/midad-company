@@ -102,7 +102,7 @@ async function attempt(p, opts) {
 // قياس فعلي (٨ ديسمبر): ultra بترد في ~٢٦ ثانية بمخرج كامل، وmistral/kimi/glm بيعلّقوا أكتر من
 // ٤٠ ثانية، وlightning بترجع استدلال بس. فالموديلات البطيئة بتتحط آخر القائمة وبتتقفل أول ما تفشل.
 const NVIDIA_PREF = (process.env.NVIDIA_MODELS ||
-  'nvidia/nemotron-3-ultra-550b-a55b,nvidia/nemotron-3.5-lightning-30b-a3b,mistralai/mistral-large-4-1t-a52b')
+  'nvidia/nemotron-3-ultra-550b-a55b,mistralai/mistral-large-4-1t-a52b')
   .split(',')
   .map((m) => m.trim())
   .filter(Boolean);

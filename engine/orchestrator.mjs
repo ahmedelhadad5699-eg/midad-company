@@ -339,7 +339,7 @@ const servedBy = new Set();
 const modelsUsed = new Set();
 // الموزّع بيقرا كتالوج الشركة كله (٥٢ وكيل) فنداءه أطول من نداء خطوة عادية: مهلته أوسع،
 // وأي فشل فيه بينزل على خطة احتياطية بدل ما يوقّع التشغيلة.
-const PLAN_TIMEOUT_MS = Number(process.env.PLAN_TIMEOUT_MS || 100000);
+const PLAN_TIMEOUT_MS = Number(process.env.PLAN_TIMEOUT_MS || 150000);
 let planRaw = null;
 try {
   planRaw = await callModel({
@@ -570,9 +570,9 @@ async function runStep(step) {
       // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
       // المحاولة الأخيرة بعد إرجاع المدير بتاخد ضعف الميزانية: الإرجاع معناه إن المخرج اتقطع،
       // وتكرار نفس الميزانية بيرجّع نفس القطع.
-      maxTokens: attempt > MAX_SEND_BACKS ? 3000 : 2200,
+      maxTokens: attempt > MAX_SEND_BACKS ? 2000 : 1400,
       // النافذة على قد الميزانية: ٢٢٠٠ توكن في ٧٠ ثانية = رد مقطوع أو فاضي.
-      timeoutMs: attempt > MAX_SEND_BACKS ? 165000 : 100000,
+      timeoutMs: attempt > MAX_SEND_BACKS ? 180000 : 130000,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
