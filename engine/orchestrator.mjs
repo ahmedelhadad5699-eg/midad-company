@@ -412,7 +412,7 @@ function withTimeout(promise, ms, step) {
 const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
-const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 2);
+const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
 let sendBacks = 0;
 
 const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
