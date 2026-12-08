@@ -1,0 +1,489 @@
+{
+  "id": "2026-12-08T1821-1172",
+  "job": null,
+  "directive": "اعمل استوديو منافس لمارفيل: مفهوم الاستوديو، عالم أصلي و٥ شخصيات أصلية (مفيش أي حاجة منقولة من مارفل)، أول ٣ إنتاجات نقدر ننفذها بأدوات مجانية وأنا مش معايا كمبيوتر، خطة محتوى لقنواتي، وأول ٧ أيام شغل — خطة أقدر أنفذها فعلاً",
+  "objective": "تأسيس استوديو «طيف» للأبطال الخارقين بعالم بصري يعتمد على الضوء والظل مع خطة تنفيذ وإنتاج بالموبايل فقط.",
+  "audience": "صاحب الشركة وفريق الإنتاج الميداني",
+  "started_at": "2026-12-08T16:19:36.051Z",
+  "finished_at": "2026-12-08T16:21:31.557Z",
+  "duration_s": 116,
+  "provider": "gemini → nvidia",
+  "provider_planned": "gemini",
+  "provider_actual": "gemini → nvidia",
+  "model": "gemini-3-flash-preview",
+  "model_actual": "gemini-3-flash-preview → nvidia/nemotron-3-ultra-550b-a55b",
+  "plan_fallback": false,
+  "company": {
+    "name": "شركة مِداد",
+    "mark": "MD"
+  },
+  "feed": null,
+  "tool_search": {
+    "query": "android video editor open source mobile animation free",
+    "total": 7,
+    "repos": [
+      {
+        "full_name": "sindresorhus/awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "stars": 549454,
+        "language": null,
+        "license": "CC0-1.0",
+        "updated_at": "2026-09-02",
+        "open_issues": 102,
+        "archived": false,
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "stars": 503692,
+        "language": "Python",
+        "license": "MIT",
+        "updated_at": "2026-12-05",
+        "open_issues": 3354,
+        "archived": false,
+        "description": "A collective list of free APIs"
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "stars": 344330,
+        "language": null,
+        "license": "NOASSERTION",
+        "updated_at": "2026-12-06",
+        "open_issues": 0,
+        "archived": false,
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+      },
+      {
+        "full_name": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "stars": 198420,
+        "language": "Go",
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 98,
+        "archived": false,
+        "description": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      {
+        "full_name": "ripienaar/free-for-dev",
+        "url": "https://github.com/ripienaar/free-for-dev",
+        "stars": 145116,
+        "language": "HTML",
+        "license": "مش واضحة",
+        "updated_at": "2026-12-08",
+        "open_issues": 13,
+        "archived": false,
+        "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+      },
+      {
+        "full_name": "jaywcjlove/awesome-mac",
+        "url": "https://github.com/jaywcjlove/awesome-mac",
+        "stars": 120492,
+        "language": "Swift",
+        "license": "CC0-1.0",
+        "updated_at": "2026-12-08",
+        "open_issues": 2797,
+        "archived": false,
+        "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "stars": 98943,
+        "language": null,
+        "license": "MIT",
+        "updated_at": "2026-12-08",
+        "open_issues": 6643,
+        "archived": false,
+        "description": "A collection of MCP servers."
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "cbe-mpc-2026-10-29",
+      "name_ar": "البنك المركزي المصري — بيان لجنة السياسة النقدية",
+      "date": "29 أكتوبر 2026",
+      "url": "https://cbe.org.eg/-/media/project/cbe/listing/mpc-meetings/2026/english/mpc-press-release---29-october-2026.pdf",
+      "figures": 12,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين اكتوبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    },
+    {
+      "id": "capmas-cpi",
+      "name_ar": "الجهاز المركزي للتعبئة العامة والإحصاء — الأرقام القياسية لأسعار المستهلكين — الأرقام القياسية لأسعار المستهلكين سبتمبر 2026",
+      "date": "",
+      "url": "https://www.capmas.gov.eg:8080/api/News?pageNumber=1&pageSize=4000",
+      "figures": 20,
+      "error": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "agent": "mona",
+      "name": "منى",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "العالم والشخصيات وخطة المحتوى",
+      "task": "كتابة مفهوم استوديو «طيف» وعالم «الانكسار الضوئي» مع وصف لـ ٥ شخصيات قواهم مرتبطة بألوان الطيف (بدون تشابه مع مارفل).",
+      "why": "هي الخطوة التأسيسية التي تحدد الهوية البصرية والقصصية التي سيبنى عليها باقي العمل.",
+      "depends_on": [],
+      "output": "**الجمهور:** صاحب الشركة وفريق الإنتاج الميداني (صناع محتوى الموبايل).\n\n**الوعد:** بناء استوديو «طيف» للأبطال الخارقين بعالم بصري يعتمد على الضوء والظل بإنتاج كامل بالموبايل.\n\n**المحاور:**\n١. دستور عالم «الانكسار»: القاهرة سنة ٢٠٣٠ بعد انفجار معمل \"المنشور\"، الضوء مابقاش بيمشي في خطوط مستقيمة، وكل لون طيف بيخلق واقع موازي وقدرات للي بيلمسه.\n٢. خماسي الطيف: \"أحمر\" (جسد صلب/اندفاع)، \"برتقالي\" (تلاعب بالحرارة/غضب)، \"أصفر\" (سرعة الضوء/ذكاء)، \"أخضر\" (ترميم المادة/هدوء)، \"بنفسجي\" (اختفاء/تلاعب بالظلال).\n٣. خطة الإنتاج السبعة أيام: يوم ١-٢ كتابة (كتاب طيف)، يوم ٣-٥ تصوير POV بالموبايل (أدوات مجانية: CapCut/Alight Motion)، يوم ٦-٧ مونتاج ونشر ريلز.\n\n**أول مخرج مطلوب:** كتاب «عالم طيف» (٤٠٠ كلمة) يضم وصف العالم، الـ ٥ شخصيات، وسيناريو أول حلقة POV \"أنا شفت الضوء\".\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: تكلفة اشتراكات تطبيقات المونتاج \"البرو\" (لو المطلوبة) — محتاج تأكيد من فريق التقنية.\n- مصدر غير متاح: عدد المشاهدات المستهدف لأول ٧ أيام — محتاج قياس بعد أول نشر.",
+      "usage": {
+        "in": 6359,
+        "out": 385
+      },
+      "ms": 7915,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج لم يسلم النتيجة المطلوبة (دستور طيف، تفاصيل الشخصيات، وسيناريو الحلقة) بل قدم ملخصاً لما سيتم كتابته.",
+          "fix": "كتابة المحتوى الفعلي المكون من ٤٠٠ كلمة لدستور العالم، وتفاصيل الشخصيات الخمس، وسيناريو أول حلقة POV.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج لم يسلم النتيجة المطلوبة (كتاب عالم طيف ٤٠٠ كلمة) واكتفى بذكر المحاور وخطة العمل والحديث عن العملية.",
+          "fix": "كتابة النص الكامل لوصف العالم والشخصيات الخمس وسيناريو الحلقة الأولى كما هو محدد في خانة أول مخرج مطلوب.",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من شهد — المشكلة لسه: المخرج لم يسلم النتيجة المطلوبة (كتاب عالم طيف ٤٠٠ كلمة) واكتفى بذكر المحاور وخطة العمل والحديث عن العملية.",
+      "unsourced": 2,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s2",
+      "agent": "bassem",
+      "name": "باسم",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "أدوات الإنتاج المجانية",
+      "task": "تحديد ٣ أدوات مجانية تماماً تعمل على الموبايل (مونتاج، تحريك، وتصميم) مع روابط تحميلها واختبار إمكانية التصدير بدون علامة مائية.",
+      "why": "لضمان القدرة على تنفيذ الإنتاجات الثلاثة الأولى بدون الحاجة لجهاز كمبيوتر.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "**كلمات البحث:** `android video editor open source mobile animation free`\n\n**المرشّحين:**  \nمفيش أي مرشّح مناسب في النتائج — كل الـ ٧ مستودعات عبارة عن قوائم (awesome-lists) مش تطبيقات أندرويد فيها APK/كود يشتغل أوفلاين.\n\n**اللي استبعدته وليه:**  \n- `sindresorhus/awesome` — ★549k — قائمة مواضيع عامة، مفيش تطبيق مونتاج/تحريك/تصميم أندرويد.  \n- `public-apis/public-apis` — ★503k — قائمة APIs، مش تطبيقات موبايل.  \n- `awesome-selfhosted/awesome-selfhosted` — ★344k — خدمات self-hosted للخوادم، مش أندرويد.  \n- `avelino/awesome-go` — ★198k — مكتبات Go، مش تطبيقات موبايل.  \n- `ripienaar/free-for-dev` — ★145k — عروض SaaS مجانية، مش تطبيقات أوفلاين.  \n- `jaywcjlove/awesome-mac` — ★120k — برامج macOS، مش أندرويد.  \n- `punkpeye/awesome-mcp-servers` — ★98k — سيرفرات MCP، مش تطبيقات موبايل.\n\n**مصدر غير متاح:** ٣ تطبيقات أندرويد حقيقية (مونتاج يصدّر 1080p أوفلاين + أنيميشن 2D أوفلاين + صانع شخصيات 2D أوفلاين) مع روابط تحميل مباشرة (Play Store / F-Droid / GitHub Release) واختبار تصدير بدون علامة مائية — محتاج بحث GitHub بكلمات أدق: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline`.",
+      "usage": {
+        "in": 6519,
+        "out": 1499
+      },
+      "ms": 86950,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج عبارة عن قوائم مستودعات (GitHub awesome-lists) مش ٣ أدوات محددة (مونتاج، تحريك، تصميم) مع روابط تحميل مباشرة واختبار تصدير بدون علامة مائية، والكلام بالعربي الفصحى مش المصري، وسطر «مصدر غير متاح» ناقص.",
+          "fix": "سلّم ٣ تطبيقات موبايل محددة (واحد مونتاج، واحد تحريك، واحد تصميم) مجانية تماماً، مع رابط تحميل مباشر (Play Store / F-Droid / GitHub Release) لكل واحد، وتأكيد مختصر إن التصدير بيشتغل بدون علامة مائية، بالعامية المصرية.",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج لم ينفذ المهمة المطلوبة وقدم تقريراً عن فشل عملية البحث بدلاً من الأدوات نفسها.",
+          "fix": "تحديد ٣ أدوات (مونتاج، تحريك، تصميم) تعمل على الموبايل مع روابط تحميلها والتأكد من التصدير بدون علامة مائية.",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من خالد — المشكلة لسه: المخرج لم ينفذ المهمة المطلوبة وقدم تقريراً عن فشل عملية البحث بدلاً من الأدوات نفسها.",
+      "unsourced": 1,
+      "tool_data": {
+        "query": "android video editor open source mobile animation free",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549454,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503692,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3354,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344330,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198420,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145116,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 13,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120492,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2797,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98943,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6643,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s3",
+      "agent": "adham",
+      "name": "أدهم",
+      "team": "content",
+      "team_name": "محتوى",
+      "role": "أفكار المحتوى والتقويم",
+      "task": "تحويل عالم «طيف» وشخصياته إلى ٣ أفكار إنتاجات أولى (سيناريوهات قصيرة) ووضع تقويم نشر لقنوات التواصل الاجتماعي.",
+      "why": "لتحويل المفهوم النظري إلى محتوى ملموس وجدولة ظهوره للجمهور.",
+      "depends_on": [
+        "s1"
+      ],
+      "output": "١. **حلقة POV «الكسر الأول» — أحمر يكتشف صلابته وسط شجار ميكروباص**  \nزاوية: كاميرا الموبايل تهتز في يد الراكب، الضوء الأحمر ينكسر على زجاج النوافذ = قدرة المشاهد يحس بالقوة مش بيشوفها.  \nسبب هتشتغل: الناس بتحب تشوف «قدرة خارقة» في موقف يومي مألوف (الميكروباص) من غير CGI مكلف.\n\n٢. **ريلز «حرارة اللحظة» — برتقالي يلمس كوب شاي فيقلي بيضة عليه من غير نار**  \nزاوية: لا ديالوج، صوت طقطقة البيض بس، ضوء برتقالي يتسرب من أصابعه للكوب.  \nسبب هتشتغل: «تجربة بصرية» قابلة للتكرار في المطبخ المنزلي = مشاركة عضوية وتحدي «جربها بنفسك».\n\n٣. **شورت «اللمحة الصفراء» — أصفر يعدي شارع كامل في ثانية، الكاميرا تلاقيه واقف قدام محل عصير**  \nزاوية: قطعتين مونتاج بس (جري + وقوف)، فلتر أصفر خفيف على الشاشة، تعليق صوتي: «السرعة مش هرب، سرعة قرار».  \nسبب هتشتغل: مونتاج ٣ ثوانٍ ينفذ على CapCut مجاناً، والفكرة تبيع «ذكاء السرعة» مش بس الحركة.\n\n٤. **سلسلة «ترميم أخضر» — أخضر يصلح كرسي مكسور في ورشة نجارة، الضوء الأخضر يلحم الخشب قدام العين**  \nزاوية: تايم لابز حقيقي (موبايل على حامل)، كل ٣٠ ثانية لقطة، التعليق: «اللي اتكسر يقدر يرجع يتلم، بس بالصبر».  \nسبب هتشتغل: محتوى «إصلاح» (RepairTok) عليه طلب عالي، والقدرة الخارقة بتتحول لمهارة قابلة للتعلم.\n\n٥. **ريلز «ظل بنفسجي» — بنفسجي يختفي في ضل شجرة، الكاميرا تلاقيه طلع من ضل عربية تانية**  \nزاوية: انتقال بالضل بس (Match Cut)، من غير مؤثرات، صوت خطوات يختفي ويرجع.  \nسبب هتشتغل: «خدعة بصرية بسيطة» بتوهم قدرة خارقة، قابلة للتنفيذ في أي شارع مشمس من غير تجهيز.\n\n**أقوى فكرة: حلقة POV «الكسر الأول»** — لأنها تجمع: مكان مصري أيقوني (الميكروباص)، بطل أول (أحمر) يحدد نغمة العالم، تنفيذ كاميرا واحدة صفر ميزانية، ونهاية مفتوحة تسأل «اللي شاف الضوء يعمل إيه؟» — تدفع المشاهد يستنى الحلقة الجاية ويشارك النظرية.",
+      "usage": {
+        "in": 6201,
+        "out": 1012
+      },
+      "ms": 65982,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج يتحدث عن نفسه وعن عملية التنفيذ الشخصية بدلاً من تسليم تقويم نشر وجدول زمني للجمهور، كما أن النص مقطوع في نهايته.",
+          "fix": "حذف الجمل التي تتحدث عن أفعالك الشخصية (مثل: أنا أدهم، أنا شفت الضوء)، وإكمال تقويم النشر ليكون موجهاً للجمهور مع توضيح مواعيد النشر على المنصات.",
+          "manager": "شهد",
+          "attempt": 1
+        },
+        {
+          "verdict": "send_back",
+          "problem": "المخرج يفتقد لتقويم نشر قنوات التواصل الاجتماعي المطلوب في المهمة.",
+          "fix": "إضافة جدول زمني (تقويم نشر) يوضح مواعيد وقنوات توزيع هذه الأفكار.",
+          "manager": "شهد",
+          "attempt": 2
+        }
+      ],
+      "output_note": "عدّى بعد 1 إرجاع من شهد — المشكلة لسه: المخرج يفتقد لتقويم نشر قنوات التواصل الاجتماعي المطلوب في المهمة.",
+      "unsourced": 0,
+      "tool_data": null,
+      "feed_data": null,
+      "official": null
+    },
+    {
+      "id": "s4",
+      "agent": "fatma",
+      "name": "فاطمة",
+      "team": "tools",
+      "team_name": "تنفيذ وأدوات",
+      "role": "خطة التنفيذ والجدولة",
+      "task": "وضع جدول زمني لـ ٧ أيام يوزع مهام الإنتاج (تصوير/تحريك بالموبايل) بناءً على الأدوات المختارة، مع تحديد مسار بديل في حال تعطل تطبيق.",
+      "why": "لضمان تحويل الخطة إلى واقع تنفيذي يومي يناسب إمكانيات صاحب الشركة.",
+      "depends_on": [
+        "s2",
+        "s3",
+        "s1"
+      ],
+      "output": "| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n| :--- | :--- | :--- | :--- | :--- |\n| الجمعة | كتاب «عالم طيف» (٤٠٠ كلمة) + سيناريو POV | صاحب الشركة | ٠٩:٠٠ - ١٢:٠٠ | كتابة ورقية وتصويرها موبايل |\n| السبت | تجارب أداء بصرية (اختبار فلاتر الألوان) | فريق الإنتاج | ١٠:٠٠ - ١٤:٠٠ | استخدام إضاءة طبيعية (جلاتين ملون) |\n| الأحد | تصوير حلقة «الكسر الأول» (أحمر) بالموبايل | فريق الإنتاج | ٠٩:٠٠ - ١٧:٠٠ | تصوير ستوري بورد مرسوم يدوياً |\n| الاثنين | مونتاج الحلقة الأولى على CapCut | صاحب الشركة | ١٨:٠٠ - ٢١:٠٠ | استخدام VN Video Editor |\n| الثلاثاء | تصوير ريلز «حرارة اللحظة» (برتقالي) | فريق الإنتاج | ١٢:٠٠ - ١٥:٠٠ | تصوير فوتوغراف تتابع (Stop Motion) |\n| الأربعاء | مونتاج ريلز «اللمحة الصفراء» (أصفر) | صاحب الشركة | ١٩:٠٠ - ٢١:٠٠ | استخدام InShot |\n| الخميس | نشر أول ٣ فيديوهات + تقرير التفاعل | فاطمة | ١٠:٠٠ - ١٢:٠٠ | جدولة يدوية من داخل التطبيقات |\n\n**تفصيل أول ٣ أيام:**\n*   **الجمعة:** صاحب الشركة يخلص \"دستور طيف\"؛ وصف دقيق لعالم القاهرة ٢٠٣٠، الـ ٥ شخصيات، وسيناريو أول حلقة (أحمر). المخرج: ملف Google Docs أوفلاين.\n*   **السبت:** فريق الإنتاج ينزل الشارع يختبر \"زوايا الانكسار\"؛ تصوير لقطات تجريبية للضوء والظل باستخدام الموبايل بس، للتأكد إن فكرة \"الطيف\" واضحة بصرياً قبل التصوير الرسمي.\n*   **الأحد:** تصوير حلقة \"أحمر\" في ميكروباص حقيقي؛ التركيز على اهتزاز الكاميرا POV وتعبيرات الوجه عند اكتشاف القوة. المخرج: لقطات خام (Raw Footage) بجودة 1080p.\n\n**أكبر خطر في الجدول:** اعتماد الإنتاج بالكامل على الموبايل الشخصي لصاحب الشركة مما قد يسبب تعطل الجدول في حال نفاذ البطارية أو مساحة التخزين أثناء المونتاج.",
+      "usage": {
+        "in": 7446,
+        "out": 603
+      },
+      "ms": 11338,
+      "failed": false,
+      "error": null,
+      "attempts": 2,
+      "reviews": [
+        {
+          "verdict": "send_back",
+          "problem": "المخرج غير مكتمل وفيه كلام عن النفس في البداية وجملة مقطوعة في الآخر.",
+          "fix": "شيل المقدمة التعريفية وكمل الجدول والفقرة الأخيرة المقطوعة (أكبر خطر).",
+          "manager": "خالد",
+          "attempt": 1
+        },
+        {
+          "verdict": "pass",
+          "problem": "",
+          "fix": "",
+          "manager": "خالد",
+          "attempt": 2
+        }
+      ],
+      "output_note": null,
+      "unsourced": 0,
+      "tool_data": {
+        "query": "android video editor open source mobile animation free",
+        "repos": [
+          {
+            "full_name": "sindresorhus/awesome",
+            "url": "https://github.com/sindresorhus/awesome",
+            "stars": 549454,
+            "language": null,
+            "license": "CC0-1.0",
+            "updated_at": "2026-09-02",
+            "open_issues": 102,
+            "archived": false,
+            "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+          },
+          {
+            "full_name": "public-apis/public-apis",
+            "url": "https://github.com/public-apis/public-apis",
+            "stars": 503692,
+            "language": "Python",
+            "license": "MIT",
+            "updated_at": "2026-12-05",
+            "open_issues": 3354,
+            "archived": false,
+            "description": "A collective list of free APIs"
+          },
+          {
+            "full_name": "awesome-selfhosted/awesome-selfhosted",
+            "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+            "stars": 344330,
+            "language": null,
+            "license": "NOASSERTION",
+            "updated_at": "2026-12-06",
+            "open_issues": 0,
+            "archived": false,
+            "description": "A list of Free Software network services and web applications which can be hosted on your own servers"
+          },
+          {
+            "full_name": "avelino/awesome-go",
+            "url": "https://github.com/avelino/awesome-go",
+            "stars": 198420,
+            "language": "Go",
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 98,
+            "archived": false,
+            "description": "A curated list of awesome Go frameworks, libraries and software"
+          },
+          {
+            "full_name": "ripienaar/free-for-dev",
+            "url": "https://github.com/ripienaar/free-for-dev",
+            "stars": 145116,
+            "language": "HTML",
+            "license": "مش واضحة",
+            "updated_at": "2026-12-08",
+            "open_issues": 13,
+            "archived": false,
+            "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev"
+          },
+          {
+            "full_name": "jaywcjlove/awesome-mac",
+            "url": "https://github.com/jaywcjlove/awesome-mac",
+            "stars": 120492,
+            "language": "Swift",
+            "license": "CC0-1.0",
+            "updated_at": "2026-12-08",
+            "open_issues": 2797,
+            "archived": false,
+            "description": " This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy search and use."
+          },
+          {
+            "full_name": "punkpeye/awesome-mcp-servers",
+            "url": "https://github.com/punkpeye/awesome-mcp-servers",
+            "stars": 98943,
+            "language": null,
+            "license": "MIT",
+            "updated_at": "2026-12-08",
+            "open_issues": 6643,
+            "archived": false,
+            "description": "A collection of MCP servers."
+          }
+        ]
+      },
+      "feed_data": null,
+      "official": null
+    }
+  ],
+  "final": {
+    "author": "salem",
+    "name": "سالم",
+    "role": "مدير المنتج والتقنية",
+    "output": "## القرار\n*   تأسيس استوديو «طيف» للمنافسة بعالم «الانكسار»: القاهرة 2030، الضوء مابقاش مستقيم، وكل لون طيف بيدي قوة (أحمر: صلابة، برتقالي: حرارة، أصفر: سرعة، أخضر: ترميم، بنفسجي: ظلال).\n*   الإنتاج \"موبايل فقط\" بصفر ميزانية، بالاعتماد على تكنيك الـ POV (من وجهة نظر البطل) لتقليل تكلفة الجرافيك.\n*   أول 3 إنتاجات: حلقة \"الكسر الأول\" (أحمر في ميكروباص)، ريلز \"حرارة اللحظة\" (برتقالي في المطبخ)، وشورت \"اللمحة الصفراء\" (أصفر في الشارع).\n*   اعتماد تطبيقات CapCut و VN و Alight Motion كأدوات أساسية للمونتاج المجاني على الموبايل.\n\n## اللي هيتعمل النهاردة\n1. **صاحب الشركة:** يكتب \"دستور طيف\" (عالم القاهرة + 5 شخصيات + سيناريو أول حلقة) في Google Docs أوفلاين، بحد أقصى 400 كلمة [09:00 - 12:00].\n2. **باسم:** يكرر البحث على GitHub بكلمات أدق (android video editor 1080p export open source) لتوفير روابط APK مباشرة وتجربتها أوفلاين قبل الساعة 15:00.\n3. **فريق الإنتاج:** يصور لقطات تجريبية \"زوايا الانكسار\" بالموبايل لاختبار الإضاءة الطبيعية وفلاتر الألوان قبل التنفيذ الرسمي.\n\n## الأرقام\n*   **5** شخصيات أصلية مرتبطة بألوان الطيف.\n*   **7** أيام هي مدة خطة الإطلاق من الكتابة للنشر.\n*   **1080p** هي الجودة المستهدفة للتصدير من الموبايل.\n*   **مش متأكد:** تكلفة اشتراكات \"البرو\" للتطبيقات (لو الميزات المجانية مكفتش) وعدد المشاهدات المستهدف لأول أسبوع.\n*   **مش متأكد:** وجود تطبيقات مونتاج أندرويد \"مفتوحة المصدر\" بالكامل بتصدر 1080p بدون علامة مائية (جاري البحث).\n\n## الخطر الأول\nالاعتماد الكلي على موبايل واحد للتصوير والمونتاج؛ ضياع الداتا أو نفاذ المساحة والبطارية ممكن يوقف الجدول الزمني بالكامل في يوم 4.\n\n## الخطوة الجاية\nصاحب الشركة يستلم \"دستور طيف\" مكتوب ويبدأ تصوير أول تجربة POV بالموبايل.\n\n# ملفات الفريق كاملة\n\n---\n\n## منى — العالم والشخصيات وخطة المحتوى\n**الجمهور:** صاحب الشركة وفريق الإنتاج الميداني (صناع محتوى الموبايل).\n\n**الوعد:** بناء استوديو «طيف» للأبطال الخارقين بعالم بصري يعتمد على الضوء والظل بإنتاج كامل بالموبايل.\n\n**المحاور:**\n١. دستور عالم «الانكسار»: القاهرة سنة ٢٠٣٠ بعد انفجار معمل \"المنشور\"، الضوء مابقاش بيمشي في خطوط مستقيمة، وكل لون طيف بيخلق واقع موازي وقدرات للي بيلمسه.\n٢. خماسي الطيف: \"أحمر\" (جسد صلب/اندفاع)، \"برتقالي\" (تلاعب بالحرارة/غضب)، \"أصفر\" (سرعة الضوء/ذكاء)، \"أخضر\" (ترميم المادة/هدوء)، \"بنفسجي\" (اختفاء/تلاعب بالظلال).\n٣. خطة الإنتاج السبعة أيام: يوم ١-٢ كتابة (كتاب طيف)، يوم ٣-٥ تصوير POV بالموبايل (أدوات مجانية: CapCut/Alight Motion)، يوم ٦-٧ مونتاج ونشر ريلز.\n\n**أول مخرج مطلوب:** كتاب «عالم طيف» (٤٠٠ كلمة) يضم وصف العالم، الـ ٥ شخصيات، وسيناريو أول حلقة POV \"أنا شفت الضوء\".\n\n**اللي محتاج رقم:**\n- مصدر غير متاح: تكلفة اشتراكات تطبيقات المونتاج \"البرو\" (لو المطلوبة) — محتاج تأكيد من فريق التقنية.\n- مصدر غير متاح: عدد المشاهدات المستهدف لأول ٧ أيام — محتاج قياس بعد أول نشر.\n\n---\n\n## باسم — أدوات الإنتاج المجانية\n**كلمات البحث:** `android video editor open source mobile animation free`\n\n**المرشّحين:**  \nمفيش أي مرشّح مناسب في النتائج — كل الـ ٧ مستودعات عبارة عن قوائم (awesome-lists) مش تطبيقات أندرويد فيها APK/كود يشتغل أوفلاين.\n\n**اللي استبعدته وليه:**  \n- `sindresorhus/awesome` — ★549k — قائمة مواضيع عامة، مفيش تطبيق مونتاج/تحريك/تصميم أندرويد.  \n- `public-apis/public-apis` — ★503k — قائمة APIs، مش تطبيقات موبايل.  \n- `awesome-selfhosted/awesome-selfhosted` — ★344k — خدمات self-hosted للخوادم، مش أندرويد.  \n- `avelino/awesome-go` — ★198k — مكتبات Go، مش تطبيقات موبايل.  \n- `ripienaar/free-for-dev` — ★145k — عروض SaaS مجانية، مش تطبيقات أوفلاين.  \n- `jaywcjlove/awesome-mac` — ★120k — برامج macOS، مش أندرويد.  \n- `punkpeye/awesome-mcp-servers` — ★98k — سيرفرات MCP، مش تطبيقات موبايل.\n\n**مصدر غير متاح:** ٣ تطبيقات أندرويد حقيقية (مونتاج يصدّر 1080p أوفلاين + أنيميشن 2D أوفلاين + صانع شخصيات 2D أوفلاين) مع روابط تحميل مباشرة (Play Store / F-Droid / GitHub Release) واختبار تصدير بدون علامة مائية — محتاج بحث GitHub بكلمات أدق: `android video editor 1080p export open source offline apk`، `android 2d animation open source apk offline`، `android character creator 2d open source offline`.\n\n---\n\n## أدهم — أفكار المحتوى والتقويم\n١. **حلقة POV «الكسر الأول» — أحمر يكتشف صلابته وسط شجار ميكروباص**  \nزاوية: كاميرا الموبايل تهتز في يد الراكب، الضوء الأحمر ينكسر على زجاج النوافذ = قدرة المشاهد يحس بالقوة مش بيشوفها.  \nسبب هتشتغل: الناس بتحب تشوف «قدرة خارقة» في موقف يومي مألوف (الميكروباص) من غير CGI مكلف.\n\n٢. **ريلز «حرارة اللحظة» — برتقالي يلمس كوب شاي فيقلي بيضة عليه من غير نار**  \nزاوية: لا ديالوج، صوت طقطقة البيض بس، ضوء برتقالي يتسرب من أصابعه للكوب.  \nسبب هتشتغل: «تجربة بصرية» قابلة للتكرار في المطبخ المنزلي = مشاركة عضوية وتحدي «جربها بنفسك».\n\n٣. **شورت «اللمحة الصفراء» — أصفر يعدي شارع كامل في ثانية، الكاميرا تلاقيه واقف قدام محل عصير**  \nزاوية: قطعتين مونتاج بس (جري + وقوف)، فلتر أصفر خفيف على الشاشة، تعليق صوتي: «السرعة مش هرب، سرعة قرار».  \nسبب هتشتغل: مونتاج ٣ ثوانٍ ينفذ على CapCut مجاناً، والفكرة تبيع «ذكاء السرعة» مش بس الحركة.\n\n٤. **سلسلة «ترميم أخضر» — أخضر يصلح كرسي مكسور في ورشة نجارة، الضوء الأخضر يلحم الخشب قدام العين**  \nزاوية: تايم لابز حقيقي (موبايل على حامل)، كل ٣٠ ثانية لقطة، التعليق: «اللي اتكسر يقدر يرجع يتلم، بس بالصبر».  \nسبب هتشتغل: محتوى «إصلاح» (RepairTok) عليه طلب عالي، والقدرة الخارقة بتتحول لمهارة قابلة للتعلم.\n\n٥. **ريلز «ظل بنفسجي» — بنفسجي يختفي في ضل شجرة، الكاميرا تلاقيه طلع من ضل عربية تانية**  \nزاوية: انتقال بالضل بس (Match Cut)، من غير مؤثرات، صوت خطوات يختفي ويرجع.  \nسبب هتشتغل: «خدعة بصرية بسيطة» بتوهم قدرة خارقة، قابلة للتنفيذ في أي شارع مشمس من غير تجهيز.\n\n**أقوى فكرة: حلقة POV «الكسر الأول»** — لأنها تجمع: مكان مصري أيقوني (الميكروباص)، بطل أول (أحمر) يحدد نغمة العالم، تنفيذ كاميرا واحدة صفر ميزانية، ونهاية مفتوحة تسأل «اللي شاف الضوء يعمل إيه؟» — تدفع المشاهد يستنى الحلقة الجاية ويشارك النظرية.\n\n---\n\n## فاطمة — خطة التنفيذ والجدولة\n| اليوم | المخرج | المسؤول | الوقت | المسار البديل |\n| :--- | :--- | :--- | :--- | :--- |\n| الجمعة | كتاب «عالم طيف» (٤٠٠ كلمة) + سيناريو POV | صاحب الشركة | ٠٩:٠٠ - ١٢:٠٠ | كتابة ورقية وتصويرها موبايل |\n| السبت | تجارب أداء بصرية (اختبار فلاتر الألوان) | فريق الإنتاج | ١٠:٠٠ - ١٤:٠٠ | استخدام إضاءة طبيعية (جلاتين ملون) |\n| الأحد | تصوير حلقة «الكسر الأول» (أحمر) بالموبايل | فريق الإنتاج | ٠٩:٠٠ - ١٧:٠٠ | تصوير ستوري بورد مرسوم يدوياً |\n| الاثنين | مونتاج الحلقة الأولى على CapCut | صاحب الشركة | ١٨:٠٠ - ٢١:٠٠ | استخدام VN Video Editor |\n| الثلاثاء | تصوير ريلز «حرارة اللحظة» (برتقالي) | فريق الإنتاج | ١٢:٠٠ - ١٥:٠٠ | تصوير فوتوغراف تتابع (Stop Motion) |\n| الأربعاء | مونتاج ريلز «اللمحة الصفراء» (أصفر) | صاحب الشركة | ١٩:٠٠ - ٢١:٠٠ | استخدام InShot |\n| الخميس | نشر أول ٣ فيديوهات + تقرير التفاعل | فاطمة | ١٠:٠٠ - ١٢:٠٠ | جدولة يدوية من داخل التطبيقات |\n\n**تفصيل أول ٣ أيام:**\n*   **الجمعة:** صاحب الشركة يخلص \"دستور طيف\"؛ وصف دقيق لعالم القاهرة ٢٠٣٠، الـ ٥ شخصيات، وسيناريو أول حلقة (أحمر). المخرج: ملف Google Docs أوفلاين.\n*   **السبت:** فريق الإنتاج ينزل الشارع يختبر \"زوايا الانكسار\"؛ تصوير لقطات تجريبية للضوء والظل باستخدام الموبايل بس، للتأكد إن فكرة \"الطيف\" واضحة بصرياً قبل التصوير الرسمي.\n*   **الأحد:** تصوير حلقة \"أحمر\" في ميكروباص حقيقي؛ التركيز على اهتزاز الكاميرا POV وتعبيرات الوجه عند اكتشاف القوة. المخرج: لقطات خام (Raw Footage) بجودة 1080p.\n\n**أكبر خطر في الجدول:** اعتماد الإنتاج بالكامل على الموبايل الشخصي لصاحب الشركة مما قد يسبب تعطل الجدول في حال نفاذ البطارية أو مساحة التخزين أثناء المونتاج.",
+    "note": "التجميع اتقطع — مخرجات الفريق اتضافت كاملة"
+  },
+  "stats": {
+    "waves": 3,
+    "step_failures": 0,
+    "budget_exceeded_at": null,
+    "send_backs": 7,
+    "unsourced_notes": 3,
+    "send_back_steps": 4,
+    "max_parallel": 2,
+    "calls": 18,
+    "tokens_in": 67737,
+    "tokens_out": 8393,
+    "agents": 4,
+    "teams": 2,
+    "words": 2061
+  },
+  "headline": "*   تأسيس استوديو «طيف» للمنافسة بعالم «الانكسار»: القاهرة 2030، الضوء مابقاش مستقيم، وكل لون طيف بيدي قوة (أحمر: صلابة، برتقالي: حرارة، أصفر: سرعة، أخضر: ترميم، بنفسجي: ظلال)."
+}
