@@ -410,31 +410,118 @@ function withTimeout(promise, ms, step) {
 }
 
 const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
+// مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
+// ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
+const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 2);
+let sendBacks = 0;
+
+const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
+بتقرا شغل اللي قبلك وبتقرر: يتسلّم ولا يترجع له. إنت مش بتعيد كتابة الشغل، إنت بترفضه أو بتقبله.
+بترفض لو: فيه مكان فاضي أو كلام عام مش قابل للتنفيذ، أو رقم من غير مصدر مسمّى، أو المخرج مش بيرد على المهمة المطلوبة، أو عربي فصحى جاف بدل المصري، أو أقصر من إنه ينفع.
+بترفض كمان لو المخرج بيتكلم عن نفسه أو عن العملية بدل ما يسلم النتيجة نفسها.
+بتقبل لو صاحب الشركة يقدر يتصرف بالمخرج زي ما هو.
+ردك JSON بس، بالشكل ده بالظبط:
+{"verdict":"pass","problem":"","fix":""}
+أو
+{"verdict":"send_back","problem":"المشكلة بالتحديد في سطر واحد","fix":"اللي ناقص بالظبط عشان يتقبل، في سطر"}`;
+
+async function reviewStep(step) {
+  const team = org.teams.find((t) => t.id === step.team);
+  const manager = team && team.manager ? agentById.get(team.manager) : null;
+  if (!manager) return { verdict: 'pass', problem: '', fix: '', manager: '', skipped: 'مفيش مدير للفريق' };
+  if (manager.id === step.agent) return { verdict: 'pass', problem: '', fix: '', manager: manager.name, skipped: 'الوكيل نفسه هو المدير' };
+  const brief = `المهمة المطلوبة من ${step.name} (${step.role}):
+${step.task}
+
+سبب الخطوة: ${step.why}
+
+المخرج اللي وصل:
+<<<
+${clip(step.output, 3500)}
+>>>`;
+  const res = await withTimeout(callModel({
+    system: REVIEW_SYSTEM(manager, team.name_ar),
+    user: brief,
+    temperature: 0.2,
+    maxTokens: 800,
+    provider: prov.name,
+    model: prov.model,
+  }), STEP_TIMEOUT_MS, step);
+  calls += 1;
+  tokensIn += res.usage.in;
+  tokensOut += res.usage.out;
+  servedBy.add(res.provider || prov.name);
+  let parsed = {};
+  try {
+    parsed = parseJson(res.text);
+  } catch {
+    // مدير رد بكلام مش JSON: بنعتبره قبول ونسجّل الرد، مش بنوقف الشغل بسببه.
+    return { verdict: 'pass', problem: '', fix: '', manager: manager.name, raw: clip(res.text, 200) };
+  }
+  const verdict = String(parsed.verdict || '').toLowerCase() === 'send_back' ? 'send_back' : 'pass';
+  return {
+    verdict,
+    problem: clip(String(parsed.problem || ''), 300),
+    fix: clip(String(parsed.fix || ''), 300),
+    manager: manager.name,
+  };
+}
 
 async function runStep(step) {
   const started = Date.now();
   log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
   log(`   ${clip(step.task, 110)}`);
-  const res = await withTimeout(callModel({
-    system: promptFor(step.agent),
-    user: stepPrompt(step, steps),
-    temperature: agentById.get(step.agent).temperature ?? 0.6,
-    // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
-    maxTokens: 600,
-    provider: prov.name,
-    model: prov.model,
-  }), STEP_TIMEOUT_MS, step);
-  step.output = res.text;
-  step.usage = res.usage;
-  step.provider = res.provider || prov.name;
-  step.model = res.model || prov.model;
-  modelsUsed.add(step.model);
-  servedBy.add(step.provider);
+  step.reviews = [];
+  let attempt = 0;
+  let feedback = '';
+  for (;;) {
+    attempt += 1;
+    const base = stepPrompt(step, steps);
+    const res = await withTimeout(callModel({
+      system: promptFor(step.agent),
+      user: feedback ? `${base}\n\nمديرك رجّع الشغل ده قبل كده، ودي المشكلة:\n${feedback}\nصلّحها في المخرج ده بالظبط.` : base,
+      temperature: agentById.get(step.agent).temperature ?? 0.6,
+      // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
+      maxTokens: 600,
+      provider: prov.name,
+      model: prov.model,
+    }), STEP_TIMEOUT_MS, step);
+    step.output = res.text;
+    step.usage = res.usage;
+    step.provider = res.provider || prov.name;
+    step.model = res.model || prov.model;
+    modelsUsed.add(step.model);
+    servedBy.add(step.provider);
+    calls += 1;
+    tokensIn += res.usage.in;
+    tokensOut += res.usage.out;
+
+    let review;
+    try {
+      review = await reviewStep(step);
+    } catch (err) {
+      // مراجعة فشلت (شبكة/مهلة): الشغل بيتسلّم، بس مكتوب إنه عدّى من غير مراجعة.
+      review = { verdict: 'pass', problem: '', fix: '', manager: '', skipped: `المراجعة ما كملتش: ${String(err.message).slice(0, 60)}` };
+    }
+    review.attempt = attempt;
+    step.reviews.push(review);
+    if (review.verdict === 'pass') {
+      if (review.skipped) log(`   · مراجعة ${step.name}: اتخطت (${review.skipped})`);
+      else log(`   ✓ مراجعة ${review.manager}: قبِل مخرج ${step.name} (محاولة ${attempt})`);
+      break;
+    }
+    sendBacks += 1;
+    log(`   ↺ ${review.manager} رجّع شغل ${step.name}: ${review.problem}`);
+    if (attempt > MAX_SEND_BACKS) {
+      step.output_note = `عدّى بعد ${MAX_SEND_BACKS} إرجاع من ${review.manager} — المشكلة لسه: ${review.problem}`;
+      log(`   ! ${step.name} وصل للحد الأقصى من الإرجاع — بيتسلّم مع ملاحظة المدير`);
+      break;
+    }
+    feedback = `${review.problem}${review.fix ? ` — المطلوب: ${review.fix}` : ''}`;
+  }
+  step.attempts = attempt;
   step.ms = Date.now() - started;
-  calls += 1;
-  tokensIn += res.usage.in;
-  tokensOut += res.usage.out;
-  log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة`);
+  log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة${attempt > 1 ? ` · ${attempt} محاولات` : ''}`);
 }
 
 let stepFailures = 0;
@@ -520,6 +607,7 @@ const run = {
     id: s.id, agent: s.agent, name: s.name, team: s.team, team_name: s.team_name, role: s.role,
     task: s.task, why: s.why, depends_on: s.depends_on, output: s.output, usage: s.usage, ms: s.ms,
     failed: !!s.failed, error: s.error || null,
+    attempts: s.attempts || 1, reviews: s.reviews || [], output_note: s.output_note || null,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
   })),
@@ -527,6 +615,8 @@ const run = {
   stats: {
     waves: waves.length,
     step_failures: stepFailures,
+    send_backs: sendBacks,
+    send_back_steps: steps.filter((s) => (s.reviews || []).some((r) => r.verdict === 'send_back')).length,
     max_parallel: Math.max(...waves.map((w) => w.length)),
     calls,
     tokens_in: tokensIn,
