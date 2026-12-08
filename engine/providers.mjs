@@ -28,7 +28,7 @@ function details(name) {
     case 'nvidia':
       return { model: process.env.MODEL || NVIDIA_PREF[0], note: 'NVIDIA NIM — طبقة مجانية بمفتاح، متوافق مع OpenAI' };
     case 'gemini':
-      return { model: process.env.MODEL || 'gemini-2.0-flash', note: 'Google AI Studio — طبقة مجانية بمفتاح' };
+      return { model: process.env.GEMINI_MODEL || 'gemini-3-flash-preview', note: 'Google AI Studio — الطبقة المجانية (من غير فوترة)' };
     case 'pollinations':
       return { model: process.env.MODEL || 'openai', note: 'Pollinations — مجاني من غير مفتاح' };
     case 'openai-compat':
@@ -276,7 +276,8 @@ async function gemini({ system, user, temperature, maxTokens, model }) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: system }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
-      generationConfig: { temperature, maxOutputTokens: maxTokens },
+      // Gemini 3 بيصرف توكنز تفكير قبل المخرج؛ بنقفلها عشان الرد يوصل كامل في الميزانية.
+      generationConfig: { temperature, maxOutputTokens: maxTokens, thinkingConfig: { thinkingBudget: 0 } },
     }),
   });
   const text = await res.text();
