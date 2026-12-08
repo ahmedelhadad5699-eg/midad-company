@@ -558,7 +558,9 @@ async function runStep(step) {
       temperature: agentById.get(step.agent).temperature ?? 0.6,
       // موديل استدلال: ١٠٠٠ توكن بتتاكل في التفكير، وأكتر من ٩٠٠ بيعدّي مهلة النداء (سرعته ~٢٥ توكن/ث).
       // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
-      maxTokens: 1400,
+      // المحاولة الأخيرة بعد إرجاع المدير بتاخد ضعف الميزانية: الإرجاع معناه إن المخرج اتقطع،
+      // وتكرار نفس الميزانية بيرجّع نفس القطع.
+      maxTokens: attempt > MAX_SEND_BACKS ? 2800 : 1400,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
@@ -603,6 +605,9 @@ async function runStep(step) {
   }
   step.attempts = attempt;
   step.ms = Date.now() - started;
+  if (!step.output || step.output.trim().length < 200) {
+    throw new Error('المخرج فاضي أو أقصر من إنه ينفع — الخطوة محتاجة إعادة');
+  }
   log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة${attempt > 1 ? ` · ${attempt} محاولات` : ''}`);
 }
 
@@ -656,7 +661,7 @@ try {
     system: FINAL_SYSTEM,
     user: finalPrompt(steps),
     temperature: 0.4,
-    maxTokens: 1200,
+    maxTokens: 2200,
     provider: prov.name,
     model: prov.model,
   });
@@ -669,6 +674,23 @@ try {
   // مخرج نهائي بديل من مخرجات الخطوات نفسها: التشغيلة ما تسقطش لو التجميع فشل.
   finalRes = { text: fallbackFinal(steps), usage: { in: 0, out: 0 }, provider: 'fallback', model: 'none' };
   log(`  … التجميع فشل (${String(err.message).slice(0, 70)}) — التسليم اتبني من مخرجات الخطوات`);
+}
+
+// التجميع لو اتقطع (نص مش مكمّل أو أقصر بكتير من شغل الفريق)، بنسلّم نص التجميع
+// ومعاه مخرجات الفريق كاملة كملحق — الشغل ما يضيعش.
+const stepsChars = steps.reduce((a, s) => a + (s.output || '').length, 0);
+const synth = String(finalRes.text || '').trim();
+const lastChar = synth.slice(-1);
+const endsClean = '.!?:؟»)]*"'.includes(lastChar) || synth.endsWith('**');
+const looksCut = synth.length < 1200 || (!endsClean && synth.length < stepsChars * 0.6);
+if (looksCut && stepsChars > synth.length) {
+  const appendix = steps
+    .filter((s) => s.output)
+    .map((s) => `\n\n---\n\n## ${s.name} — ${s.role}\n${s.output}`)
+    .join('');
+  finalRes.text = `${synth}\n\n# ملفات الفريق كاملة${appendix}`;
+  finalRes.note = 'التجميع اتقطع — مخرجات الفريق اتضافت كاملة';
+  log(`  · التجميع اتقطع (${synth.length} حرف مقابل ${stepsChars} من الفريق) — المخرجات اتضافت كاملة`);
 }
 
 const finishedAt = new Date();
@@ -709,7 +731,7 @@ const run = {
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
     official: s.official_data ? s.official_data.sources.map((x) => ({ id: x.id, name: x.name_ar, url: x.url, count: x.items.length, error: x.error || null })) : null,
   })),
-  final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
+  final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text, note: finalRes.note || null },
   stats: {
     waves: waves.length,
     step_failures: stepFailures,
