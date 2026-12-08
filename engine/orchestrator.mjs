@@ -448,6 +448,10 @@ const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 150000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
 const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
+// ميزانية زمن للتشغيلة كلها: بوابة المدير ما تسحبش التشغيلة لضعف وقتها. لما الميزانية تخلص،
+// الشغل بيتسلّم مع ملاحظة إن المراجعة اتخطت، والسجل بيقول كده بصراحة.
+const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 330000);
+const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
 
 const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager.role}، ومدير فريق ${teamName} في ${org.company.name_ar}.
@@ -473,13 +477,13 @@ ${step.task}
 
 المخرج اللي وصل:
 <<<
-${clip(step.output, 3500)}
+${clip(step.output, 1800)}
 >>>`;
   const res = await withTimeout(callModel({
     system: REVIEW_SYSTEM(manager, team.name_ar),
     user: brief,
     temperature: 0.2,
-    maxTokens: 800,
+    maxTokens: 500,
     provider: prov.name,
     model: prov.model,
   }), STEP_TIMEOUT_MS, step);
@@ -535,7 +539,9 @@ async function runStep(step) {
     tokensOut += res.usage.out;
 
     let review;
-    try {
+    if (overBudget()) {
+      review = { verdict: 'pass', problem: '', fix: '', manager: '', skipped: 'ميزانية التشغيلة خلصت — المراجعة اتخطت' };
+    } else try {
       review = await reviewStep(step);
     } catch (err) {
       // مراجعة فشلت (شبكة/مهلة): الشغل بيتسلّم، بس مكتوب إنه عدّى من غير مراجعة.
@@ -550,6 +556,11 @@ async function runStep(step) {
     }
     sendBacks += 1;
     log(`   ↺ ${review.manager} رجّع شغل ${step.name}: ${review.problem}`);
+    if (overBudget()) {
+      step.output_note = `المدير رجّع الشغل، والتشغيلة عدّت ميزانية الوقت فاتسلّم زي ما هو: ${review.problem}`;
+      log(`   ! ميزانية التشغيلة خلصت — ${step.name} بيتسلّم مع ملاحظة المدير`);
+      break;
+    }
     if (attempt > MAX_SEND_BACKS) {
       step.output_note = `عدّى بعد ${MAX_SEND_BACKS} إرجاع من ${review.manager} — المشكلة لسه: ${review.problem}`;
       log(`   ! ${step.name} وصل للحد الأقصى من الإرجاع — بيتسلّم مع ملاحظة المدير`);
