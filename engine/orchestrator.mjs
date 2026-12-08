@@ -5,7 +5,7 @@ import path from 'node:path';
 import { callModel, providerInfo } from './providers.mjs';
 import { scoutTools, toolBlock } from './toolscout.mjs';
 import { loadMemory, memoryDigest, saveRun } from './memory.mjs';
-import { fetchHeadlines, feedBlock } from './feeds.mjs';
+import { fetchHeadlines, feedBlock, fetchOfficial, officialBlock } from './feeds.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const RUNS = path.join(ROOT, 'runs');
@@ -40,6 +40,27 @@ if (!directive.trim()) {
 }
 
 const org = JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'org.json'), 'utf8'));
+// سجل المصادر الرسمية: فرق الرصد والبحث والتخطيط بتتحقق منه بدل ما تخمّن من العناوين.
+const SOURCES = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'company', 'sources.json'), 'utf8'));
+  } catch {
+    return { sources: [], not_verified: [] };
+  }
+})();
+const SOURCE_TEAMS = new Set(['research', 'monitor', 'content', 'finance', 'growth']);
+
+function sourcesBlock(team) {
+  if (!SOURCE_TEAMS.has(team) || !SOURCES.sources.length) return '';
+  const list = SOURCES.sources
+    .map((s) => `- ${s.name_ar} — ${s.url}\n  بينشر: ${s.publishes}\n  بيتستخدم في: ${s.use_for.join('، ')}`)
+    .join('\n');
+  const bad = (SOURCES.not_verified || []).map((s) => `- ${s.name_ar} (${s.url}): ${s.why}`).join('\n');
+  return `سجل المصادر الرسمية اللي لازم تتحقق منه (اتفتح واتأكد يوم ${SOURCES.updated}):
+${list}
+${bad ? `\nمواقع مش متأكدة — ممنوع الاستشهاد بيها:\n${bad}\n` : ''}
+القاعدة: أي رقم في مخرجك لازم يكون من السجل ده أو من عنوان حقيقي وصلك، ومعاه اسم الجهة والتاريخ. لو الرقم مش موجود، اكتب «مصدر غير متاح: …» ومتخترعش.`;
+}
 const agentById = new Map(org.agents.map((a) => [a.id, a]));
 const teamById = new Map(org.teams.map((t) => [t.id, t]));
 
@@ -204,10 +225,12 @@ ${directive}
 
 ${memoryBlock}
 
+${sourcesBlock(step.team)}
+
 مهمتك إنت بالتحديد: ${step.task}
 سبب وجود الخطوة: ${step.why}
 
-${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}اللي وصلك من زمايلك:
+${step.tool_data ? toolBlock(step.tool_data) + '\n\n' : ''}${step.feed_data ? feedBlock(step.feed_data) + '\n\n' : ''}${step.official_data ? officialBlock(step.official_data) + '\n\n' : ''}اللي وصلك من زمايلك:
 ${depsBlock}
 
 لمحة عن باقي الشغل اللي اتعمل:
@@ -370,6 +393,15 @@ if (needsTools) {
   toolSearch = await scoutTools(q, { limit: 8 });
   log(`    ${toolSearch.repos.length} مستودع مرشّح${toolSearch.note ? ' · ' + toolSearch.note : ''}`);
   for (const s of steps) if (s.team === 'tools') s.tool_data = toolSearch;
+}
+
+// الرصد الرسمي: صفحات الجهات نفسها، لكل تشغيلة فيها رصد أو بحث
+let official = null;
+if (steps.some((s) => s.team === 'monitor' || s.team === 'research')) {
+  official = await fetchOfficial(SOURCES, 6);
+  const okCount = official.sources.filter((x) => x.items.length).length;
+  log(`  ⇢ رصد رسمي: ${okCount}/${official.sources.length} جهة فتحت`);
+  for (const s of steps) if (s.team === 'monitor' || s.team === 'research') s.official_data = official;
 }
 
 // فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
@@ -616,6 +648,7 @@ const run = {
     unsourced: s.unsourced || 0,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
+    official: s.official_data ? s.official_data.sources.map((x) => ({ id: x.id, name: x.name_ar, url: x.url, count: x.items.length, error: x.error || null })) : null,
   })),
   final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text },
   stats: {
