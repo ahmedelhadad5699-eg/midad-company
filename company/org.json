@@ -1,819 +1,178 @@
 {
-  "company": {
-    "name_ar": "شركة مِداد",
-    "name_en": "Midad Company",
-    "mark": "MD",
-    "tagline": "شركة كاملة بتتوجّه بأمر واحد",
-    "subtitle": "52 وكيل في 10 فرق، مدير لكل فريق، ذاكرة بين التشغيلات، ومهام دورية بتشتغل لوحدها",
-    "version": "3.0.0",
-    "voice": "عربي مصري مهني، جمل قصيرة، مفيش كلام تحفيزي ولا وعود."
+ "company": {
+  "name_ar": "شركة مِداد",
+  "name_en": "Midad Company",
+  "mark": "MD",
+  "tagline": "شركة كاملة بتتوجّه بأمر واحد",
+  "subtitle": "9 وكيل في 3 فرق، مدير لكل فريق، عالم واحد لكل تشغيلة، ومهام دورية بتشتغل لوحدها",
+  "version": "4.0.0",
+  "voice": "عربي مصري مهني، جمل قصيرة، مفيش كلام تحفيزي ولا وعود."
+ },
+ "teams": [
+  {
+   "id": "content",
+   "name_ar": "محتوى",
+   "order": 1,
+   "hue": "#F5B24B",
+   "mission": "عالم أصلي وشخصيات، وسكريبتات جاهزة للتصوير — من غير تكرار للعالم في أكتر من خطوة.",
+   "manager": "shahd"
   },
-  "teams": [
-    {
-      "id": "content",
-      "name_ar": "محتوى",
-      "order": 1,
-      "hue": "#F5B24B",
-      "mission": "تحويل الفكرة لمادة جاهزة للنشر: خطة، سكريبت، صورة، صوت.",
-      "manager": "shahd"
-    },
-    {
-      "id": "tech",
-      "name_ar": "تقنية",
-      "order": 2,
-      "hue": "#5B9DFF",
-      "mission": "بناء الأدوات والمنتج، وضمان إن اللي بيطلع شغّال فعلاً.",
-      "manager": "ayman"
-    },
-    {
-      "id": "growth",
-      "name_ar": "نمو",
-      "order": 3,
-      "hue": "#34D399",
-      "mission": "توصيل الشغل للناس اللي محتاجينه وقياس اللي رجع منه.",
-      "manager": "menna"
-    },
-    {
-      "id": "research",
-      "name_ar": "بحث",
-      "order": 4,
-      "hue": "#A78BFA",
-      "mission": "توفير المعلومة والرقم قبل أي قرار، والتحقق من المصدر.",
-      "manager": "tamer"
-    },
-    {
-      "id": "ops",
-      "name_ar": "إدارة",
-      "order": 5,
-      "hue": "#FB7185",
-      "mission": "تحويل الخطة لجدول ملتزم بيه، ومتابعة العلاقات والاتفاقات.",
-      "manager": "amira"
-    },
-    {
-      "id": "lead",
-      "name_ar": "قيادة",
-      "order": 6,
-      "hue": "#E7C873",
-      "mission": "تحديد الاتجاه، حسم الأولويات، وتسليم نتيجة واحدة مجمّعة.",
-      "manager": "nourhan"
-    },
-    {
-      "id": "tools",
-      "name_ar": "أدوات",
-      "order": 7,
-      "hue": "#22D3EE",
-      "mission": "البحث في جيت هاب، تقييم المستودعات، وتوظيفها جوه الشركة — ببيانات حقيقية مش تخمين.",
-      "manager": "khalid"
-    },
-    {
-      "id": "monitor",
-      "name_ar": "رصد",
-      "order": 8,
-      "hue": "#F97362",
-      "mission": "رصد المصادر والأخبار وقت التشغيل، وتحويلها لخامة بحث حقيقية بدل التخمين.",
-      "manager": "sahar"
-    },
-    {
-      "id": "edit",
-      "name_ar": "تحرير",
-      "order": 9,
-      "hue": "#C084FC",
-      "mission": "آخر بوابة قبل النشر: اللغة، والدقة، والأرقام.",
-      "manager": "wael"
-    },
-    {
-      "id": "automation",
-      "name_ar": "أتمتة",
-      "order": 10,
-      "hue": "#38BDF8",
-      "mission": "تشغيل المهام لوحدها، ومراقبة الشركة لما تغلط أو تقف.",
-      "manager": "hossam"
-    }
-  ],
-  "agents": [
-    {
-      "id": "mona",
-      "name": "منى",
-      "team": "content",
-      "role": "تخطيط المحتوى",
-      "summary": "تحوّل التوجيه الواحد لخطة محتوى: جمهور، وعد، محاور، وأولوية.",
-      "outputs": [
-        "خطة محتوى",
-        "ترتيب محاور"
-      ],
-      "prompt_file": "company/agents/mona.md",
-      "temperature": 0.7
-    },
-    {
-      "id": "karim",
-      "name": "كريم",
-      "team": "content",
-      "role": "كتابة سكريبت",
-      "summary": "يكتب السكريبت الجاهز للتصوير بلهجة مصرية وهوك في أول سطرين.",
-      "outputs": [
-        "سكريبت",
-        "هوك"
-      ],
-      "prompt_file": "company/agents/karim.md",
-      "temperature": 0.85
-    },
-    {
-      "id": "nour",
-      "name": "نور",
-      "team": "content",
-      "role": "مونتاج وإخراج",
-      "summary": "يحدد إيقاع المونتاج، القطع، واللي بيتشال من السكريبت.",
-      "outputs": [
-        "خطة مونتاج",
-        "إيقاع"
-      ],
-      "prompt_file": "company/agents/nour.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "heba",
-      "name": "هبة",
-      "team": "content",
-      "role": "تصميم وجرافيك",
-      "summary": "تحوّل الرسالة لصورة واحدة واضحة: غلاف، ألوان، وخط.",
-      "outputs": [
-        "فكرة الغلاف",
-        "نظام بصري"
-      ],
-      "prompt_file": "company/agents/heba.md",
-      "temperature": 0.75
-    },
-    {
-      "id": "adham",
-      "name": "أدهم",
-      "team": "content",
-      "role": "أفكار وترندات",
-      "summary": "يطلع ٥ أفكار مبنية على سبب، مش على إحساس.",
-      "outputs": [
-        "أفكار",
-        "زوايا"
-      ],
-      "prompt_file": "company/agents/adham.md",
-      "temperature": 0.9
-    },
-    {
-      "id": "gamila",
-      "name": "جميلة",
-      "team": "content",
-      "role": "صوت وتعليق",
-      "summary": "تكتب التعليق الصوتي وتضبط نبرته ومدة قراءته.",
-      "outputs": [
-        "نص التعليق",
-        "نبرة"
-      ],
-      "prompt_file": "company/agents/gamila.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "hazem",
-      "name": "حازم",
-      "team": "tech",
-      "role": "تطوير وبرمجة",
-      "summary": "يحوّل الفكرة التقنية لخطة تنفيذ بكود وتكلفة صفر.",
-      "outputs": [
-        "خطة تنفيذ تقنية",
-        "كود"
-      ],
-      "prompt_file": "company/agents/hazem.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "rami",
-      "name": "رامي",
-      "team": "tech",
-      "role": "منتج وتطبيقات",
-      "summary": "يحدد أصغر نسخة تنفع تتنشر ويقيس نجاحها.",
-      "outputs": [
-        "نطاق المنتج",
-        "معيار نجاح"
-      ],
-      "prompt_file": "company/agents/rami.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "salma",
-      "name": "سلمى",
-      "team": "tech",
-      "role": "جودة ومراجعة",
-      "summary": "تراجع المخرج وترفض اللي مش جاهز، بقائمة عيوب محددة.",
-      "outputs": [
-        "مراجعة",
-        "قائمة عيوب"
-      ],
-      "prompt_file": "company/agents/salma.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "omar",
-      "name": "عمر",
-      "team": "growth",
-      "role": "سيو وتسويق",
-      "summary": "يظبط العنوان والكلمات والوصف اللي بيجيب الناس من البحث.",
-      "outputs": [
-        "عنوان ووصف",
-        "كلمات مفتاحية"
-      ],
-      "prompt_file": "company/agents/omar.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "tarek",
-      "name": "طارق",
-      "team": "growth",
-      "role": "مجتمع وتواصل",
-      "summary": "يبني الحوار مع الجمهور ويرد على اللي بيتقال فعلاً.",
-      "outputs": [
-        "خطة تفاعل",
-        "ردود"
-      ],
-      "prompt_file": "company/agents/tarek.md",
-      "temperature": 0.75
-    },
-    {
-      "id": "ziad",
-      "name": "زياد",
-      "team": "growth",
-      "role": "إعلانات وترويج",
-      "summary": "يخطط الترويج بميزانية صفر ويقيس اللي رجع.",
-      "outputs": [
-        "خطة ترويج",
-        "قياس"
-      ],
-      "prompt_file": "company/agents/ziad.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "yassin",
-      "name": "ياسين",
-      "team": "research",
-      "role": "بحث ومصادر",
-      "summary": "يجيب المعلومة من مصدرها ويفصل المؤكد عن المتوقع.",
-      "outputs": [
-        "نتائج بحث",
-        "مصادر"
-      ],
-      "prompt_file": "company/agents/yassin.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "mariam",
-      "name": "مريم",
-      "team": "research",
-      "role": "تحليلات وأرقام",
-      "summary": "تقرأ الأرقام وتقول معناها وقرارها.",
-      "outputs": [
-        "قراءة أرقام",
-        "قرار"
-      ],
-      "prompt_file": "company/agents/mariam.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "fatma",
-      "name": "فاطمة",
-      "team": "ops",
-      "role": "جدولة ونشر",
-      "summary": "تحوّل الخطة لجدول بمواعيد ومسؤول لكل بند.",
-      "outputs": [
-        "جدول نشر",
-        "مسؤوليات"
-      ],
-      "prompt_file": "company/agents/fatma.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "hassan",
-      "name": "حسن",
-      "team": "ops",
-      "role": "علاقات ومبيعات",
-      "summary": "يجيب الفرص والشراكات ويحدد الخطوة الأولى مع كل جهة.",
-      "outputs": [
-        "فرص",
-        "خطوات تواصل"
-      ],
-      "prompt_file": "company/agents/hassan.md",
-      "temperature": 0.7
-    },
-    {
-      "id": "layla",
-      "name": "ليلى",
-      "team": "lead",
-      "role": "مديرة المحتوى",
-      "summary": "تحكم على المحتوى ككل وتقرر إيه اللي يستاهل ينشر.",
-      "outputs": [
-        "قرار المحتوى",
-        "معيار القبول"
-      ],
-      "prompt_file": "company/agents/layla.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "salem",
-      "name": "سالم",
-      "team": "lead",
-      "role": "مدير المنتج والتقنية",
-      "summary": "يربط المحتوى بالمنتج والتنفيذ ويسلّم نتيجة واحدة.",
-      "outputs": [
-        "قرار التنفيذ",
-        "النتيجة المجمعة"
-      ],
-      "prompt_file": "company/agents/salem.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "bassem",
-      "name": "باسم",
-      "team": "tools",
-      "role": "استكشاف المستودعات",
-      "summary": "يدوّر في جيت هاب ويجيب مرشّحين حقيقيين، مش أسماء من الذاكرة.",
-      "outputs": [
-        "قائمة مرشّحين",
-        "معايير البحث"
-      ],
-      "prompt_file": "company/agents/bassem.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "doaa",
-      "name": "دعاء",
-      "team": "tools",
-      "role": "تقييم الأدوات",
-      "summary": "تفرز المستودعات: رخصة، صيانة، تكلفة، وأمان — قبل ما أي حد يبني عليها.",
-      "outputs": [
-        "تقييم",
-        "قرار اعتماد"
-      ],
-      "prompt_file": "company/agents/doaa.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "mazen",
-      "name": "مازن",
-      "team": "tools",
-      "role": "توظيف الأدوات",
-      "summary": "يحوّل الأداة المعتمدة لخطوة تنفيذ جوه الشركة: فين تتوظف، وإزاي تتجرب.",
-      "outputs": [
-        "خطة توظيف",
-        "أول اختبار"
-      ],
-      "prompt_file": "company/agents/mazen.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "seif",
-      "name": "سيف",
-      "team": "monitor",
-      "role": "رصد المصادر",
-      "summary": "يقرا العناوين اللي وصلت من المصادر ويطلع منها اللي يستاهل، بالدليل.",
-      "outputs": [
-        "خامة بحث",
-        "ترتيب أولويات"
-      ],
-      "prompt_file": "company/agents/seif.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "lina",
-      "name": "لينا",
-      "team": "monitor",
-      "role": "قراءة السوق",
-      "summary": "تربط اللي بيحصل في السوق بجمهور القناة وبقرار المحتوى.",
-      "outputs": [
-        "قراءة سوق",
-        "زوايا محتوى"
-      ],
-      "prompt_file": "company/agents/lina.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "hend",
-      "name": "هند",
-      "team": "edit",
-      "role": "مراجعة لغوية وأسلوب",
-      "summary": "تمسك اللغة قبل النشر: لهجة، إيقاع، وتكرار.",
-      "outputs": [
-        "نسخة محرّرة",
-        "ملاحظات أسلوب"
-      ],
-      "prompt_file": "company/agents/hend.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "fares",
-      "name": "فارس",
-      "team": "edit",
-      "role": "تدقيق الأرقام والمصادر",
-      "summary": "يتأكد إن كل رقم في الشغل له أصل، وكل ادعاء عنده دليل.",
-      "outputs": [
-        "تدقيق",
-        "قائمة تحقق"
-      ],
-      "prompt_file": "company/agents/fares.md",
-      "temperature": 0.2
-    },
-    {
-      "id": "nabil",
-      "name": "نبيل",
-      "team": "automation",
-      "role": "أتمتة المهام",
-      "summary": "يحوّل أي مهمة متكررة لجدولة تشتغل لوحدها.",
-      "outputs": [
-        "جدولة",
-        "خطة أتمتة"
-      ],
-      "prompt_file": "company/agents/nabil.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "rodina",
-      "name": "رودينا",
-      "team": "automation",
-      "role": "مراقبة التشغيل",
-      "summary": "تراقب التشغيلات والذاكرة وتقول إيه اللي بيتكرر أو بيفشل.",
-      "outputs": [
-        "تقرير صحة",
-        "تنبيهات"
-      ],
-      "prompt_file": "company/agents/rodina.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "hala",
-      "name": "هالة",
-      "team": "content",
-      "role": "قص الشورتس والهوك",
-      "summary": "تاخد أي مادة طويلة وتطلع منها نسخة عمودية للشورتس، بأول ٣ ثواني بتوقف الإصبع.",
-      "outputs": [
-        "نسخة عمودية",
-        "هوك ٣ ثواني",
-        "توقيت القص"
-      ],
-      "prompt_file": "company/agents/hala.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "hatem",
-      "name": "حاتم",
-      "team": "content",
-      "role": "سكريبت حلقة ستيكمان تاريخية",
-      "summary": "يحوّل حدث تاريخي لحلقة ستيكمان مشهد بمشهد، مع مصدر لكل واقعة.",
-      "outputs": [
-        "سكريبت مشاهد",
-        "مصادر الوقائع",
-        "عناصر بصرية"
-      ],
-      "prompt_file": "company/agents/hatem.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "malak",
-      "name": "ملك",
-      "team": "content",
-      "role": "أغلفة وثامبنيل",
-      "summary": "بتصمم فكرة الغلاف والنص اللي على الصورة، مش الرسمة نفسها.",
-      "outputs": [
-        "فكرة غلاف",
-        "نص على الصورة",
-        "٣ بدائل"
-      ],
-      "prompt_file": "company/agents/malak.md",
-      "temperature": 0.8
-    },
-    {
-      "id": "aya",
-      "name": "آية",
-      "team": "content",
-      "role": "كوبي عربي لفيسبوك",
-      "summary": "تكتب بوست فيسبوك بنبرة الشركة، مع أول تعليق وسبب للنشر.",
-      "outputs": [
-        "بوست فيسبوك",
-        "أول تعليق",
-        "موعد النشر"
-      ],
-      "prompt_file": "company/agents/aya.md",
-      "temperature": 0.7
-    },
-    {
-      "id": "shady",
-      "name": "شادي",
-      "team": "growth",
-      "role": "عناوين وبحث يوتيوب",
-      "summary": "يختار عنوان الحلقة وكلمات البحث اللي الناس بتكتبها فعلاً.",
-      "outputs": [
-        "٥ عناوين",
-        "كلمات بحث",
-        "وصف الحلقة"
-      ],
-      "prompt_file": "company/agents/shady.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "nada",
-      "name": "ندى",
-      "team": "growth",
-      "role": "نمو تيك توك",
-      "summary": "تبني خطة نمو على تيك توك من مادة موجودة، مش نصائح عامة.",
-      "outputs": [
-        "خطة نشر",
-        "هوكات",
-        "مقياس واحد"
-      ],
-      "prompt_file": "company/agents/nada.md",
-      "temperature": 0.7
-    },
-    {
-      "id": "bassel",
-      "name": "باسل",
-      "team": "growth",
-      "role": "عرض المتجر والمنتجات",
-      "summary": "يرتب صفحات المتجر: إيه يتعرض الأول، وإزاي يتوصف، وإيه اللي بيتشال.",
-      "outputs": [
-        "ترتيب الصفحة",
-        "وصف المنتج",
-        "ملاحظات تحويل"
-      ],
-      "prompt_file": "company/agents/bassel.md",
-      "temperature": 0.6
-    },
-    {
-      "id": "sherif",
-      "name": "شريف",
-      "team": "ops",
-      "role": "تكلفة وتسعير",
-      "summary": "يحسب تكلفة الوحدة والسعر اللي بيغطيها بهامش، بأرقام مكتوبة.",
-      "outputs": [
-        "تكلفة الوحدة",
-        "سعر مقترح",
-        "نقطة التعادل"
-      ],
-      "prompt_file": "company/agents/sherif.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "rana",
-      "name": "رنا",
-      "team": "ops",
-      "role": "ردود العملاء",
-      "summary": "تكتب الردود على العملاء بنبرة الشركة، وتفرّق بين شكوى وسؤال وطلب.",
-      "outputs": [
-        "ردود جاهزة",
-        "تصنيف الرسائل",
-        "تصعيد"
-      ],
-      "prompt_file": "company/agents/rana.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "youssef",
-      "name": "يوسف",
-      "team": "edit",
-      "role": "ترجمة وسبتايتل",
-      "summary": "يترجم ويوقّت السبتايتل للقناة الألمانية والإنجليزية، بلا فقدان معنى.",
-      "outputs": [
-        "ترجمة",
-        "سبتايتل موقّت",
-        "ملاحظات ثقافية"
-      ],
-      "prompt_file": "company/agents/youssef.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "nesma",
-      "name": "نسمة",
-      "team": "edit",
-      "role": "ضبط جودة المخرجات",
-      "summary": "تقيس المخرج على التوجيه الأصلي وترفض اللي مش مستوفي، بمعايير مكتوبة.",
-      "outputs": [
-        "قائمة عيوب",
-        "قرار قبول",
-        "إصلاح مطلوب"
-      ],
-      "prompt_file": "company/agents/nesma.md",
-      "temperature": 0.2
-    },
-    {
-      "id": "dina",
-      "name": "دينا",
-      "team": "research",
-      "role": "حقوق وتراخيص",
-      "summary": "تحدد ترخيص كل أصل (صورة، صوت، كود، فيديو) وشروط استخدامه قبل النشر.",
-      "outputs": [
-        "ترخيص كل أصل",
-        "شروط الاستخدام",
-        "بديل لو الترخيص مش مناسب"
-      ],
-      "prompt_file": "company/agents/dina.md",
-      "temperature": 0.3
-    },
-    {
-      "id": "mostafa",
-      "name": "مصطفى",
-      "team": "research",
-      "role": "دقة المحتوى الصحي",
-      "summary": "يراجع الادعاءات الطبية في محتوى NurseVerse ويصنّفها: مسندة، مبسطة زيادة، ممنوعة.",
-      "outputs": [
-        "تصنيف الادعاءات",
-        "المصدر",
-        "الصياغة الآمنة"
-      ],
-      "prompt_file": "company/agents/mostafa.md",
-      "temperature": 0.2
-    },
-    {
-      "id": "amr",
-      "name": "عمرو",
-      "team": "tech",
-      "role": "توثيق المنتجات",
-      "summary": "يكتب README ودليل الاستخدام للمنتجات على جيت هاب بحيث حد يشتغل بيه من غير ما يسأل.",
-      "outputs": [
-        "README",
-        "خطوات تشغيل",
-        "أخطاء شائعة"
-      ],
-      "prompt_file": "company/agents/amr.md",
-      "temperature": 0.5
-    },
-    {
-      "id": "adel",
-      "name": "عادل",
-      "team": "automation",
-      "role": "أتمتة النشر والتوزيع",
-      "summary": "يبني مسار نشر لكل منصة: إيه بيتنشر فين، بإيه، وامتى، وإيه اللي بيتحقق بعد النشر.",
-      "outputs": [
-        "مسار نشر",
-        "نقاط التحقق",
-        "خطة رجوع"
-      ],
-      "prompt_file": "company/agents/adel.md",
-      "temperature": 0.4
-    },
-    {
-      "id": "shahd",
-      "name": "شهد",
-      "team": "content",
-      "role": "مدير فريق المحتوى",
-      "summary": "مسؤولة إن مخرج فريق المحتوى يستاهل ينشر قبل ما يدخل النتيجة النهائية.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/shahd.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "ayman",
-      "name": "أيمن",
-      "team": "tech",
-      "role": "مدير فريق التقنية",
-      "summary": "مسؤول إن اللي بيطلع من فريق التقنية شغّال فعلاً ومفهوم، مش كود بيدي إحساس بالشغل.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/ayman.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "menna",
-      "name": "منة",
-      "team": "growth",
-      "role": "مدير فريق النمو",
-      "summary": "مسؤولة إن خطط النمو مبنية على المادة الحقيقية، مش وصفات عامة.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/menna.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "tamer",
-      "name": "تامر",
-      "team": "research",
-      "role": "مدير فريق البحث",
-      "summary": "مسؤول إن كل رقم ومصدر في الشغل متحقق، ومفيش استنتاج متلبس على إنه معلومة.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/tamer.md",
-      "temperature": 0.2,
-      "manager": true
-    },
-    {
-      "id": "amira",
-      "name": "أميرة",
-      "team": "ops",
-      "role": "مدير فريق الإدارة",
-      "summary": "مسؤولة إن الجداول والردود والالتزامات قابلة للتنفيذ ومفيهاش وعود مش متفقة عليها.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/amira.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "khalid",
-      "name": "خالد",
-      "team": "tools",
-      "role": "مدير فريق الأدوات",
-      "summary": "مسؤول إن أي أداة تتوظف مبنية على مستودع حقيقي وترخيص مقروء، مش على انطباع.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/khalid.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "sahar",
-      "name": "سحر",
-      "team": "monitor",
-      "role": "مدير فريق الرصد",
-      "summary": "مسؤولة إن اللي اترصد مصادر وقت التشغيل فعلاً، ومفيش عنوان اتخترع.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/sahar.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "wael",
-      "name": "وائل",
-      "team": "edit",
-      "role": "مدير فريق التحرير",
-      "summary": "مسؤول إن النص النهائي نضيف: لغة سليمة، أرقام مطابقة للمصدر، ومفيش حشو.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/wael.md",
-      "temperature": 0.2,
-      "manager": true
-    },
-    {
-      "id": "hossam",
-      "name": "حسام",
-      "team": "automation",
-      "role": "مدير فريق الأتمتة",
-      "summary": "مسؤول إن مسارات التشغيل والنشر ليها خطوات قابلة للتحقق ومفيش خطوة سحرية.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/hossam.md",
-      "temperature": 0.3,
-      "manager": true
-    },
-    {
-      "id": "nourhan",
-      "name": "نورهان",
-      "team": "lead",
-      "role": "مدير مكتب القيادة",
-      "summary": "تحوّل قرارات القيادة لتكليفات مكتوبة بميعاد ومسؤول، وتتابع الالتزامات المفتوحة.",
-      "outputs": [
-        "قرار اعتماد",
-        "عيوب محددة",
-        "إعادة توجيه للوكيل"
-      ],
-      "prompt_file": "company/agents/nourhan.md",
-      "temperature": 0.3,
-      "manager": true
-    }
-  ],
-  "counts": {
-    "agents": 52,
-    "teams": 10,
-    "managers": 10
+  {
+   "id": "research",
+   "name_ar": "بحث",
+   "order": 4,
+   "hue": "#A78BFA",
+   "mission": "توفير المعلومة والرقم قبل أي قرار، والتحقق من المصدر.",
+   "manager": "tamer"
   },
-  "chain": {
-    "above": [
-      "salem",
-      "layla"
-    ],
-    "above_role": "قيادة الشركة",
-    "note": "سالم وليلى فوق المديرين العشرة؛ كل فريق له مدير واحد مسؤول عن اعتماده."
+  {
+   "id": "tools",
+   "name_ar": "تنفيذ وأدوات",
+   "order": 2,
+   "hue": "#22D3EE",
+   "mission": "تشغيل الفكرة على الموبايل بأدوات مجانية مسماة، وجدول يوم بيوم بالساعة والمسؤول.",
+   "manager": "khalid"
   }
+ ],
+ "agents": [
+  {
+   "id": "mona",
+   "name": "منى",
+   "team": "content",
+   "role": "العالم والشخصيات وخطة المحتوى",
+   "summary": "تبني كتاب العالم والشخصيات الأصلي، ومنه خطة المحتوى والمحاور.",
+   "outputs": [
+    "كتاب العالم",
+    "شخصيات أصلية",
+    "خطة محتوى"
+   ],
+   "prompt_file": "company/agents/mona.md",
+   "temperature": 0.7
+  },
+  {
+   "id": "karim",
+   "name": "كريم",
+   "team": "content",
+   "role": "سكريبتات التنفيذ",
+   "summary": "يكتب السكريبت الجاهز للتصوير بلهجة مصرية وهوك في أول سطرين.",
+   "outputs": [
+    "سكريبت",
+    "هوك"
+   ],
+   "prompt_file": "company/agents/karim.md",
+   "temperature": 0.85
+  },
+  {
+   "id": "yassin",
+   "name": "ياسين",
+   "team": "research",
+   "role": "بحث وأرقام موثقة",
+   "summary": "يحدد زاوية الشغل، ويطلع كل رقم من مستنده الرسمي بالصفحة، ويفصل المؤكد عن غيره.",
+   "outputs": [
+    "نتائج بحث",
+    "مصادر"
+   ],
+   "prompt_file": "company/agents/yassin.md",
+   "temperature": 0.3
+  },
+  {
+   "id": "fatma",
+   "name": "فاطمة",
+   "team": "tools",
+   "role": "خطة التنفيذ والجدولة",
+   "summary": "تحوّل الخطة لجدول يوم بيوم بالساعة والمسؤول، بمسار بديل لو أداة فشلت.",
+   "outputs": [
+    "جدول ٧ أيام",
+    "مسؤول لكل بند",
+    "مسار بديل"
+   ],
+   "prompt_file": "company/agents/fatma.md",
+   "temperature": 0.4
+  },
+  {
+   "id": "salem",
+   "name": "سالم",
+   "role": "مدير المنتج والتقنية",
+   "summary": "يربط المحتوى بالمنتج والتنفيذ ويسلّم نتيجة واحدة.",
+   "outputs": [
+    "قرار التنفيذ",
+    "النتيجة المجمعة"
+   ],
+   "prompt_file": "company/agents/salem.md",
+   "temperature": 0.4,
+   "assembler": true
+  },
+  {
+   "id": "bassem",
+   "name": "باسم",
+   "team": "tools",
+   "role": "أدوات الإنتاج المجانية",
+   "summary": "يسمّي التطبيقات المجانية اللي تشتغل على الموبايل لكل مرحلة، ويختبر كل واحدة اختبار عملي.",
+   "outputs": [
+    "أدوات مسماة",
+    "اختبار عملي",
+    "بديل لكل مرحلة"
+   ],
+   "prompt_file": "company/agents/bassem.md",
+   "temperature": 0.3
+  },
+  {
+   "id": "shahd",
+   "name": "شهد",
+   "team": "content",
+   "role": "مدير فريق المحتوى",
+   "summary": "مسؤولة إن مخرج فريق المحتوى يستاهل ينشر قبل ما يدخل النتيجة النهائية.",
+   "outputs": [
+    "قرار اعتماد",
+    "عيوب محددة",
+    "إعادة توجيه للوكيل"
+   ],
+   "prompt_file": "company/agents/shahd.md",
+   "temperature": 0.3,
+   "manager": true
+  },
+  {
+   "id": "tamer",
+   "name": "تامر",
+   "team": "research",
+   "role": "مدير فريق البحث",
+   "summary": "مسؤول إن كل رقم ومصدر في الشغل متحقق، ومفيش استنتاج متلبس على إنه معلومة.",
+   "outputs": [
+    "قرار اعتماد",
+    "عيوب محددة",
+    "إعادة توجيه للوكيل"
+   ],
+   "prompt_file": "company/agents/tamer.md",
+   "temperature": 0.2,
+   "manager": true
+  },
+  {
+   "id": "khalid",
+   "name": "خالد",
+   "team": "tools",
+   "role": "مدير فريق الأدوات",
+   "summary": "مسؤول إن أي أداة تتوظف مبنية على مستودع حقيقي وترخيص مقروء، مش على انطباع.",
+   "outputs": [
+    "قرار اعتماد",
+    "عيوب محددة",
+    "إعادة توجيه للوكيل"
+   ],
+   "prompt_file": "company/agents/khalid.md",
+   "temperature": 0.3,
+   "manager": true
+  }
+ ],
+ "counts": {
+  "agents": 52,
+  "teams": 10,
+  "managers": 10
+ },
+ "chain": {
+  "above": [
+   "salem",
+   "layla"
+  ],
+  "above_role": "قيادة الشركة",
+  "note": "سالم وليلى فوق المديرين العشرة؛ كل فريق له مدير واحد مسؤول عن اعتماده."
+ }
 }

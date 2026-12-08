@@ -19,7 +19,7 @@ const flag = (name, def = null) => {
 const has = (name) => args.includes(`--${name}`);
 
 let directive = flag('directive') || process.env.DIRECTIVE || '';
-let maxSteps = Number(flag('max-steps', '7'));
+let maxSteps = Number(flag('max-steps', '5'));
 const quiet = has('quiet');
 const jobId = flag('job') || process.env.JOB || '';
 let job = null;
@@ -93,7 +93,7 @@ function roster() {
   return org.teams
     .map((t) => {
       const list = org.agents
-        .filter((a) => a.team === t.id)
+        .filter((a) => a.team === t.id && !a.assembler)
         .map((a) => `- ${a.id} | ${a.name} | ${a.role} | بيطلع: ${a.outputs.join(' + ')}`)
         .join('\n');
       return `فريق ${t.name_ar} (${t.id}):\n${list}`;
@@ -111,8 +111,10 @@ function planPrompt() {
 ${roster()}
 
 قواعد التوزيع:
-- من ٤ لـ ${maxSteps} خطوات. ممنوع نفس الوكيل مرتين.
-- لازم ٣ فرق مختلفة على الأقل.
+- من ٣ لـ ${maxSteps} خطوات. ممنوع نفس الوكيل مرتين.
+- لازم فرقتين مختلفتين على الأقل.
+- خطوة واحدة بس هي اللي بتحدد الفكرة أو العالم أو الزاوية (s1)، وكل الخطوات التانية بتبني على مخرجها. ممنوع أي خطوة تبتكر عالم أو فكرة بديلة من عندها.
+- ممنوع خطوة وظيفتها تنسيق أو نقل شغل حد تاني أو «تجميع تكليفات»: كل خطوة بتسلّم مخرج نهائي ينشر أو ينفّذ.
 - كل خطوة ليها مخرج بيفيد خطوة بعدها أو التسليم النهائي؛ لو مفيش فايدة، متحطهاش.
 - حجم الخطوة: مخرج واحد يقدر الوكيل يكتبه كامل في رد واحد (أقصى ٤٠٠ كلمة). لو التوجيه عايز ٥ حاجات، متطلبش من وكيل واحد يكتبهم كلهم: خلّي الخطوة الأولى هيكل أو جدول مختصر للخمسة، واللي بعدها يوسّع واحد أو اتنين. الخطوة اللي مخرجها أطول من كده بتوصل مقطوعة والمدير بيرجّعها.
 - ابدأ بخطوة بتحدد الاتجاه أو تجيب المعلومة، وبعدها التنفيذ، وبعدها المراجعة أو التوزيع.
@@ -180,7 +182,8 @@ function validatePlan(plan) {
   for (const raw of plan.steps || []) {
     const key = String(raw.agent || '').trim();
     const agent = agentById.get(key) || agentByName.get(key) || agentByName.get(key.replace(/\s+/g, ' '));
-    if (!agent || seen.has(agent.id)) continue;
+    // وكيل مخرجوش من الفريق الجديد (أو وكيل التجميع) مش بيتحوّل لخطوة.
+    if (!agent || seen.has(agent.id) || !teamById.get(agent.team) || agent.assembler) continue;
     seen.add(agent.id);
     steps.push({
       id: `s${steps.length + 1}`,
@@ -199,6 +202,13 @@ function validatePlan(plan) {
     if (steps.length >= maxSteps) break;
   }
   if (steps.length < 2) throw new Error('الخطة فيها أقل من خطوتين — مفيش شركة تتحرك');
+  // عالم واحد لكل تشغيلة: أول خطوة هي المرجع، وكل خطوة تانية بتعتمد عليها.
+  // قبل كده خطوتين محتوى كانوا بيشتغلوا مع بعض فطلعوا عالمين مختلفين من نفس الأمر.
+  const anchor = steps[0];
+  for (const s of steps) {
+    if (s === anchor) continue;
+    if (!s.depends_on.includes(anchor.id)) s.depends_on.push(anchor.id);
+  }
   // تنظيم: الخطوات اللي بتعتمد على خطوة متأخرة بتترتب بعدها
   const ids = new Set(steps.map((s) => s.id));
   for (const s of steps) s.depends_on = s.depends_on.filter((d) => ids.has(d) && d !== s.id);
@@ -292,7 +302,7 @@ ${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${s.fa
 // لو الموزّع فشل مرتين: خطة ثابتة من أربع خطوات على فرق مختلفة، وبتتسجّل في التشغيلة
 // إنها احتياطية — الشركة ما بتقفش، ومحدش بيدّعي إن الموديل وزّع.
 function fallbackPlan() {
-  const want = ['yassin', 'mona', 'karim', 'hend'];
+  const want = ['yassin', 'mona', 'karim', 'fatma'];
   const picked = want.map((id) => agentById.get(id)).filter(Boolean);
   return {
     objective: directive.slice(0, 120),
@@ -441,12 +451,12 @@ if ((SOURCES.documents || []).length) {
 
 // فريق الرصد بيشتغل على عناوين حقيقية وقت التشغيل
 let feed = null;
-if (steps.some((s) => s.team === 'monitor')) {
+if (steps.some((s) => s.team === 'monitor' || s.team === 'research')) {
   const topic = (job && job.feed_topic) || 'الاقتصاد المصري';
   log(`  ⇢ رصد المصادر: "${topic}"`);
   feed = await fetchHeadlines(topic, 8);
   log(`    ${feed.items.length} عنوان${feed.note ? ' · ' + feed.note : ''}`);
-  for (const s of steps) if (s.team === 'monitor') s.feed_data = feed;
+  for (const s of steps) if (s.team === 'monitor' || s.team === 'research') s.feed_data = feed;
 }
 log(`  الهدف: ${state.plan.objective}`);
 log(`  التوزيع: ${steps.map((s) => `${s.name}(${s.team_name})`).join(' → ')}\n`);
