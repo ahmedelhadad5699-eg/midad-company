@@ -1,0 +1,24 @@
+name: gemini probe
+# فحص مؤقت: بيطبع رسالة Gemini كاملة من غير ما يطبع المفتاح.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: call gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          echo "key length: ${#GEMINI_API_KEY}"
+          for m in gemini-3-flash-preview gemini-2.5-flash gemini-flash-latest; do
+            echo "=== $m"
+            curl -s -m 40 -o body.json -w 'http:%{http_code}\n' \
+              -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+              -d '{"contents":[{"role":"user","parts":[{"text":"قول تمام"}]}],"generationConfig":{"maxOutputTokens":16,"thinkingConfig":{"thinkingBudget":0}}}' \
+              "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent"
+            head -c 600 body.json; echo
+          done
