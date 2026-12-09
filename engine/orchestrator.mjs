@@ -104,6 +104,7 @@ if (db.enabled) {
   try {
     dbCtx = await loadContext();
     db.reads = contextSummary(dbCtx);
+    log(`  ⇢ قاعدة البيانات ${db.target}: قريت ${db.reads.rules} قاعدة و${db.reads.figures} رقم و${db.reads.steps} مخرج محفوظ`);
   } catch (err) {
     console.error(`✗ ${err.message}`);
     process.exit(3);
