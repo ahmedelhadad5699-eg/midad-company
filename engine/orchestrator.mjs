@@ -658,11 +658,11 @@ function withTimeout(promise, ms, step) {
 const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 200000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
-const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 2);
+const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
 // سقف زمن للتشغيلة كلها. المراجعة ما بتتخطاش أبداً لأجل الوقت: المدير هو خط الدفاع الوحيد
 // قبل صاحب الشركة. لو السقف خلص، التشغيلة بتوقف وتفشل بصوت عالي عند الخطوة اللي وقفت عندها —
 // تشغيلة فاشلة بتتعاد، وشغل عدّى من غير مراجعة ما بيتصلحش.
-const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 1500000);
+const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 2400000);
 const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
 // كل إرجاع من مدير بيتحوّل لقاعدة في القاعدة، والوكيل بيقراها قبل ما يشتغل بعد كده.
@@ -731,6 +731,11 @@ ${clip(step.output, 1800)}
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toLatin = (x) => String(x || '').replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
 
+function stepAskSeconds(step) {
+  const m = /(\d+)\s*(?:ثانية|ثانيه|ث)\b/.exec(step.task || '') || /(\d+)\s*(?:ثانية|ثانيه)\b/.exec(directive || '');
+  return m ? Number(m[1]) : 0;
+}
+
 function stepGate(step) {
   const t = String(step.output || '').trim();
   if (t.length < 200) return { problem: 'المخرج أقصر من إنه ينفع', fix: 'كمّل المخرج كامل.' };
@@ -738,9 +743,8 @@ function stepGate(step) {
   if (!'.!؟:»)]*|٪%'.includes(last)) {
     return { problem: `المخرج مقطوع: آخر حرف «${last}»`, fix: 'كمّل من النقطة اللي وقفت عندها لآخر المخرج، ومتسيبش سطر ولا جدول في نصه.' };
   }
-  const want = /(\d+)\s*(?:ثانية|ثانيه|ث)\b/.exec(step.task || '') || /(\d+)\s*(?:ثانية|ثانيه)\b/.exec(directive || '');
-  if (want && Number(want[1]) >= 30) {
-    const need = Number(want[1]);
+  const need = stepAskSeconds(step);
+  if (need >= 30) {
     const flat = toLatin(t);
     const ends = [];
     for (const m of flat.matchAll(/(\d{1,3})\s*(?:–|—|-|لـ|to)\s*(\d{1,3})\s*ث/g)) ends.push(Number(m[2]));
@@ -775,9 +779,11 @@ async function runStep(step) {
       // ٥ سكريبتات عربي مش بتدخل في ٩٠٠ توكن، فالمدير بيرجّعها مقطوعة. الميزانية بتكبر والسقف الزمني بيحمي.
       // المحاولة الأخيرة بعد إرجاع المدير بتاخد ضعف الميزانية: الإرجاع معناه إن المخرج اتقطع،
       // وتكرار نفس الميزانية بيرجّع نفس القطع.
-      maxTokens: attempt > MAX_SEND_BACKS ? 2400 : 1800,
+      // الخطوة اللي مطلوب منها ٤٥ ثانية سكريبت أو أكتر محتاجة رد أطول: ١٨٠٠ توكن
+      // بتقطع الجدول في النص، والقطع ده هو أكتر عيب متكرر في الشغل ده.
+      maxTokens: stepAskSeconds(step) >= 45 ? 2600 : attempt > MAX_SEND_BACKS ? 2400 : 1800,
       // النافذة على قد الميزانية: ٢٢٠٠ توكن في ٧٠ ثانية = رد مقطوع أو فاضي.
-      timeoutMs: attempt > MAX_SEND_BACKS ? 180000 : 130000,
+      timeoutMs: stepAskSeconds(step) >= 45 ? 210000 : attempt > MAX_SEND_BACKS ? 180000 : 130000,
       provider: prov.name,
       model: prov.model,
     }), STEP_TIMEOUT_MS, step);
