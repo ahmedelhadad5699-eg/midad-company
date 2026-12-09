@@ -185,8 +185,17 @@ export async function saveFigures(runId, docs) {
       });
     }
   }
-  await upsert('figures', rows, 'figure,metric,doc_date,page');
-  return rows.length;
+  // نفس الرقم ممكن يتكرر في نفس الصفحة مرتين؛ الصف المكرر في نفس الأمر بيرجّع خطأ 21000
+  // من Postgres (ON CONFLICT DO UPDATE cannot affect row a second time)، فبنتخلص من التكرار قبل الإرسال.
+  const seen = new Set();
+  const unique = rows.filter((r) => {
+    const key = `${r.figure}|${r.metric}|${r.doc_date}|${r.page}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  await upsert('figures', unique, 'figure,metric,doc_date,page');
+  return unique.length;
 }
 
 // ── القراءة قبل التوزيع ──────────────────────────────────────────────────────
