@@ -649,7 +649,7 @@ function withTimeout(promise, ms, step) {
 const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS || 200000);
 // مدير الفريق هو اللي بيقبل الشغل أو يرجّعه. الحد الأقصى مرتين إرجاع، وبعدها الشغل بيتسلّم
 // ومكتوب في السجل إنه عدّى بالحد الأقصى — مش بيضيع.
-const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
+const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 2);
 // سقف زمن للتشغيلة كلها. المراجعة ما بتتخطاش أبداً لأجل الوقت: المدير هو خط الدفاع الوحيد
 // قبل صاحب الشركة. لو السقف خلص، التشغيلة بتوقف وتفشل بصوت عالي عند الخطوة اللي وقفت عندها —
 // تشغيلة فاشلة بتتعاد، وشغل عدّى من غير مراجعة ما بيتصلحش.
@@ -716,6 +716,38 @@ ${clip(step.output, 1800)}
   };
 }
 
+// بوابة مخرج الخطوة: نفس قاعدة الحذف، بس على مخرج كل وكيل مش على التجميع بس.
+// تشغيلة قبل كده سجّلت نجاح وسكريبت ٦٠ ثانية وقف عند الثانية ٥، والمدير قبِله — الفلتر لازم
+// يبقى هنا كمان، مش في التجميع بس.
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toLatin = (x) => String(x || '').replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
+
+function stepGate(step) {
+  const t = String(step.output || '').trim();
+  if (t.length < 200) return { problem: 'المخرج أقصر من إنه ينفع', fix: 'كمّل المخرج كامل.' };
+  const last = t.slice(-1);
+  if (!'.!؟:»)]*|٪%'.includes(last)) {
+    return { problem: `المخرج مقطوع: آخر حرف «${last}»`, fix: 'كمّل من النقطة اللي وقفت عندها لآخر المخرج، ومتسيبش سطر ولا جدول في نصه.' };
+  }
+  const want = /(\d+)\s*(?:ثانية|ثانيه|ث)\b/.exec(step.task || '');
+  if (want && Number(want[1]) >= 30) {
+    const need = Number(want[1]);
+    const flat = toLatin(t);
+    const ends = [];
+    for (const m of flat.matchAll(/(\d{1,3})\s*(?:–|—|-|لـ|to)\s*(\d{1,3})\s*ث/g)) ends.push(Number(m[2]));
+    for (const m of flat.matchAll(/(\d{1,3})\s*ث(?!\S)/g)) ends.push(Number(m[1]));
+    const maxEnd = ends.length ? Math.max(...ends) : 0;
+    if (maxEnd && maxEnd < need * 0.85) {
+      return { problem: `المخرج وقف عند الثانية ${maxEnd} من ${need}`, fix: `كمّل لحد الثانية ${need} بقفلة، ومتسيبش المشاهد ناقصة.` };
+    }
+  }
+  const g = stripUncitedSentences(t);
+  if (g.dropped.length) {
+    return { problem: `${g.dropped.length} جملة فيها رقم من غير مصدر`, fix: `اكتب الجمل دي من غير أي رقم خالص: ${g.dropped.slice(0, 3).join(' | ')}` };
+  }
+  return null;
+}
+
 async function runStep(step) {
   const started = Date.now();
   log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
@@ -758,6 +790,29 @@ async function runStep(step) {
     } catch (err) {
       // مراجعة فشلت (شبكة/مهلة): الشغل بيتسلّم، بس مكتوب إنه عدّى من غير مراجعة.
       review = { verdict: 'pass', problem: '', fix: '', manager: '', skipped: `المراجعة ما كملتش: ${String(err.message).slice(0, 60)}` };
+    }
+    if (review.verdict === 'pass') {
+      const hit = stepGate(step);
+      if (hit) {
+        if (attempt <= MAX_SEND_BACKS) {
+          review = { verdict: 'send_back', manager: 'بوابة المخرج', problem: hit.problem, fix: hit.fix, gate: true };
+        } else if (/مقطوع|وقف عند الثانية|أقصر من/.test(hit.problem)) {
+          // مخرج مقطوع بعد كل المحاولات = الخطوة فاشلة. تشغيلة بتسلّم نص سكريبت على إنه سكريبت
+          // كامل هي التشغيلة اللي بتضيّع الشغل، فالفشل بيتسجّل مش بيتخفي.
+          step.cut = hit.problem;
+          step.failed = true;
+          step.error = hit.problem;
+          stepFailures += 1;
+          log(`   ✗ ${step.name}: ${hit.problem} — الخطوة اتسجلت فاشلة`);
+        } else {
+          const stripped = stripUncitedSentences(step.output);
+          if (stripped.dropped.length && stripped.text.length > 200) {
+            step.output = stripped.text;
+            step.gate = { dropped: stripped.dropped };
+            review.gate_note = `اتشالت ${stripped.dropped.length} جملة فيها أرقام من غير مصدر`;
+          }
+        }
+      }
     }
     review.attempt = attempt;
     step.reviews.push(review);
@@ -879,7 +934,7 @@ async function assembleSection(sec, written) {
 ${written.length ? written.map((w) => `## ${w.key}\n${w.text}`).join('\n\n') : 'مفيش — إنت أول قسم.'}
 
 اكتب قسم «${sec.key}» بس، بالعربي المصري: ${sec.ask}
-ممنوع تكتب أي قسم تاني، وممنوع عنوان غير «${sec.key}»، وممنوع مقدمات. اقتبس الرقم بمصدره وصفحته زي ما وصل، ومتخترعش رقم. أي جملة فيها رقم مالوش مصدر مكتوب بين قوسين: اكتب الجملة من غيره. آخر سطر لازم يكون جملة كاملة.`;
+ممنوع تكتب أي قسم تاني، وممنوع عنوان غير «${sec.key}»، وممنوع مقدمات. اقتبس الرقم بمصدره وصفحته زي ما وصل، ومتخترعش رقم. أي جملة فيها رقم مالوش مصدر مكتوب بين قوسين: اكتب الجملة من غيره. وكل رقم لازم يذكر البند باسمه زي ما البيان بيسميه — ممنوع «بند آخر» أو «بند تاني» أو «حاجة تانية». آخر سطر لازم يكون جملة كاملة.`;
   const res = await callModel({
     system: FINAL_SYSTEM,
     user,
@@ -919,9 +974,15 @@ ${written.length ? written.map((w) => `## ${w.key}\n${w.text}`).join('\n\n') : '
       log(`   … إعادة قسم «${sec.key}» فشلت (${String(err.message).slice(0, 60)}) — بناخد اللي معانا`);
     }
   }
+  let body = String(best.text || '').trim().replace(/^##+\s*/, '').replace(/^\*\*[^*]{2,40}\*\*\s*/, '');
+  // العنوان بيتطبع مرتين لو الموديل كتبه جوه نص القسم كمان — بنشيل التكرار.
+  const lines = body.split('\n');
+  if (lines.length > 1 && lines[0].replace(/^#+\s*/, '').replace(/\*\*/g, '').trim() === sec.key) {
+    body = lines.slice(1).join('\n').trim();
+  }
   return {
     key: sec.key,
-    text: String(best.text || '').trim().replace(/^##+\s*/, '').replace(/^\*\*[^*]{2,40}\*\*\s*/, ''),
+    text: body,
     provider: best.provider || prov.name,
     retried,
   };
@@ -979,17 +1040,19 @@ if (looksCut && stepsChars > synth.length) {
 // واحد بيعيد كتابة الجمل دي من غير رقم. لو الإصلاح رجّع رقم من غير مصدر تاني، بناخد النص المحذوف
 // زي ما هو — الحذف أضمن من إعادة الكتابة، والرقم اللي اتقال بصوت عالي مش بيتصلح بتحذير.
 const gate = stripUncitedSentences(finalRes.text);
+const placeholder = /(بند|حاجة|سلعة)\s+(آخر|تاني|أخرى|تانية)/.exec(finalRes.text);
 let gateNote = null;
-if (gate.dropped.length) {
+if (gate.dropped.length || placeholder) {
   log(`  ✂ بوابة الحذف: ${gate.dropped.length} جملة فيها أرقام من غير مصدر — بتتشال`);
   let repaired = null;
   try {
     const res = await callModel({
       system: FINAL_SYSTEM,
-      user: `ده تسليم نهائي فيه جمل فيها أرقام من غير مصدر مكتوب. المطلوب: نفس التسليم بالحرف، بس الجمل اللي تحت تتكتب من غير أي رقم خالص (نسبة أو فلوس أو عدد)، ومتضيفش رقم جديد ومتضيفش قسم جديد.
+      user: `ده تسليم نهائي فيه جمل فيها أرقام من غير مصدر مكتوب، أو تسمية بند غلط. المطلوب: نفس التسليم بالحرف، بس الجمل اللي تحت تتكتب من غير أي رقم خالص (نسبة أو فلوس أو عدد)، ومتضيفش رقم جديد ومتضيفش قسم جديد.
 
 الجمل اللي فيها أرقام من غير مصدر:
-${gate.dropped.map((d, i) => `${i + 1}. ${d}`).join('\n')}
+${gate.dropped.map((d, i) => `${i + 1}. ${d}`).join('\n') || 'مفيش'}
+${placeholder ? `وسطر بيقول «${placeholder[0]}»: لازم يتكتب فيه اسم البند زي ما البيان الرسمي بيسميه بالظبط.` : ''}
 
 التسليم:
 <<<
@@ -1009,9 +1072,10 @@ ${finalRes.text}
     servedBy.add(res.provider || prov.name);
     modelsUsed.add(res.model || prov.model);
     const recheck = stripUncitedSentences(res.text);
-    if (res.text && res.text.trim().length > 600 && recheck.dropped.length < gate.dropped.length) {
+    const phAfter = /(بند|حاجة|سلعة)\s+(آخر|تاني|أخرى|تانية)/.test(String(res.text || ''));
+    if (res.text && res.text.trim().length > 600 && recheck.dropped.length < gate.dropped.length && !(placeholder && phAfter)) {
       repaired = res.text.trim();
-      gateNote = `اتصلحت ${gate.dropped.length} جملة فيها أرقام من غير مصدر (فضل ${recheck.dropped.length})`;
+      gateNote = `اتصلح التسليم: ${gate.dropped.length} جملة أرقام بلا مصدر (فضل ${recheck.dropped.length})${placeholder ? ' + تسمية بند' : ''}`;
       if (recheck.dropped.length) {
         repaired = recheck.text;
       }
@@ -1058,6 +1122,7 @@ const run = {
     failed: !!s.failed, error: s.error || null,
     attempts: s.attempts || 1, reviews: s.reviews || [], output_note: s.output_note || null,
     unsourced: s.unsourced || 0,
+    gate: s.gate || null,
     tool_data: s.tool_data ? { query: s.tool_data.query, repos: s.tool_data.repos } : null,
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
     official: s.official_data ? s.official_data.sources.map((x) => ({ id: x.id, name: x.name_ar, url: x.url, count: x.items.length, error: x.error || null })) : null,
@@ -1087,8 +1152,11 @@ const producedSteps = steps.filter((s) => (s.output || '').trim().length >= 200)
 // التسليم المقطوع ما بيتسلّمدش: لو آخر حرف مش علامة إتمام، التشغيلة فاشلة.
 const finalTail = String(run.final.output || '').trim();
 const truncatedFinal = finalTail.length > 0 && !'».!:؟)'.includes(finalTail.slice(-1));
+// خطوة مقطوعة واحدة كفاية تفشّل التشغيلة.
+const cutStep = steps.find((s) => s.cut);
 const floorFailed =
   producedSteps.length < 2 ||
+  Boolean(cutStep) ||
   run.stats.words < 300 ||
   truncatedFinal ||
   (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2);
