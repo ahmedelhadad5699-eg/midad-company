@@ -765,6 +765,36 @@ function stepGate(step) {
   return null;
 }
 
+// الطلب الطويل (٤٥ ثانية أو أكتر) بيتقسم على نداءين: ١–٦ و٧–١٢، وبعدها بنلزقهم.
+// الفري تاير بيقطع الرد الواحد عند حدود ٧ عناصر مهما رفعنا السقف، والرفع بس بيحرّك الحيطة.
+async function callSplit(step, args, ask) {
+  const half = Math.round(ask / 2);
+  const a = await callModel({
+    ...args,
+    user: `${args.user}\n\nاكتب الجزء الأول بس: من الثانية ٠ لحد ${half}. متكتبش حاجة بعد الثانية ${half}، ومتكتبش قفلة.`,
+    maxTokens: 1400,
+    timeoutMs: 150000,
+  });
+  let b = null;
+  try {
+    b = await callModel({
+      ...args,
+      user: `${args.user}\n\nالجزء الأول اللي اتكتب:\n<<<\n${a.text}\n>>>\n\nاكتب الجزء التاني بس: من الثانية ${half} لحد ${ask}، وبعده القفلة. كمّل من غير ما تعيد الجزء الأول.`,
+      maxTokens: 1400,
+      timeoutMs: 150000,
+    });
+  } catch (err) {
+    log(`   … النص التاني من ${step.name} فشل (${String(err.message).slice(0, 50)}) — بنكمّل بالأول`);
+  }
+  return {
+    text: [a.text, b ? b.text : ''].filter(Boolean).join('\n\n').trim(),
+    usage: { in: (a.usage?.in || 0) + (b?.usage?.in || 0), out: (a.usage?.out || 0) + (b?.usage?.out || 0) },
+    provider: a.provider,
+    model: a.model,
+    calls: b ? 2 : 1,
+  };
+}
+
 async function runStep(step) {
   const started = Date.now();
   log(`② ${step.name} — ${step.role} · فريق ${step.team_name}`);
@@ -775,7 +805,7 @@ async function runStep(step) {
   for (;;) {
     attempt += 1;
     const base = stepPrompt(step, steps);
-    const res = await withTimeout(callModel({
+    const callArgs = {
       system: promptFor(step.agent),
       user: feedback ? `${base}\n\nمديرك رجّع الشغل ده قبل كده، ودي المشكلة:\n${feedback}\nصلّحها في المخرج ده بالظبط.` : base,
       temperature: agentById.get(step.agent).temperature ?? 0.6,
@@ -790,7 +820,11 @@ async function runStep(step) {
       timeoutMs: stepAskSeconds(step) >= 45 ? 210000 : attempt > MAX_SEND_BACKS ? 180000 : 130000,
       provider: prov.name,
       model: prov.model,
-    }), STEP_TIMEOUT_MS, step);
+    };
+    const longAsk = stepAskSeconds(step);
+    const res = longAsk >= 45 && !feedback
+      ? await withTimeout(callSplit(step, callArgs, longAsk), STEP_TIMEOUT_MS * 2, step)
+      : await withTimeout(callModel(callArgs), STEP_TIMEOUT_MS, step);
     step.output = res.text;
     // البنود اللي الوكيل قال إن مصدرها مش متاح — بتتعدّ وبتوصل للتسليم كتحذير، مش بتتخفي.
     step.unsourced = (res.text.match(/مصدر غير متاح/g) || []).length;
@@ -799,7 +833,7 @@ async function runStep(step) {
     step.model = res.model || prov.model;
     modelsUsed.add(step.model);
     servedBy.add(step.provider);
-    calls += 1;
+    calls += res.calls || 1;
     tokensIn += res.usage.in;
     tokensOut += res.usage.out;
 
@@ -862,6 +896,25 @@ async function runStep(step) {
   log(`   ✓ ${step.name}: ${step.ms} ms · ${step.output.split(/\s+/).length} كلمة${attempt > 1 ? ` · ${attempt} محاولات` : ''}`);
 }
 
+// حفظ جزئي بعد كل موجة: مهلة الشغل لو قتلت التشغيلة، اللي اشتغل يفضل على القرص
+// بدل ما ندفع الوقت ومالاقيش حاجة نشوفها.
+function savePartial(label) {
+  try {
+    const dir = path.join(ROOT, 'runs', runId);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'steps.json'), JSON.stringify({
+      run_id: runId,
+      saved_at: new Date().toISOString(),
+      label,
+      directive,
+      steps: steps.map((x) => ({ id: x.id, agent: x.agent, name: x.name, output: x.output || '', failed: !!x.failed, error: x.error || null, cut: x.cut || null, attempts: x.attempts || 0, ms: x.ms || 0, gate: x.gate || null })),
+    }, null, 1));
+    log(`   · حفظ جزئي: ${label} (${steps.filter((x) => x.output).length}/${steps.length} خطوة ليها مخرج)`);
+  } catch (err) {
+    log(`   … الحفظ الجزئي فشل: ${String(err.message).slice(0, 60)}`);
+  }
+}
+
 let stepFailures = 0;
 let budgetStopAt = null;
 for (const wave of waves) {
@@ -887,6 +940,7 @@ for (const wave of waves) {
       }
     }),
   );
+  savePartial(`بعد موجة ${wave.map((s) => s.name).join('+')}`);
 }
 
 // الخطوات ومخرجاتها والقواعد اللي طلعت من الإرجاعات بتتحفظ قبل التجميع: التسليم نفسه
