@@ -261,5 +261,348 @@
     ]
    }
   ]
+ },
+ "capmas-food-prices": {
+  "day": "2026-12-09",
+  "docs": [
+   {
+    "id": "capmas-food-prices",
+    "name_ar": "نشرة أسعار السلع الغذائية — عدد 10 - 2026",
+    "url": "https://www.capmas.gov.eg/publications/71",
+    "date": "2026-11-15",
+    "locator": "صفحة",
+    "figures": [
+     {
+      "value": 58.29,
+      "raw": "58.29 جنيه (Oct 2026)",
+      "page": 6,
+      "kind": "price",
+      "quote": "The average sale price of one kg of Broad Beans reached to 58.29 pound in Oct 2026 compared to 57.36 pound in Sept الشهـــــــور Months 2026 with an increase 1.6% while the average sale price was 56.12 pound in Oct 2025 with an increase of 3.9% . -2لبن ح",
+      "detail": {
+       "price_egp": 58.29,
+       "month": "Oct 2026",
+       "prev_price_egp": 57.36,
+       "prev_month": "Sept 2026",
+       "mom_pct": 1.6,
+       "mom_dir": "increase",
+       "year_ago_price_egp": 56.12,
+       "year_ago_month": "Oct 2025",
+       "yoy_pct": 3.9,
+       "yoy_dir": "increase"
+      }
+     },
+     {
+      "value": 57.36,
+      "raw": "57.36 جنيه (Sept 2026)",
+      "page": 6,
+      "kind": "price",
+      "quote": "e price of one kg of Broad Beans reached to 58.29 pound in Oct 2026 compared to 57.36 pound in Sept الشهـــــــور Months 2026 with an increase 1.6% while the average sale price was 56.1",
+      "detail": {
+       "price_egp": 57.36,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 56.12,
+      "raw": "56.12 جنيه (Oct 2025)",
+      "page": 6,
+      "kind": "price",
+      "quote": "لشهـــــــور Months 2026 with an increase 1.6% while the average sale price was 56.12 pound in Oct 2025 with an increase of 3.9% . -2لبن حليب طازج Fresh Milk / لبن",
+      "detail": {
+       "price_egp": 56.12,
+       "month": "Oct 2025"
+      }
+     },
+     {
+      "value": 36.38,
+      "raw": "36.38 جنيه (Oct 2026)",
+      "page": 6,
+      "kind": "price",
+      "quote": "بة زيادة قدرها .٪9.0 10 The average sale price of one kg. Fresh Milk reached to 36.38 pound in Oct 2026 0 compared to 35.94 pound in Sept 2026 with an increase 1.2",
+      "detail": {
+       "price_egp": 36.38,
+       "month": "Oct 2026"
+      }
+     },
+     {
+      "value": 35.94,
+      "raw": "35.94 جنيه (Sept 2026)",
+      "page": 6,
+      "kind": "price",
+      "quote": "le price of one kg. Fresh Milk reached to 36.38 pound in Oct 2026 0 compared to 35.94 pound in Sept 2026 with an increase 1.2 % while the average sale price was 33.",
+      "detail": {
+       "price_egp": 35.94,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 33.38,
+      "raw": "33.38 جنيه (Oct 2025)",
+      "page": 6,
+      "kind": "price",
+      "quote": "5.94 pound in Sept 2026 with an increase 1.2 % while the average sale price was 33.38 pound in Oct 2025 الشهـــــــور Months with an increase of 9.0 % . 2",
+      "detail": {
+       "price_egp": 33.38,
+       "month": "Oct 2025"
+      }
+     },
+     {
+      "value": 1.6,
+      "raw": "1.6%",
+      "page": 6,
+      "quote": "oad Beans reached to 58.29 pound in Oct 2026 compared to 57.36 pound in Sept الشهـــــــور Months 2026 with an increase 1.6% while the average sale price was 56.12 pound in Oct 2025 with an increase of 3.9% . -",
+      "kind": "rate"
+     },
+     {
+      "value": 3.9,
+      "raw": "3.9%",
+      "page": 6,
+      "quote": "ــــــور Months 2026 with an increase 1.6% while the average sale price was 56.12 pound in Oct 2025 with an increase of 3.9% . -2لبن حليب طازج Fresh Milk / لبن حليب طازج بالجنيه/كجم بلغ متوســـط ســـعـر بــيــع",
+      "kind": "rate"
+     },
+     {
+      "value": 33.38,
+      "raw": "33.38 ٪",
+      "page": 6,
+      "quote": "38جـنـيـه فـــي شــهـر 40 36.38 اكتوبر 2026مـقـابـل 35.94جـنــيــه فــي 35.94 شـهـر سبتمبر 2026بنـســبة زيادة قـدرها 30 33.38 ٪ 1.2بيـنما كان متوسط سـعـر البـيع 20 33.38جنيه في شـهر اكتوبر 2025 بنســبة زيادة قد",
+      "kind": "rate"
+     },
+     {
+      "value": 1.2,
+      "raw": "1.2 %",
+      "page": 6,
+      "quote": "price of one kg. Fresh Milk reached to 36.38 pound in Oct 2026 0 compared to 35.94 pound in Sept 2026 with an increase 1.2 % while the average sale price was 33.38 pound in Oct 2025 الشهـــــــور Months with a",
+      "kind": "rate"
+     },
+     {
+      "value": 9,
+      "raw": "9.0 %",
+      "page": 6,
+      "quote": "ith an increase 1.2 % while the average sale price was 33.38 pound in Oct 2025 الشهـــــــور Months with an increase of 9.0 % . 2",
+      "kind": "rate"
+     },
+     {
+      "value": 87.53,
+      "raw": "87.53 جنيه (Oct 2026)",
+      "page": 7,
+      "kind": "price",
+      "quote": "he average sale price of one kg. Farm 40 chicken reached to 87.53 pound in Oct 2026 compared to 80.78 pound in Sept 0 2026 with an increase 8.4 %, while the average sale price was 77.05 pound in Oct Months الشهـــــــور 2025 with an increase 13.6 %. Tilapia",
+      "detail": {
+       "price_egp": 87.53,
+       "month": "Oct 2026",
+       "prev_price_egp": 80.78,
+       "prev_month": "Sept 2026",
+       "mom_pct": 8.4,
+       "mom_dir": "increase",
+       "year_ago_price_egp": 77.05,
+       "year_ago_month": "Oct 2025",
+       "yoy_pct": 13.6,
+       "yoy_dir": "increase"
+      }
+     },
+     {
+      "value": 80.78,
+      "raw": "80.78 جنيه (Sept 2026)",
+      "page": 7,
+      "kind": "price",
+      "quote": "price of one kg. Farm 40 chicken reached to 87.53 pound in Oct 2026 compared to 80.78 pound in Sept 0 2026 with an increase 8.4 %, while the average sale price was 77",
+      "detail": {
+       "price_egp": 80.78,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 77.05,
+      "raw": "77.05 جنيه (Oct 2025)",
+      "page": 7,
+      "kind": "price",
+      "quote": "8 pound in Sept 0 2026 with an increase 8.4 %, while the average sale price was 77.05 pound in Oct Months الشهـــــــور 2025 with an increase 13.6 %. Tilapia Fish / سمك بلطى-4 بلغ متوس",
+      "detail": {
+       "price_egp": 77.05,
+       "month": "Oct 2025"
+      }
+     },
+     {
+      "value": 97.92,
+      "raw": "97.92 جنيه (Oct 2026)",
+      "page": 7,
+      "kind": "price",
+      "quote": "درها2025 اكتوبر 60 The average sale price of one kg. Tilapia 30 Fish reached to 97.92 pound in Oct 2026 compared to 97.78 pound in Sept 2026 0 with an increase 0.1",
+      "detail": {
+       "price_egp": 97.92,
+       "month": "Oct 2026"
+      }
+     },
+     {
+      "value": 97.78,
+      "raw": "97.78 جنيه (Sept 2026)",
+      "page": 7,
+      "kind": "price",
+      "quote": "price of one kg. Tilapia 30 Fish reached to 97.92 pound in Oct 2026 compared to 97.78 pound in Sept 2026 0 with an increase 0.1 %, while the average sale price was",
+      "detail": {
+       "price_egp": 97.78,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 93.77,
+      "raw": "93.77 جنيه (Oct 2025)",
+      "page": 7,
+      "kind": "price",
+      "quote": "8 pound in Sept 2026 0 with an increase 0.1 %, while the average sale price was 93.77 pound in Oct 2025 Months الشهـــــــور with an increase 4.4 %. 3",
+      "detail": {
+       "price_egp": 93.77,
+       "month": "Oct 2025"
+      }
+     },
+     {
+      "value": 8.4,
+      "raw": "8.4 %",
+      "page": 7,
+      "quote": "e of one kg. Farm 40 chicken reached to 87.53 pound in Oct 2026 compared to 80.78 pound in Sept 0 2026 with an increase 8.4 %, while the average sale price was 77.05 pound in Oct Months الشهـــــــور 2025 with",
+      "kind": "rate"
+     },
+     {
+      "value": 13.6,
+      "raw": "13.6 %",
+      "page": 7,
+      "quote": "with an increase 8.4 %, while the average sale price was 77.05 pound in Oct Months الشهـــــــور 2025 with an increase 13.6 %. Tilapia Fish / سمك بلطى-4 بلغ متوسط سعـر بيع كيلو سمك كجم/بالجنيه سمك بلطى 2026 جن",
+      "kind": "rate"
+     },
+     {
+      "value": 0.1,
+      "raw": "0.1 %",
+      "page": 7,
+      "quote": "e of one kg. Tilapia 30 Fish reached to 97.92 pound in Oct 2026 compared to 97.78 pound in Sept 2026 0 with an increase 0.1 %, while the average sale price was 93.77 pound in Oct 2025 Months الشهـــــــور with",
+      "kind": "rate"
+     },
+     {
+      "value": 4.4,
+      "raw": "4.4 %",
+      "page": 7,
+      "quote": "with an increase 0.1 %, while the average sale price was 93.77 pound in Oct 2025 Months الشهـــــــور with an increase 4.4 %. 3",
+      "kind": "rate"
+     },
+     {
+      "value": 2026,
+      "raw": "2026 جنيه",
+      "page": 7,
+      "quote": "أهم املؤشرات العامة/اتبع Cont. Most important Indicators Farm chicken / دجاج مزارع-3 بلغ متوسط سعـر بيــع كيلو دجاج 2026 جنيه في شهـر اكتوبر87.53 مزارع كجم/بالجنيه دجاج مزارع جنيه فـي شهـر سبتمبر80.78 مقـاب",
+      "kind": "price"
+     },
+     {
+      "value": 2026,
+      "raw": "2026 جنيه",
+      "page": 7,
+      "quote": "الشهـــــــور 2025 with an increase 13.6 %. Tilapia Fish / سمك بلطى-4 بلغ متوسط سعـر بيع كيلو سمك كجم/بالجنيه سمك بلطى 2026 جنيه في شهـر اكتوبر97.92 بلطى L.E./K.G Tilapia Fish جنيه فـي شهـر سبتمبر97.78 مقـابـل",
+      "kind": "price"
+     },
+     {
+      "value": 90,
+      "raw": "90 جنيه",
+      "page": 7,
+      "quote": "97.92 بلطى L.E./K.G Tilapia Fish جنيه فـي شهـر سبتمبر97.78 مقـابـل 120 97.92 بينما كان٪0.1 بنـسبة زيادة قدرها2026 93.77 90 جنيه فــي شـهـر93.77 ســعـر البيع 97.78 .٪ 4.4 بنسبة زيادة قدرها2025 اكتوبر 60 The aver",
+      "kind": "price"
+     },
+     {
+      "value": 21.67,
+      "raw": "21.67 جنيه (Oct 2026)",
+      "page": 8,
+      "kind": "price",
+      "quote": "قـدرها .٪ 2.8 20 24.94 The average sale price of one kg Tomato 21.08 reached to 21.67 pound in Oct 2026 10 compared to 24.94 pound in Sept 2026 0 with a decrease 1",
+      "detail": {
+       "price_egp": 21.67,
+       "month": "Oct 2026"
+      }
+     },
+     {
+      "value": 24.94,
+      "raw": "24.94 جنيه (Sept 2026)",
+      "page": 8,
+      "kind": "price",
+      "quote": "price of one kg Tomato 21.08 reached to 21.67 pound in Oct 2026 10 compared to 24.94 pound in Sept 2026 0 with a decrease 13.1 % while the average sale price was 2",
+      "detail": {
+       "price_egp": 24.94,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 21.08,
+      "raw": "21.08 جنيه (Oct 2025)",
+      "page": 8,
+      "kind": "price",
+      "quote": "94 pound in Sept 2026 0 with a decrease 13.1 % while the average sale price was 21.08 pound in Oct 2025 with an increase 2.8 %. الشهـــــــورMonths -6زيت عباد الشم",
+      "detail": {
+       "price_egp": 21.08,
+       "month": "Oct 2025"
+      }
+     },
+     {
+      "value": 86.2,
+      "raw": "86.20 جنيه (Oct 2026)",
+      "page": 8,
+      "kind": "price",
+      "quote": "يادة قـدرها .٪9.7 40 The average sale price of 800 gm Sun Flower Oil reached to 86.20 pound in Oct 0 2026 compared to 85.55 pound in Sept 2026 with an increase 0.8 %",
+      "detail": {
+       "price_egp": 86.2,
+       "month": "Oct 2026"
+      }
+     },
+     {
+      "value": 85.55,
+      "raw": "85.55 جنيه (Sept 2026)",
+      "page": 8,
+      "kind": "price",
+      "quote": "price of 800 gm Sun Flower Oil reached to 86.20 pound in Oct 0 2026 compared to 85.55 pound in Sept 2026 with an increase 0.8 % while the average sale price was 78.",
+      "detail": {
+       "price_egp": 85.55,
+       "month": "Sept 2026"
+      }
+     },
+     {
+      "value": 40,
+      "raw": "40 ٪",
+      "page": 8,
+      "quote": "ـه فـي شـهـر اكتوبر بالجنيه/كجم طمــاطم 2026مقابـل 24.94جنيـه فــي شهـر L.E./K.G Tomato سبتمبر 2026بنسـبة انخفاض قـدرها 40 ٪13.1بينما كان متوسط ســـعـر البـيــع 30 21.08جـنـيه فـي شهـر اكتوبر 2025بنــسبة 21.67",
+      "kind": "rate"
+     },
+     {
+      "value": 13.1,
+      "raw": "13.1 %",
+      "page": 8,
+      "quote": "ice of one kg Tomato 21.08 reached to 21.67 pound in Oct 2026 10 compared to 24.94 pound in Sept 2026 0 with a decrease 13.1 % while the average sale price was 21.08 pound in Oct 2025 with an increase 2.8 %. ال",
+      "kind": "rate"
+     },
+     {
+      "value": 2.8,
+      "raw": "2.8 %",
+      "page": 8,
+      "quote": "4 pound in Sept 2026 0 with a decrease 13.1 % while the average sale price was 21.08 pound in Oct 2025 with an increase 2.8 %. الشهـــــــورMonths -6زيت عباد الشمس Sun Flower Oil / بلـــغ متوســط سـعر بيــع زيت",
+      "kind": "rate"
+     },
+     {
+      "value": 0.8,
+      "raw": "0.8 %",
+      "page": 8,
+      "quote": "ice of 800 gm Sun Flower Oil reached to 86.20 pound in Oct 0 2026 compared to 85.55 pound in Sept 2026 with an increase 0.8 % while the average sale price was 78.59 pound in الشهـــــــورMonths Oct 2025 with an",
+      "kind": "rate"
+     },
+     {
+      "value": 9.7,
+      "raw": "9.7 %",
+      "page": 8,
+      "quote": "26 with an increase 0.8 % while the average sale price was 78.59 pound in الشهـــــــورMonths Oct 2025 with an increase 9.7 %. 4",
+      "kind": "rate"
+     },
+     {
+      "value": 72,
+      "raw": "72%",
+      "page": 9,
+      "quote": "كجمk.g / عـــــــــدس مجــــــروش Dry Beans )(1.3 1.2 78.67 77.65 76.73 كجمk.g / فاصوليا جافة بلدي Unpacked Wheat Flour 72% 6.9 1.1 22.62 24.18 23.91 كجمk.g / دقيق قمح سائب ٪ 72 Unpacked Pasta 4.8 3.5 28.65 30.",
+      "kind": "rate"
+     }
+    ]
+   }
+  ]
  }
 }

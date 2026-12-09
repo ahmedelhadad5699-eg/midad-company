@@ -35,19 +35,92 @@ async function pdfText(buf) {
   }
 }
 
-// الأرقام: نسبة مئوية إنجليزية أو عربية، ومعاها الجملة اللي جت فيها.
+// الأرقام: نسبة مئوية إنجليزية أو عربية، أو سعر بالجنيه، ومعاها الجملة اللي جت فيها.
 const NUM_EN = /(\d+(?:[.,]\d+)?)\s*percent/gi;
 const NUM_AR = /(\d+(?:[.,]\d+)?)\s*[٪%]/g;
+// الأسعار المطلقة: النشرة بتاعة متوسط أسعار السلع بتكتب «87.53 جنيه» — ده الرقم اللي القناة محتاجاه.
+const NUM_EGP = /(\d+(?:[.,]\d+)?)\s*(?:جنيه|جنيها|جنيهاً|ج\.م|EGP|L\.E\.?)/gi;
+
+// PDF بيطلع الحروف العربية في صور العرض (presentation forms) فبتتقرا مقطعة؛ NFKC بيرجّعها عربي عادي.
+const norm = (t) => String(t || '').normalize('NFKC').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+
+// صف السعر في النشرة مكتوب بالإنجليزي كده:
+// "reached to 87.53 pound in Oct 2026 compared to 80.78 pound in Sept 2026 with an increase 8.4%,
+//  while the average sale price was 77.05 pound in Oct 2025 with an increase 13.6%."
+// بنقراه كصف كامل عشان الفترة (شهري/سنوي) تفضل مربوطة برقمها زي ما المصدر بيقول.
+// نص الـ PDF فيه بقايا تخطيط (أرقام صفحة وأسطر عربية بين الشهر والسنة)، فبنسيب مسافة صغيرة بينهم.
+const MY = String.raw`([A-Za-z]{3,9})\.?[\s\S]{0,60}?(\d{4})`;
+const PRICE_ROW = new RegExp(
+  String.raw`(\d+(?:\.\d+)?)\s*pound\s*in\s*` + MY +
+  String.raw`\s*compared to\s*(\d+(?:\.\d+)?)\s*pound\s*in\s*` + MY +
+  String.raw`\s*with an?\s*(increase|decrease)\s*(?:of\s*)?([\d.]+)\s*%` +
+  String.raw`[\s\S]{0,260}?(\d+(?:\.\d+)?)\s*pound\s*in\s*` + MY +
+  String.raw`\s*with an?\s*(increase|decrease)\s*(?:of\s*)?([\d.]+)\s*%`,
+  'gi');
+
+function priceRowsFromPage(flat, page) {
+  const out = [];
+  for (const m of flat.matchAll(PRICE_ROW)) {
+    const [all, price, mon, yr, prevPrice, prevMon, prevYr, dirMM, pctMM, agoPrice, agoMon, agoYr, dirYY, pctYY] = m;
+    out.push({
+      value: Number(price),
+      raw: `${price} جنيه (${mon} ${yr})`,
+      page,
+      kind: 'price',
+      quote: flat.slice(Math.max(0, m.index - 60), Math.min(flat.length, m.index + all.length + 10)).trim(),
+      detail: {
+        price_egp: Number(price), month: `${mon} ${yr}`,
+        prev_price_egp: Number(prevPrice), prev_month: `${prevMon} ${prevYr}`,
+        mom_pct: Number(pctMM), mom_dir: dirMM.toLowerCase(),
+        year_ago_price_egp: Number(agoPrice), year_ago_month: `${agoMon} ${agoYr}`,
+        yoy_pct: Number(pctYY), yoy_dir: dirYY.toLowerCase(),
+      },
+    });
+  }
+  return out;
+}
+
+// أي سعر مطلق في النص: «36.38 pound in Oct 2026» — بيغطي البنود اللي صفها اتقطع.
+const PRICE_SIMPLE = /(\d+(?:\.\d+)?)\s*pound\s*in\s*([A-Za-z]{3,9})\.?[\s\S]{0,40}?(\d{4})/gi;
 
 function figuresFromPage(text, page) {
-  const flat = text.replace(/\s+/g, ' ').trim();
+  const flat = norm(text).replace(/\s+/g, ' ').trim();
   const out = [];
-  for (const re of [NUM_EN, NUM_AR]) {
+  const seen = new Set();
+  const rows = priceRowsFromPage(flat, page);
+  const covered = new Set(rows.map((r) => r.value));
+  out.push(...rows);
+  // أرقام المقارنة (الشهر اللي فات والسنة اللي فاتت) بتتعلّم عشان محدش يستشهد بيها كسعر النهاردة.
+  const comparison = new Set();
+  for (const r of rows) {
+    if (r.detail?.prev_price_egp) comparison.add(r.detail.prev_price_egp);
+    if (r.detail?.year_ago_price_egp) comparison.add(r.detail.year_ago_price_egp);
+  }
+  for (const m of flat.matchAll(PRICE_SIMPLE)) {
+    const v = Number(m[1]);
+    if (covered.has(v)) continue;
+    covered.add(v);
+    out.push({
+      value: v,
+      raw: `${m[1]} جنيه (${m[2]} ${m[3]})`,
+      page,
+      kind: 'price',
+      quote: flat.slice(Math.max(0, m.index - 80), Math.min(flat.length, m.index + m[0].length + 60)).trim(),
+      detail: { price_egp: v, month: `${m[2]} ${m[3]}`, comparison: comparison.has(v) },
+    });
+  }
+  for (const re of [NUM_EN, NUM_AR, NUM_EGP]) {
     for (const m of flat.matchAll(re)) {
       const value = m[1].replace(',', '.');
-      const start = Math.max(0, m.index - 110);
-      const quote = flat.slice(start, Math.min(flat.length, m.index + 40)).trim();
-      out.push({ value: Number(value), raw: m[0].trim(), page, quote });
+      const start = Math.max(0, m.index - 120);
+      const quote = flat.slice(start, Math.min(flat.length, m.index + 90)).trim();
+      const raw = m[0].trim();
+      const isPrice = /جنيه|pound|EGP|L\.E/i.test(raw);
+      if (isPrice && covered.has(Number(value))) continue;
+      const key = `${raw}|${page}|${quote.slice(0, 40)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ value: Number(value), raw, page, quote, kind: isPrice ? 'price' : 'rate' });
     }
   }
   return out;
@@ -119,8 +192,54 @@ async function readNewsApi(doc) {
   return docs;
 }
 
+// النشرة الشهرية لمتوسط أسعار المستهلك لأهم السلع الغذائية: بنسأل الـ API عن آخر عدد،
+// بنجيب ملفه من نفس المضيف، وبنقرا الأسعار بالجنيه بالصفحة. المعرّف ثابت والعدد هو اللي بيتغيّر.
+async function readPublicationApi(doc) {
+  const cached = readCache(doc.id);
+  if (cached) return cached;
+  const metaRes = await fetch(`https://www.capmas.gov.eg:8080/api/Publication/SearchPublicationDetail?PublicationId=${doc.publicationId}`, {
+    headers: { 'User-Agent': UA, Accept: 'application/json', Origin: 'https://www.capmas.gov.eg', Referer: 'https://www.capmas.gov.eg/' },
+    signal: AbortSignal.timeout(45000),
+  });
+  if (!metaRes.ok) throw new Error(`HTTP ${metaRes.status} على بيانات النشرة`);
+  const meta = await metaRes.json();
+  const info = meta?.data || {};
+  if (!info.pdfUrl) throw new Error('مفيش ملف PDF للنشرة');
+  const buf = await fetchBytes(`https://www.capmas.gov.eg:8080${info.pdfUrl}`, 'https://www.capmas.gov.eg/');
+  const text = await pdfText(buf);
+  const entry = {
+    id: doc.id,
+    name_ar: `${doc.name_ar} — عدد ${info.studyPeriodAsString || ''}`.trim(),
+    url: `https://www.capmas.gov.eg/publications/${doc.publicationId}`,
+    date: String(info.releaseDate || '').slice(0, 10),
+    locator: 'صفحة',
+    figures: [],
+  };
+  text.split('\f').forEach((page, i) => {
+    if (!page.trim()) return;
+    entry.figures.push(...figuresFromPage(page, i + 1));
+  });
+  if (!entry.figures.length) entry.error = 'النشرة اتقرت بس مفيش أسعار في نصها';
+  const out = [entry];
+  writeCache(doc.id, out);
+  return out;
+}
+
 export async function readDocuments(docs = []) {
   const results = [];
+  for (const doc of docs) {
+    if (doc.type !== 'publication-api') continue;
+    try {
+      const got = await readPublicationApi(doc);
+      for (const g of got) {
+        if (!g.figures.length && !g.error) g.error = 'مفيش أرقام في النشرة';
+        results.push(g);
+      }
+    } catch (err) {
+      results.push({ id: doc.id, name_ar: doc.name_ar, url: `https://www.capmas.gov.eg/publications/${doc.publicationId}`, date: doc.date || '', figures: [], error: String(err.message).slice(0, 90) });
+    }
+  }
+  docs = docs.filter((d) => d.type !== 'publication-api');
   for (const doc of docs) {
     if (doc.type === 'news-api') {
       try {
@@ -157,11 +276,23 @@ export function documentsBlock(docs) {
   if (!docs?.length) return '';
   const lines = docs.map((d) => {
     if (d.error) return `- ${d.name_ar} (${d.url}): ${d.error} — ممنوع الاستشهاد بأي رقم منه في التشغيلة دي.`;
-    const figs = d.figures.slice(0, 14).map((f) => `   · ${f.raw} (${d.locator || 'صفحة'} ${f.page}) — «…${f.quote}…»`);
+    const sorted = [...d.figures].sort((a, b) => (b.kind === 'price') - (a.kind === 'price'));
+    const figs = sorted.slice(0, 16).map((f) => {
+      if (f.detail) {
+        const t = f.detail;
+        const sign = (dir) => (dir === 'decrease' ? '−' : '+');
+        const chg = t.mom_pct === undefined
+          ? ''
+          : ` — شهري ${sign(t.mom_dir)}${t.mom_pct}% عن ${t.prev_month} (كان ${t.prev_price_egp}) — سنوي ${sign(t.yoy_dir)}${t.yoy_pct}% عن ${t.year_ago_month} (كان ${t.year_ago_price_egp})`;
+        const head = t.comparison ? `سعر مقارنة (مش السعر الحالي) ${t.price_egp} جنيه في ${t.month}` : `سعر ${t.price_egp} جنيه في ${t.month}`;
+        return `   · ${head}${chg} — (${d.locator || 'صفحة'} ${f.page}) — «…${f.quote.slice(0, 190)}…»`;
+      }
+      return `   · ${f.raw}${f.kind === 'price' ? ' [سعر]' : ''} (${d.locator || 'صفحة'} ${f.page}) — «…${f.quote}…»`;
+    });
     return `- ${d.name_ar} — ${d.date || ''}\n${figs.join('\n')}`;
   });
   return `أرقام مقروءة من مستندات رسمية النهاردة (اقتباس حرفي بالصفحة):
 ${lines.join('\n')}
 
-قاعدة الاستشهاد: لو استخدمت رقم من دول، اكتب بعده بالظبط: [الجهة — اسم البيان والتاريخ — الصفحة/الفقرة رقم]. لو الرقم مش موجود فيهم، اكتب «مصدر غير متاح». ممنوع تقريب رقم أو تغيير نسبته.`;
+قاعدة الاستشهاد (إلزامية): الرقم ما يدخلش السكريبت غير لو هو من اللي فوق، ومكتوب بعده بالظبط: [الجهة — اسم البيان والتاريخ — الصفحة/الفقرة رقم]. الرقم اللي مش من اللي فوق بيتشال من السكريبت والجملة بتتكتب من غيره — ممنوع تكتب «مصدر غير متاح» في سكريبت أو على الشاشة. النسب المئوية بتتكتب بالفترة اللي المصدر بيقولها بالظبط: شهري عن الشهر اللي قبله، أو سنوي عن نفس الشهر من السنة اللي فاتت. ممنوع تقريب رقم أو تحويل نسبة من فترة لفترة.`;
 }
