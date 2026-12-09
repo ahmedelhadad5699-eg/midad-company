@@ -793,27 +793,119 @@ function fallbackFinal(list) {
   return `${head}\n${body}\n${missing.length ? `\n_خطوات ما كملتش: ${missing.join('، ')}_\n` : ''}`;
 }
 
-log('③ سالم بيجمّع النتيجة النهائية…');
-if (budgetStopAt) {
-  log(`✗ ميزانية التشغيلة خلصت عند «${budgetStopAt}» — مفيش تجميع، والتشغيلة بتفشل بصوت عالي`);
-}
-// provider هنا لازم يكون اسم مزوّد حقيقي؛ قبل كده كان سلسلة نصية فكان بيتحوّل لمزوّد تاني ويوقع التشغيلة.
-let finalRes = null;
-try {
-  if (budgetStopAt) throw new Error('ميزانية التشغيلة خلصت');
-  finalRes = await callModel({
+// ③ التجميع قسم قسم: كل قسم نداء قصير لوحده، فمفيش نداء واحد مطالب يطلّع ٧٠٠ كلمة ويقطع في نصها.
+// لو قسم رجع مقطوع، بنعيد القسم نفسه على مزوّد تاني — مش التشغيلة كلها.
+const FINAL_SECTIONS = [
+  { key: 'القرار', ask: '٣ لـ ٥ نقط، كل نقطة سطر واحد: إيه اللي اتقرر فعلاً بناءً على شغل الفريق.' },
+  { key: 'اللي هيتعمل النهاردة', ask: 'قائمة مرقّمة من ٣ لـ ٦ بنود، كل بند فيه المسؤول بالاسم.' },
+  { key: 'الأرقام', ask: 'الأرقام اللي جت من الفريق بمصدرها وتاريخها وصفحتها زي ما وصلت، أو سطر واحد: «مفيش رقم مؤكد».' },
+  { key: 'الخطر الأول', ask: 'سطرين بالكتير عن أكبر خطر على التنفيذ.' },
+  { key: 'الخطوة الجاية', ask: 'سطر واحد بس.' },
+];
+
+const sectionContext = `التوجيه من صاحب الشركة:
+"""
+${directive}
+"""
+
+هدف المهمة: ${state.plan.objective}
+
+${memoryBlock}
+
+شغل الفريق:
+
+${steps.map((s) => `## ${s.name} — ${s.role} (فريق ${s.team_name})\n${s.failed ? `[مخرج ناقص: ${s.error}]` : clip(s.output, 1800)}`).join('\n\n')}`;
+
+// القسم مقطوع لو النص أقصر من إنه يبقى قسم، أو آخر حرف مش علامة إتمام.
+const sectionCut = (t) => {
+  const s = String(t || '').trim();
+  if (s.length < 40) return true;
+  return !'.!?:؟»)]*"'.includes(s.slice(-1));
+};
+
+const geminiOn = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_ENABLED === '1');
+const otherProvider = (served) => (served === 'nvidia' ? (geminiOn ? 'gemini' : 'pollinations') : 'nvidia');
+
+async function assembleSection(sec, written) {
+  const user = `${sectionContext}
+
+الأقسام اللي اتكتبت قبله:
+${written.length ? written.map((w) => `## ${w.key}\n${w.text}`).join('\n\n') : 'مفيش — إنت أول قسم.'}
+
+اكتب قسم «${sec.key}» بس، بالعربي المصري: ${sec.ask}
+ممنوع تكتب أي قسم تاني، وممنوع عنوان غير «${sec.key}»، وممنوع مقدمات. اقتبس الرقم بمصدره وصفحته زي ما وصل، ومتخترعش رقم. آخر سطر لازم يكون جملة كاملة.`;
+  const res = await callModel({
     system: FINAL_SYSTEM,
-    user: finalPrompt(steps),
+    user,
     temperature: 0.4,
-    maxTokens: 6000,
+    maxTokens: 900,
+    timeoutMs: 120000,
     provider: prov.name,
     model: prov.model,
   });
   calls += 1;
-  servedBy.add(finalRes.provider || prov.name);
-  modelsUsed.add(finalRes.model || prov.model);
-  tokensIn += finalRes.usage.in;
-  tokensOut += finalRes.usage.out;
+  tokensIn += res.usage.in;
+  tokensOut += res.usage.out;
+  servedBy.add(res.provider || prov.name);
+  modelsUsed.add(res.model || prov.model);
+  let best = res;
+  let retried = false;
+  if (sectionCut(res.text)) {
+    const alt = otherProvider(res.provider || prov.name);
+    log(`   ↺ قسم «${sec.key}» مقطوع (آخر حرف «${String(res.text || '').trim().slice(-1)}») — إعادة على ${alt}`);
+    try {
+      const again = await callModel({
+        system: FINAL_SYSTEM,
+        user: `${user}\n\nالرد اللي قبله اتقطع في النص. اكتب أقصر وأكمل: أقصى ٣ سطور للقسم ده.`,
+        temperature: 0.3,
+        maxTokens: 700,
+        timeoutMs: 120000,
+        provider: alt,
+      });
+      calls += 1;
+      tokensIn += again.usage.in;
+      tokensOut += again.usage.out;
+      servedBy.add(again.provider || alt);
+      modelsUsed.add(again.model || '');
+      retried = true;
+      if (!sectionCut(again.text) || String(again.text).trim().length > String(res.text).trim().length) best = again;
+    } catch (err) {
+      log(`   … إعادة قسم «${sec.key}» فشلت (${String(err.message).slice(0, 60)}) — بناخد اللي معانا`);
+    }
+  }
+  return {
+    key: sec.key,
+    text: String(best.text || '').trim().replace(/^##+\s*/, '').replace(/^\*\*[^*]{2,40}\*\*\s*/, ''),
+    provider: best.provider || prov.name,
+    retried,
+  };
+}
+
+log('③ سالم بيجمّع النتيجة النهائية قسم قسم…');
+if (budgetStopAt) {
+  log(`✗ ميزانية التشغيلة خلصت عند «${budgetStopAt}» — مفيش تجميع، والتشغيلة بتفشل بصوت عالي`);
+}
+let finalRes = null;
+const finalSections = [];
+let secIn = 0;
+let secOut = 0;
+try {
+  if (budgetStopAt) throw new Error('ميزانية التشغيلة خلصت');
+  for (const sec of FINAL_SECTIONS) {
+    const before = { in: tokensIn, out: tokensOut };
+    const out = await assembleSection(sec, finalSections);
+    secIn += tokensIn - before.in;
+    secOut += tokensOut - before.out;
+    finalSections.push(out);
+    log(`   ✓ قسم «${sec.key}» — ${out.text.split(/\s+/).length} كلمة${out.retried ? ' · بعد إعادة على مزوّد تاني' : ''}`);
+  }
+  finalRes = {
+    text: finalSections.map((s) => `## ${s.key}\n${s.text}`).join('\n\n'),
+    usage: { in: secIn, out: secOut },
+    provider: [...servedBy].join(' → '),
+    model: [...modelsUsed].join(' → '),
+    sections: finalSections.map((s) => ({ key: s.key, provider: s.provider, retried: s.retried, words: s.text.split(/\s+/).length })),
+  };
 } catch (err) {
   // مخرج نهائي بديل من مخرجات الخطوات نفسها: التشغيلة ما تسقطش لو التجميع فشل.
   finalRes = { text: fallbackFinal(steps), usage: { in: 0, out: 0 }, provider: 'fallback', model: 'none' };
@@ -870,7 +962,7 @@ const run = {
     feed_data: s.feed_data ? { topic: s.feed_data.topic, items: s.feed_data.items } : null,
     official: s.official_data ? s.official_data.sources.map((x) => ({ id: x.id, name: x.name_ar, url: x.url, count: x.items.length, error: x.error || null })) : null,
   })),
-  final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text, note: finalRes.note || null },
+  final: { author: 'salem', name: 'سالم', role: 'مدير المنتج والتقنية', output: finalRes.text, note: finalRes.note || null, sections: finalRes.sections || null },
   stats: {
     waves: waves.length,
     step_failures: stepFailures,
