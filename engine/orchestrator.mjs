@@ -612,7 +612,7 @@ const MAX_SEND_BACKS = Number(process.env.MAX_SEND_BACKS || 1);
 // سقف زمن للتشغيلة كلها. المراجعة ما بتتخطاش أبداً لأجل الوقت: المدير هو خط الدفاع الوحيد
 // قبل صاحب الشركة. لو السقف خلص، التشغيلة بتوقف وتفشل بصوت عالي عند الخطوة اللي وقفت عندها —
 // تشغيلة فاشلة بتتعاد، وشغل عدّى من غير مراجعة ما بيتصلحش.
-const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 900000);
+const RUN_BUDGET_MS = Number(process.env.RUN_BUDGET_MS || 1500000);
 const overBudget = () => Date.now() - t0 > RUN_BUDGET_MS;
 let sendBacks = 0;
 // كل إرجاع من مدير بيتحوّل لقاعدة في القاعدة، والوكيل بيقراها قبل ما يشتغل بعد كده.
@@ -791,7 +791,7 @@ function fallbackFinal(list) {
     .map((s) => `## ${s.name} — ${s.role}\n${s.output}`)
     .join('\n\n');
   const missing = list.filter((s) => !s.output).map((s) => s.name);
-  return `${head}\n${body}\n${missing.length ? `\n_خطوات ما كملتش: ${missing.join('، ')}_\n` : ''}`;
+  return `${head}\n${body}\n${missing.length ? `\n_خطوات ما كملتش: ${missing.join('، ')}_\n` : ''}\nالتسليم ده اتبني من مخرجات الفريق نفسها لأن التجميع ما كملش.`;
 }
 
 // ③ التجميع قسم قسم: كل قسم نداء قصير لوحده، فمفيش نداء واحد مطالب يطلّع ٧٠٠ كلمة ويقطع في نصها.
@@ -839,7 +839,7 @@ ${written.length ? written.map((w) => `## ${w.key}\n${w.text}`).join('\n\n') : '
     system: FINAL_SYSTEM,
     user,
     temperature: 0.4,
-    maxTokens: 900,
+    maxTokens: 1200,
     timeoutMs: 120000,
     provider: prov.name,
     model: prov.model,
