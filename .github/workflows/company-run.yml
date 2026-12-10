@@ -11,6 +11,11 @@ on:
         required: false
         default: ''
         type: string
+      mode:
+        description: 'brief = بريف محسوب (أرقام متحققة + جدول لقطات ٦٠ ثانية). فاضية = المسار القديم'
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: write
   actions: write
@@ -38,6 +43,7 @@ jobs:
           GEMINI_ENABLED: '1'
           DIRECTIVE: ${{ inputs.directive }}
           MODEL: ${{ inputs.model }}
+          MODE: ${{ inputs.mode }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_REQUIRED: '1'
