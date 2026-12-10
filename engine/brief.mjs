@@ -75,7 +75,8 @@ function cite(set, row) {
 
 // جملة الرقم: الرقم والوحدة والقوس مثبتين، والكاتب بيكتب حواليهم بس.
 function slot(set, row) {
-  return `«${row.item} ______ ${n2(row.value)} ${row.unit} ______ [${cite(set, row)}]»`;
+  const unit = row.unit === '%' ? '%' : ` ${row.unit}`;
+  return `«${row.item} ______ ${n2(row.value)}${unit} ______ [${cite(set, row)}]»`;
 }
 
 function pickShots(v) {
@@ -147,7 +148,7 @@ export function buildBrief({ directive, set, v, now = new Date() }) {
   L.push('|---|---|---|---|');
   for (const s of shots) {
     const from = shots.slice(0, s.i - 1).reduce((a, x) => a + x.seconds, 0);
-    L.push(`| ${s.i} | ${from}–${from + s.seconds} | ${s.row?.shot || s.label} | ${s.row ? `${n2(s.row.value)} ${s.row.unit} — ص ${s.row.page}` : 'من غير رقم'} |`);
+    L.push(`| ${s.i} | ${from}–${from + s.seconds} | ${s.row?.shot || s.label} | ${s.row ? `${n2(s.row.value)}${s.row.unit === '%' ? '%' : ' ' + s.row.unit} — ص ${s.row.page}` : 'من غير رقم'} |`);
   }
   L.push('');
   L.push('المجموع: ٦٠ ثانية بالظبط.');
