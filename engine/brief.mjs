@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveRun } from './memory.mjs';
+import { setFromDocs } from './tables.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIG_DIR = path.join(HERE, '..', 'company', 'figures');
 
-const SECONDS = [5, 7, 7, 7, 7, 7, 7, 13]; // ٦٠ بالظبط
+const SECONDS = [5, 7, 7, 7, 7, 7, 7, 13]; // ٦٠ بالظبط (٨ لقطات)
+const SECONDS_9 = [5, 6, 6, 6, 6, 6, 6, 6, 13]; // ٦٠ بالظبط (٩ لقطات: بروفايل الفايدة)
 const TOTAL = 60;
 
 export function loadFigureSet(month) {
@@ -29,10 +31,11 @@ export function verifyFigureSet(set, docs) {
     const d = (docs || []).find((x) => x.name_ar === docName);
     return d?.pages?.[pageNo - 1] || '';
   };
+  // الرقم في JS بيفقد الصفر الأخير (131.7)، والنشرة بتطبعه (131.70) — الأصفار في الآخر اختيارية.
   const printed = (v) => {
     const t = String(v);
     const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`(^|[^\\d.])${esc}([^\\d]|$)`);
+    return new RegExp(`(^|[^\\d.])${esc}0*([^\\d]|$)`);
   };
   // التحقق على مرحلتين: (١) الرقم موجود في المستخرج على الصفحة المتوقعة،
   // أو (٢) الرقم مطبوع فعلًا في نص الصفحة نفسها. التانية بتغطي الصفحات اللي
@@ -79,7 +82,11 @@ function slot(set, row) {
   return `«${row.item} ______ ${n2(row.value)}${unit} ______ [${cite(set, row)}]»`;
 }
 
-function pickShots(v) {
+function clipTopic(t) {
+  return String(t || '').replace(/^(اعمل|اكتب|جهّز|حضّر)\s+/u, '').replace(/شورت\s*٦٠\s*ثانية\s*(لقناة[^:：]*[:：])?/u, '').replace(/^[:：\s]+/u, '').replace(/[.؟!]+$/u, '').trim().slice(0, 90) || 'الموضوع';
+}
+
+function pickShots(v, topic) {
   const prices = v.figures.filter((f) => f.verified);
   const used = new Set();
   // الرقم بإشارته: النازل بيبقى سالب، فالمقارنة واحدة لكل البنود.
@@ -91,7 +98,17 @@ function pickShots(v) {
     return c;
   };
   const shots = [];
-  shots.push({ label: 'هوك', text: 'سؤال مباشر عن فلوس المرتب: راحت فين الشهر ده؟ من غير أي رقم.', row: null });
+  const ratesTopic = /فايدة|فوائد|بنك|قرض|تمويل|قسط|أقساط|إيداع|إقراض/u.test(String(topic || ''));
+  // الهوك والقفلة من التوجيه نفسه: البريف بيتنقل لموضوع تاني من غير ما يتعدل كوده.
+  const hook = `سؤال مباشر على الموضوع: ${clipTopic(topic)}؟ من غير أي رقم.`;
+  shots.push({ label: 'هوك', text: hook, row: null });
+  if (ratesTopic && v.rates.length >= 2) {
+    // موضوع فايدة: الفايدة الأول، والغلاء سياق بعدها.
+    const lend = v.rates.find((r) => /إقراض/.test(r.item)) || v.rates[0];
+    const dep = v.rates.find((r) => /إيداع/.test(r.item)) || v.rates[1];
+    shots.push({ label: 'سعر الإقراض', text: `الفايدة اللي بتتحسب على القرض: ${lend.item} ${rateNum(lend.value)}%.`, row: lend });
+    shots.push({ label: 'سعر الإيداع', text: `والفايدة اللي بتاخدها على الإيداع: ${dep.item} ${rateNum(dep.value)}%.`, row: dep });
+  }
   const topMom = takeBest(sMom, (f) => sMom(f) > 0);
   shots.push({ label: 'أعلى زيادة شهرية', text: topMom ? `أكبر زيادة في شهر واحد: ${topMom.item} ${sign(topMom.momDir)}${pct(topMom.mom)}% عن الشهر اللي فات.` : '', row: topMom });
   const secondMom = takeBest(sMom, (f) => sMom(f) > 0);
@@ -103,13 +120,17 @@ function pickShots(v) {
   const biggest = takeBest((f) => f.value);
   shots.push({ label: 'أغلى بند في القايمة', text: biggest ? `وأغلى حاجة في القايمة: ${biggest.item}.` : '', row: biggest });
   const rate = v.rates.find((r) => r.verified) || v.rates[0];
-  shots.push({ label: 'الفايدة', text: rate ? `والفايدة لسه عالية: ${rate.item} ${rateNum(rate.value)}%.` : '', row: rate });
+  if (!(ratesTopic && v.rates.length >= 2)) {
+    shots.push({ label: 'الفايدة', text: rate ? `والفايدة لسه عالية: ${rate.item} ${rateNum(rate.value)}%.` : '', row: rate });
+  }
   shots.push({ label: 'قفلة', text: 'جملة واحدة يقول فيها المشاهد يعمل إيه دلوقتي.', row: null });
-  return shots.map((s, i) => ({ ...s, i: i + 1, seconds: SECONDS[i] }));
+  const grid = shots.length === 9 ? SECONDS_9 : SECONDS;
+  if (shots.length !== grid.length) throw new Error(`عدد اللقطات ${shots.length} مش متوافق مع شبكة الثواني`);
+  return shots.map((s, i) => ({ ...s, i: i + 1, seconds: grid[i] }));
 }
 
 export function buildBrief({ directive, set, v, now = new Date() }) {
-  const shots = pickShots(v);
+  const shots = pickShots(v, directive);
   const sum = shots.reduce((a, s) => a + s.seconds, 0);
   if (sum !== TOTAL) throw new Error(`اللقطات بتجمع ${sum} ثانية مش ${TOTAL}`);
   const rows = v.figures.slice().sort((a, b) => Number(b.verified) - Number(a.verified) || b.value - a.value);
@@ -170,13 +191,16 @@ export function buildBrief({ directive, set, v, now = new Date() }) {
   L.push('- ممنوع رقم مش في بلوك الأرقام فوق.');
   L.push('- ممنوع «أعلى» من غير تحديد أعلى في إيه، وممنوع خلط النسبة الشهرية بالسنوية.');
   L.push('- الجملة اللي فيها رقم من غير قوس بتتشال هي والقوس اللي معاها لوحدها.');
+  L.push('- ممنوع رقم على صفحة مش مقروءة: التحقق لازم يثبت إن الرقم مطبوع على الصفحة دي. الرقم اللي الصفحة بتاعته مش مقروءة ما بيتسلّمنش أصلًا.');
   L.push('');
   return { markdown: L.join('\n'), shots, sum, verifiedCount: v.verifiedCount, staleCount: v.staleCount };
 }
 
 // تشغيلة كاملة في وضع البريف: بتقرا الأرقام، بتتحقق، بتكتب brief.md وfinal.md، وبتحفظ السجل.
 export function writeBriefRun({ runId, RUNS, directive, docs, job, org, log = () => {}, month }) {
-  const set = loadFigureSet(month);
+  // الأصل: الاستخراج من نص الصفحات نفسها (مفيش خطوة بشرية شهرية). الملف المراجَع
+  // بيتستخدم بس لو اتحدد بالاسم، للطوارئ أو المقارنة.
+  const set = process.env.BRIEF_FIGURES ? loadFigureSet(month) : setFromDocs(docs, { month });
   const v = verifyFigureSet(set, docs);
   const minOk = 6;
   if (process.env.BRIEF_DEBUG === '1') {

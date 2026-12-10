@@ -493,7 +493,8 @@ if ((process.env.MODE || '').toLowerCase() === 'brief') {
     timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hour12: false,
   }).format(new Date()).replace(' ', 'T').replace(':', '');
-  const briefRunId = `${bstamp}-brf`;
+  // لاحقة عشوائية: تشغيلتين في نفس الدقيقة كانوا بيكتبوا في نفس المجلد ويطمروا بعض.
+  const briefRunId = `${bstamp}-${Math.random().toString(36).slice(2, 6)}-brf`;
   log('① وضع البريف: قراءة البيان الرسمي، مفيش توزيع ومفيش كتابة بموديل');
   let bdocs = [];
   if ((SOURCES.documents || []).length) {
