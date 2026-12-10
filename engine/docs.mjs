@@ -273,26 +273,30 @@ export async function readDocuments(docs = []) {
 
 // بلوك بيتحط في تعليمات الوكيل: الأرقام بالاقتباس، ولو مفيش، بنقول مفيش.
 export function documentsBlock(docs) {
+  // بلوك مختصر: الطبقة المجانية عندها سقف توكنز لكل طلب (Groq ٨٠٠٠ في الدقيقة)،
+  // و٨٧ رقم مقتبس بيعدّي السقف ويرجّع 413 بدل رد. ٦ أرقام لكل مستند واقتباس قصير بيفي بالغرض.
   if (!docs?.length) return '';
-  const lines = docs.map((d) => {
-    if (d.error) return `- ${d.name_ar} (${d.url}): ${d.error} — ممنوع الاستشهاد بأي رقم منه في التشغيلة دي.`;
+  const seen = new Set();
+  const lines = [];
+  for (const d of docs) {
+    if (seen.has(d.id)) continue;
+    seen.add(d.id);
+    if (d.error) { lines.push(`- ${d.name_ar} (${d.url}): ${d.error} — ممنوع الاستشهاد بأي رقم منه.`); continue; }
     const sorted = [...d.figures].sort((a, b) => (b.kind === 'price') - (a.kind === 'price'));
-    const figs = sorted.slice(0, 16).map((f) => {
-      if (f.detail) {
-        const t = f.detail;
+    const figs = sorted.slice(0, 6).map((f) => {
+      const t = f.detail;
+      if (t && t.mom_pct !== undefined) {
         const sign = (dir) => (dir === 'decrease' ? '−' : '+');
-        const chg = t.mom_pct === undefined
-          ? ''
-          : ` — شهري ${sign(t.mom_dir)}${t.mom_pct}% عن ${t.prev_month} (كان ${t.prev_price_egp}) — سنوي ${sign(t.yoy_dir)}${t.yoy_pct}% عن ${t.year_ago_month} (كان ${t.year_ago_price_egp})`;
-        const head = t.comparison ? `سعر مقارنة (مش السعر الحالي) ${t.price_egp} جنيه في ${t.month}` : `سعر ${t.price_egp} جنيه في ${t.month}`;
-        return `   · ${head}${chg} — (${d.locator || 'صفحة'} ${f.page}) — «…${f.quote.slice(0, 190)}…»`;
+        return `   · ${t.price_egp} جنيه في ${t.month} — شهري ${sign(t.mom_dir)}${t.mom_pct}% عن ${t.prev_month} — سنوي ${sign(t.yoy_dir)}${t.yoy_pct}% عن ${t.year_ago_month} (صفحة ${f.page})`;
       }
-      return `   · ${f.raw}${f.kind === 'price' ? ' [سعر]' : ''} (${d.locator || 'صفحة'} ${f.page}) — «…${f.quote}…»`;
+      if (t) return `   · ${t.price_egp} جنيه في ${t.month}${t.comparison ? ' [سعر مقارنة]' : ''} (صفحة ${f.page})`;
+      return `   · ${f.raw} (صفحة ${f.page}) — «…${String(f.quote).slice(0, 90)}…»`;
     });
-    return `- ${d.name_ar} — ${d.date || ''}\n${figs.join('\n')}`;
-  });
-  return `أرقام مقروءة من مستندات رسمية النهاردة (اقتباس حرفي بالصفحة):
+    lines.push(`- ${d.name_ar} — ${d.date || ''}\n${figs.join('\n')}`);
+  }
+  return `أرقام مقروءة من مستندات رسمية النهاردة:
 ${lines.join('\n')}
 
-قاعدة الاستشهاد (إلزامية): الرقم ما يدخلش السكريبت غير لو هو من اللي فوق، ومكتوب بعده بالظبط: [الجهة — اسم البيان والتاريخ — الصفحة/الفقرة رقم]. الرقم اللي مش من اللي فوق بيتشال من السكريبت والجملة بتتكتب من غيره — ممنوع تكتب «مصدر غير متاح» في سكريبت أو على الشاشة. النسب المئوية بتتكتب بالفترة اللي المصدر بيقولها بالظبط: شهري عن الشهر اللي قبله، أو سنوي عن نفس الشهر من السنة اللي فاتت. ممنوع تقريب رقم أو تحويل نسبة من فترة لفترة.`;
+قاعدة: الرقم ما يدخلش السكريبت غير لو هو من اللي فوق، ومكتوب بعده [الجهة — البيان والتاريخ — الصفحة]. اللي مش من فوق بيتشال والجملة تتكتب من غيره. النسب بالفترة اللي المصدر بيقولها (شهري/سنوي) زي ما هي.`;
 }
+

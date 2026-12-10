@@ -341,9 +341,11 @@ function stepPrompt(step, steps) {
 
 شكل المخرج (إلزامي — سكريبت كامل بيتصور من غير أي بحث زيادة):
 - هوك في سطرين، أول ثانيتين.
-- ١٢ مشهد بالظبط، كل مشهد ٥ ثواني، من الثانية ٠ لحد ٦٠، بالشكل ده: «المشهد N [الثانية X–Y] — اللقطة بالموبايل — النص على الشاشة — التعليق الصوتي».
+- ٨ مشاهد بالظبط، من الثانية ٠ لحد ٦٠، بالشكل ده: «المشهد N [الثانية X–Y] — اللقطة بالموبايل — النص على الشاشة — التعليق الصوتي».
 - التعليق الصوتي جُمل كاملة بتتقال بصوت عالي، مش وصف لقطة ومش «لقطة قريبة لإيد». الوصف بيتكتب في خانة اللقطة بس.
 - كل رقم في التعليق أو على الشاشة معاه قوس مصدره: [الجهة — البيان والتاريخ — الصفحة/الفقرة].
+- الرقم والقوس في نفس الجملة: ممنوع جملة فيها رقم من غير قوس، وممنوع قوس لوحده من غير رقم قبله. الشكل الإلزامي لجملة الرقم: «كيلو الفول ٥٨٫٢٩ جنيه [الجهاز المركزي للتعبئة العامة والإحصاء — نشرة ٧١ عدد ١٠ — ٢٠٢٦-١١-١٥ — صفحة ٦]».
+- ٣ مشاهد على الأقل فيهم سعر أو نسبة موثقة بالشكل ده من بلوك المستندات.
 - قفلة في آخر مشهد: جملة واحدة يقول فيها المشاهد يعمل إيه دلوقتي.
 ممنوع تقف في نص المشاهد: السكريبت لازم يوصل للثانية ٦٠.`
       : step.agent === 'yassin'
@@ -538,6 +540,29 @@ if (!steps) {
   steps = validatePlan(planJson);
   planFallback = true;
 }
+
+// اختبار خطوة واحدة: ONLY_AGENT=karim بيخلي التشغيلة تشغّل وكيل واحد بس وتسجّل مخرجه
+// زي ما هو من غير تجميع، عشان نختبر مسار طويل (سكريبت ٦٠ ثانية) من غير تشغيلة كاملة.
+const onlyAgent = process.env.ONLY_AGENT || '';
+const onlyStep = Boolean(onlyAgent && agentById.get(onlyAgent));
+if (onlyStep) {
+  const a = agentById.get(onlyAgent);
+  steps = [{
+    id: 's1',
+    agent: a.id,
+    name: a.name,
+    team: a.team,
+    team_name: teamById.get(a.team) ? teamById.get(a.team).name_ar : '',
+    role: a.role,
+    task: 'اكتب سكريبت تعليق صوتي ٦٠ ثانية لقناة على قد الراتب عن مرتب الموظف المصري: ٨ مشاهد من الثانية ٠ لحد ٦٠، وكل رقم جوه جملته ومعه قوس مصدره.',
+    why: 'اختبار مسار السكريبت الطويل',
+    depends_on: [],
+    output: '',
+    usage: { in: 0, out: 0 },
+    ms: 0,
+  }];
+  log(`  ⚙ اختبار خطوة واحدة: ${a.name} بس`);
+}
 state.plan = { objective: String(planJson.objective || '').trim(), audience: String(planJson.audience || '').trim() };
 
 // معرّف التشغيلة من وقت البداية: بيتسجل في القاعدة قبل أول نداء موديل، فالتشغيلة بتتعرف
@@ -678,6 +703,7 @@ const REVIEW_SYSTEM = (manager, teamName) => `إنت ${manager.name}، ${manager
 بترفض لو فيه رقمين مختلفين لنفس الحاجة في المخرج من غير ما يكون واحد منهم مختار ومصدره مكتوب.
 بترفض أي شخصية مخترعة أو عالم خيالي في بريف قناة واقعية (سكريبت/أسعار/مرتب): البريف ده ناس حقيقية وأسعار حقيقية.
 بترفض كمان لو المخرج بيتكلم عن نفسه أو عن العملية بدل ما يسلم النتيجة نفسها.
+لو المهمة سكريبت لقناة أسعار أو مرتب، سكريبت من غير رقم موثق واحد (سعر أو نسبة بمصدره) مرفوض: العموميات مش سكريبت.
 بتقبل لو صاحب الشركة يقدر يتصرف بالمخرج زي ما هو.
 ردك JSON بس، بالشكل ده بالظبط:
 {"verdict":"pass","problem":"","fix":""}
@@ -733,7 +759,7 @@ ${clip(step.output, 1800)}
 // تشغيلة قبل كده سجّلت نجاح وسكريبت ٦٠ ثانية وقف عند الثانية ٥، والمدير قبِله — الفلتر لازم
 // يبقى هنا كمان، مش في التجميع بس.
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const toLatin = (x) => String(x || '').replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
+const toLatin = (x) => String(x || '').replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).replace(/[\u2010-\u2015\u2212\uFE58\uFE63]/g, '-');
 
 function stepAskSeconds(step) {
   // الأرقام في النص العربي هندية (٦٠ مش 60)، و\d مش بيقراها — لازم تتحول قبل القراءة،
@@ -752,6 +778,7 @@ function stepAskSeconds(step) {
 
 function stepGate(step) {
   const t = String(step.output || '').trim();
+  if (step.incomplete) return { problem: `المخرج ناقص: ${step.incomplete}`, fix: 'كمّل الجزء التاني لحد آخر الثانية المطلوبة.' };
   if (t.length < 200) return { problem: 'المخرج أقصر من إنه ينفع', fix: 'كمّل المخرج كامل.' };
   const last = t.slice(-1);
   if (!'.!؟:»)]*|٪%'.includes(last)) {
@@ -768,7 +795,10 @@ function stepGate(step) {
     for (const m of flat.matchAll(/\[\s*(\d{1,3})\s*(?:–|—|-)\s*(\d{1,3})\s*\]/g)) ends.push(Number(m[2]));
     for (const m of flat.matchAll(/(\d{1,3})\s*(?:–|—|-)\s*(\d{1,3})\s*ثانية/g)) ends.push(Number(m[2]));
     const maxEnd = ends.length ? Math.max(...ends) : 0;
-    if (maxEnd && maxEnd < need * 0.85) {
+    if (!ends.length) {
+      return { problem: `المخرج مفيهوش مؤشرات زمنية للمشاهد (المطلوب ${need} ثانية)`, fix: 'اكتب كل مشهد بتوقيته بالثانية من ٠ لحد ' + need + '.' };
+    }
+    if (maxEnd < need * 0.85) {
       return { problem: `المخرج وقف عند الثانية ${maxEnd} من ${need}`, fix: `كمّل لحد الثانية ${need} بقفلة، ومتسيبش المشاهد ناقصة.` };
     }
   }
@@ -779,7 +809,7 @@ function stepGate(step) {
   return null;
 }
 
-// الطلب الطويل (٤٥ ثانية أو أكتر) بيتقسم على نداءين: ١–٦ و٧–١٢، وبعدها بنلزقهم.
+// الطلب الطويل (٤٥ ثانية أو أكتر) بيتقسم على نداءين: ٠–٣٠ و٣٠–٦٠، وبعدها بنلزقهم.
 // الفري تاير بيقطع الرد الواحد عند حدود ٧ عناصر مهما رفعنا السقف، والرفع بس بيحرّك الحيطة.
 async function callSplit(step, args, ask) {
   const half = Math.round(ask / 2);
@@ -793,7 +823,7 @@ async function callSplit(step, args, ask) {
   try {
     b = await callModel({
       ...args,
-      user: `${args.user}\n\nالجزء الأول اللي اتكتب:\n<<<\n${a.text}\n>>>\n\nاكتب الجزء التاني بس: من الثانية ${half} لحد ${ask}، وبعده القفلة. كمّل من غير ما تعيد الجزء الأول.`,
+      user: `${args.user}\n\nآخر اللي اتكتب في الجزء الأول:\n<<<\n${String(a.text).slice(-600)}\n>>>\n\nاكتب الجزء التاني بس: من الثانية ${half} لحد ${ask}، وبعده القفلة. كمّل من غير ما تعيد الجزء الأول، ومتكررش اللي فوق.`,
       maxTokens: 1400,
       timeoutMs: 150000,
     });
@@ -801,6 +831,7 @@ async function callSplit(step, args, ask) {
     log(`   … النص التاني من ${step.name} فشل (${String(err.message).slice(0, 50)}) — بنكمّل بالأول`);
   }
   return {
+    incomplete: !b,
     text: [a.text, b ? b.text : ''].filter(Boolean).join('\n\n').trim(),
     usage: { in: (a.usage?.in || 0) + (b?.usage?.in || 0), out: (a.usage?.out || 0) + (b?.usage?.out || 0) },
     provider: a.provider,
@@ -840,6 +871,7 @@ async function runStep(step) {
       ? await withTimeout(callSplit(step, callArgs, longAsk), STEP_TIMEOUT_MS * 2, step)
       : await withTimeout(callModel(callArgs), STEP_TIMEOUT_MS, step);
     step.output = res.text;
+    if (res.incomplete) step.incomplete = 'النص التاني من التقسيم ماجاش';
     // البنود اللي الوكيل قال إن مصدرها مش متاح — بتتعدّ وبتوصل للتسليم كتحذير، مش بتتخفي.
     step.unsourced = (res.text.match(/مصدر غير متاح/g) || []).length;
     step.usage = res.usage;
@@ -1075,7 +1107,7 @@ ${written.length ? written.map((w) => `## ${w.key}\n${w.text}`).join('\n\n') : '
   };
 }
 
-log('③ سالم بيجمّع النتيجة النهائية قسم قسم…');
+log(onlyStep ? '③ اختبار خطوة واحدة: مفيش تجميع — التسليم هو مخرج الخطوة' : '③ سالم بيجمّع النتيجة النهائية قسم قسم…');
 if (budgetStopAt) {
   log(`✗ ميزانية التشغيلة خلصت عند «${budgetStopAt}» — مفيش تجميع، والتشغيلة بتفشل بصوت عالي`);
 }
@@ -1083,7 +1115,12 @@ let finalRes = null;
 const finalSections = [];
 let secIn = 0;
 let secOut = 0;
+if (onlyStep) {
+  const one = steps[0];
+  finalRes = { text: String(one.output || '').trim(), usage: { in: 0, out: 0 }, provider: one.provider || prov.name, model: one.model || prov.model, sections: [] };
+}
 try {
+  if (onlyStep) throw { skip: true };
   if (budgetStopAt) throw new Error('ميزانية التشغيلة خلصت');
   for (const sec of FINAL_SECTIONS) {
     const before = { in: tokensIn, out: tokensOut };
@@ -1101,9 +1138,13 @@ try {
     sections: finalSections.map((s) => ({ key: s.key, provider: s.provider, retried: s.retried, words: s.text.split(/\s+/).length })),
   };
 } catch (err) {
-  // مخرج نهائي بديل من مخرجات الخطوات نفسها: التشغيلة ما تسقطش لو التجميع فشل.
-  finalRes = { text: fallbackFinal(steps), usage: { in: 0, out: 0 }, provider: 'fallback', model: 'none' };
-  log(`  … التجميع فشل (${String(err.message).slice(0, 70)}) — التسليم اتبني من مخرجات الخطوات`);
+  if (err && err.skip) {
+    // وضع اختبار الخطوة الواحدة: التسليم هو مخرج الخطوة زي ما هو.
+  } else {
+    // مخرج نهائي بديل من مخرجات الخطوات نفسها: التشغيلة ما تسقطش لو التجميع فشل.
+    finalRes = { text: fallbackFinal(steps), usage: { in: 0, out: 0 }, provider: 'fallback', model: 'none' };
+    log(`  … التجميع فشل (${String(err.message).slice(0, 70)}) — التسليم اتبني من مخرجات الخطوات`);
+  }
 }
 
 // التجميع لو اتقطع (نص مش مكمّل أو أقصر بكتير من شغل الفريق)، بنسلّم نص التجميع
@@ -1112,7 +1153,7 @@ const stepsChars = steps.reduce((a, s) => a + (s.output || '').length, 0);
 const synth = String(finalRes.text || '').trim();
 const lastChar = synth.slice(-1);
 const endsClean = '.!?:؟»)]*"'.includes(lastChar) || synth.endsWith('**');
-const looksCut = synth.length < 1200 || !endsClean || synth.length < stepsChars * 0.6;
+const looksCut = !onlyStep && (synth.length < 1200 || !endsClean || synth.length < stepsChars * 0.6);
 if (looksCut && stepsChars > synth.length) {
   const appendix = steps
     .filter((s) => s.output)
@@ -1241,12 +1282,12 @@ const finalTail = String(run.final.output || '').trim();
 const truncatedFinal = finalTail.length > 0 && !'».!:؟)'.includes(finalTail.slice(-1));
 // خطوة مقطوعة واحدة كفاية تفشّل التشغيلة.
 const cutStep = steps.find((s) => s.cut);
-const floorFailed =
+const floorFailed = onlyStep ? false : (
   producedSteps.length < 2 ||
   Boolean(cutStep) ||
   run.stats.words < 300 ||
   truncatedFinal ||
-  (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2);
+  (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2));
 if (floorFailed) {
   run.status = 'failed';
   run.fail_reason = truncatedFinal

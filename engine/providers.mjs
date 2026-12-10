@@ -3,6 +3,7 @@
 // github-models  → GITHUB_TOKEN (شغال جوه GitHub Actions بصلاحية models: read)
 // pollinations   → مفيش مفتاح خالص (مسار مجاني احتياطي)
 // gemini         → GEMINI_API_KEY (Google AI Studio، طبقة مجانية)
+// groq           → GROQ_API_KEY (Groq Cloud، طبقة مجانية، متوافق مع OpenAI، حصة مستقلة عن Google)
 // openai-compat  → OPENAI_BASE_URL + OPENAI_API_KEY (أي مزوّد متوافق)
 // echo           → تشغيل جاف للاختبار: بيرجّع نص ثابت ومش بيتظاهر إنه نموذج
 
@@ -12,7 +13,7 @@ const HTTP_TIMEOUT_MS = Number(process.env.HTTP_TIMEOUT_MS || 70000);
 const timeoutSignal = (ms) => AbortSignal.timeout(ms || HTTP_TIMEOUT_MS);
 // سقف صارم لكل مزوّد: لو ما ردّش في الوقت ده، بنسيب عليه ونكمّل على اللي بعده
 // بدل ما نستنى لحد ما وقت التشغيلة كله يروح في انتظار مزوّد واحد.
-const CALL_CAP_MS = { gemini: 55000, nvidia: 90000 };
+const CALL_CAP_MS = { gemini: 55000, groq: 60000, nvidia: 90000 };
 const capFor = (p) => CALL_CAP_MS[p] || HTTP_TIMEOUT_MS;
 
 export function providerInfo() {
@@ -23,6 +24,7 @@ export function providerInfo() {
   // Gemini مقتول دلوقتي: الطبقة المجانية مش متاحة لحساب Google اللي عندنا (كل المشاريع Restricted).
   // بيتفعّل بس لما مفتاح من حساب مؤهّل يتحط وGEMINI_ENABLED=1.
   if (process.env.GEMINI_API_KEY && process.env.GEMINI_ENABLED === '1') return { name: 'gemini', ...details('gemini') };
+  if (process.env.GROQ_API_KEY) return { name: 'groq', ...details('groq') };
   if (process.env.NVIDIA_API_KEY) return { name: 'nvidia', ...details('nvidia') };
   if (process.env.GITHUB_TOKEN) return { name: 'github-models', ...details('github-models') };
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_BASE_URL) return { name: 'openai-compat', ...details('openai-compat') };
@@ -37,6 +39,8 @@ function details(name) {
       return { model: process.env.MODEL || NVIDIA_PREF[0], note: 'NVIDIA NIM — طبقة مجانية بمفتاح، متوافق مع OpenAI' };
     case 'gemini':
       return { model: process.env.GEMINI_MODEL || 'gemini-3-flash-preview', note: 'Google AI Studio — الطبقة المجانية (من غير فوترة)' };
+    case 'groq':
+      return { model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b', note: 'Groq Cloud — طبقة مجانية بمفتاح، متوافق مع OpenAI' };
     case 'pollinations':
       return { model: process.env.MODEL || 'openai', note: 'Pollinations — مجاني من غير مفتاح' };
     case 'openai-compat':
@@ -60,8 +64,9 @@ function chainFor(primary) {
   order.push(primary);
   // Gemini Flash (الطبقة المجانية من Google AI Studio) ورا المزوّد الأساسي مباشرة:
   // NVIDIA بيرجع فاضي أو بيقطع النداء على فترات، والتشغيلة ما تقعش عشان كده.
-  for (const p of ['gemini', 'nvidia', 'github-models', 'pollinations']) {
+  for (const p of ['groq', 'gemini', 'nvidia', 'github-models', 'pollinations']) {
     if (p === primary) continue;
+    if (p === 'groq' && !process.env.GROQ_API_KEY) continue;
     if (p === 'gemini' && (!process.env.GEMINI_API_KEY || process.env.GEMINI_ENABLED !== '1')) continue;
     if (p === 'nvidia' && !process.env.NVIDIA_API_KEY) continue;
     if (p === 'github-models' && !process.env.GITHUB_TOKEN) continue;
@@ -99,13 +104,19 @@ async function attempt(p, opts) {
 
   let lastErr;
   // NVIDIA: محاولة واحدة لكل موديل — إعادة نفس الموديل البطيء بتاكل مهلتين وبتضيّع الخطوة.
-  const tries = p === 'nvidia' ? 1 : 2;
+  // Gemini: 429 معناه الحصة اليومية خلصت، فإعادة المحاولة بعد ٤ ثواني بتضيّع وقت وبتفشل زيه.
+  const tries = p === 'nvidia' || p === 'gemini' ? 1 : 2;
   for (let n = 1; n <= tries; n++) {
     try {
-      const res = p === 'nvidia' ? await nvidia(body) : p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
+      const res = p === 'groq' ? await groq(body) : p === 'nvidia' ? await nvidia(body) : p === 'gemini' ? await gemini(body) : p === 'openai-compat' ? await compat(body) : p === 'pollinations' ? await pollinations(body) : await githubModels(body);
       return { ...res, provider: p };
     } catch (err) {
       lastErr = err;
+      if (p === 'gemini' && err.status === 429) {
+        degraded.add('gemini');
+        console.error('  … gemini: الحصة اليومية خلصت (429) — بنكمّل على المسار التاني من غير انتظار');
+        break;
+      }
       const timedOut = /abort|timeout/i.test(String(err.message || ''));
       const retriable = !timedOut && (err.status === 429 || (err.status >= 500 && err.status < 600) || err.status === undefined);
       if (!retriable || n === tries) break;
@@ -307,6 +318,43 @@ async function gemini({ system, user, temperature, maxTokens, model, timeoutMs }
     text: parts.map((x) => x.text || '').join('').trim(),
     usage: { in: data.usageMetadata?.promptTokenCount || 0, out: data.usageMetadata?.candidatesTokenCount || 0 },
   };
+}
+
+// Groq: نفس شكل OpenAI، موديلات مفتوحة وسريعة، وحصته اليومية مستقلة عن Google.
+// ده المسار اللي بيستقبل 429 من Gemini بدل ما النداء يضيع على احتياطي بيرجّع استدلال فاضي.
+async function groq({ system, user, temperature, maxTokens, model, timeoutMs }) {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) throw new Error('GROQ_API_KEY مش موجود');
+  // كتالوج Groq بيتغيّر: llama-3.3 اتشال في ٢٠٢٦، فالقائمة بتتجرّب بالترتيب لحد ما واحد يرد.
+  // كل موديل مجاني عند Groq له سقف ٨٠٠٠ توكن في الدقيقة لوحده، فالتدوير بينهم بيدي
+  // حوالي ٢٢ ألف توكن في الدقيقة بدل ما النداء كله يقع على موديل واحد خلص.
+  const list = [...new Set([model, process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'allam-2-7b'].filter(Boolean))];
+  let lastErr;
+  for (const m of list) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      signal: timeoutSignal(Math.min(timeoutMs || capFor('groq'), capFor('groq'))),
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        model: m,
+        temperature,
+        max_tokens: maxTokens,
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+      }),
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      lastErr = httpErr(res, text);
+      // 429 = الموديل ده خلص سقفه الدقيقة دي؛ 404/400 = مش موجود. الاتنين بنجرب اللي بعدهم.
+      if (res.status === 404 || res.status === 400 || res.status === 429) continue;
+      throw lastErr;
+    }
+    const data = JSON.parse(text);
+    const content = (data.choices?.[0]?.message?.content || '').trim();
+    if (!content) { lastErr = new Error(`Groq (${m}) رجّع رد فاضي`); continue; }
+    return { text: content, model: m, usage: { in: data.usage?.prompt_tokens || 0, out: data.usage?.completion_tokens || 0 } };
+  }
+  throw lastErr || new Error('Groq: مفيش موديل رد');
 }
 
 async function compat({ system, user, temperature, maxTokens, model }) {
