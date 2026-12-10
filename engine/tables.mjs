@@ -20,10 +20,21 @@ function num(raw) {
   return neg ? -v : v;
 }
 
+// الوحدة زي ما النشرة بتطبعها بالظبط. «850جم» معناها العلبة ٨٥٠ جم، مش جرام واحد —
+// الغلط هنا بيعمل سعر بالجرام ويبان صح، وده أسوأ من رقم ناقص.
+export const UNIT_OK = /^جنيه\/(كجم|بالواحدة|زوج|[\d٠-٩]+ (جم|قطع))$/;
+
 function unitOf(tok) {
   const t = String(tok || '');
-  if (t.startsWith('كجم') || /^k\.?g$/i.test(t)) return 'جنيه/كجم';
-  if (t.startsWith('جم') || /gram/i.test(t)) return 'جنيه/جم';
+  if (/^k\.?g$/i.test(t) || t.startsWith('كجم')) return 'جنيه/كجم';
+  const grams = /^(\d+)\s*جم/.exec(t) || /^(\d+)\s*gram/i.exec(t);
+  if (grams) return `جنيه/${grams[1]} جم`;
+  const pieces = /^(\d+)\s*(قطع|pieces)/i.exec(t);
+  if (pieces) return `جنيه/${pieces[1]} قطع`;
+  if (/قطع|pieces/i.test(t)) return 'جنيه/قطعة';
+  if (/single/i.test(t)) return 'جنيه/بالواحدة';
+  if (/pair/i.test(t)) return 'جنيه/زوج';
+  if (/جم|gram/i.test(t)) return 'جنيه/جم';
   return 'جنيه/وحدة';
 }
 
@@ -64,10 +75,10 @@ export function extractPriceRows(doc, offset = 4) {
       const yoy = num(yy);
       const mom = num(mm);
       rows.push({
-        item: String(ar).replace(/\s+/g, ' ').replace(/^(كجم|جم|بالجنيه|لتر)\s+/, '').replace(/\s+\d+$/, '').trim(),
+        item: String(ar).replace(/\s+/g, ' ').replace(/^(كجم|جم|بالجنيه|بالواحدة|لتر)\s+/, '').replace(/\s+\d+$/, '').trim(),
         en: name,
         value,
-        unit: unitOf(unitTok) === 'جنيه/جم' && /800|٨٠٠/.test(String(ar)) ? 'جنيه/٨٠٠ جم' : unitOf(unitTok),
+        unit: unitOf(unitTok),
         month: null,
         mom: Math.abs(mom),
         momDir: mom < 0 ? 'decrease' : 'increase',

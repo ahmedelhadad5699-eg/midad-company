@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveRun } from './memory.mjs';
-import { setFromDocs } from './tables.mjs';
+import { setFromDocs, UNIT_OK } from './tables.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIG_DIR = path.join(HERE, '..', 'company', 'figures');
@@ -41,6 +41,11 @@ export function verifyFigureSet(set, docs) {
   // أو (٢) الرقم مطبوع فعلًا في نص الصفحة نفسها. التانية بتغطي الصفحات اللي
   // المستخرج بيقراها ناقص، ومش بتقبل رقم من صفحة تانية.
   const check = (row) => {
+    // الوحدة بوابتين: لازم تكون من وحدات النشرة، ولازم الرقم يطابق الوحدة دي.
+    // سعر بكيلو ووحدة جرام بيبان رقم سليم وهو غلط بفرق ألف مرة.
+    if (row.unit && row.unit !== '%' && !UNIT_OK.test(row.unit)) {
+      return { ...row, verified: false, doc: null, how: null, why: `وحدة مش من وحدات النشرة: ${row.unit}` };
+    }
     const off = row.source ? (set.rateOffset ?? 0) : (set.pdfOffset ?? 0);
     const wantPage = Number(row.page) + off;
     const hit = pool.find(
@@ -62,6 +67,7 @@ export function verifyFigureSet(set, docs) {
     rates,
     verifiedCount: figures.filter((f) => f.verified).length,
     staleCount: figures.filter((f) => !f.verified).length,
+    unitFails: figures.filter((f) => f.why).length,
     rateVerified: rates.filter((r) => r.verified).length,
   };
 }
@@ -133,7 +139,10 @@ export function buildBrief({ directive, set, v, now = new Date() }) {
   const shots = pickShots(v, directive);
   const sum = shots.reduce((a, s) => a + s.seconds, 0);
   if (sum !== TOTAL) throw new Error(`اللقطات بتجمع ${sum} ثانية مش ${TOTAL}`);
-  const rows = v.figures.slice().sort((a, b) => Number(b.verified) - Number(a.verified) || b.value - a.value);
+  // بلوك الأرقام فيه المتحقق بس. اللي اتشال بيتذكر في سطر لوحده بالسبب، مش في جدول
+  // ممكن الكاتب ينسخ منه رقم مش متحقق.
+  const rows = v.figures.filter((f) => f.verified).slice().sort((a, b) => b.value - a.value);
+  const dropped = v.figures.filter((f) => !f.verified);
   const stamp = now.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const L = [];
   L.push(`# بريف تنفيذي — ${directive}`);
@@ -141,6 +150,7 @@ export function buildBrief({ directive, set, v, now = new Date() }) {
   L.push(`البيان: ${set.source} — ${set.bulletin} — ${set.edition}.`);
   L.push(`التحقق: ${v.verifiedCount}/${v.figures.length} رقم اتأكد من البيان نفسه (نفس القيمة ونفس الصفحة)، و${v.rateVerified}/${v.rates.length} سعر فايدة.`);
   if (v.staleCount) L.push(`أرقام ما اتأكدتش ومتشالة من اللقطات: ${v.figures.filter((f) => !f.verified).map((f) => f.item).join('، ')}.`);
+  if (v.unitFails) L.push(`منها ${v.unitFails} رقم اتشال عشان وحدته مش من وحدات النشرة (سعر بوحدة غلط بيبان صح وهو غلط).`);
   L.push(`اتولّد: ${stamp} · البريف ده محسوب من ملف الأرقام المراجَع، مش مكتوب بموديل.`);
   L.push('');
   L.push('## ١. الخطوط العريضة');
@@ -155,10 +165,14 @@ export function buildBrief({ directive, set, v, now = new Date() }) {
   L.push('| البند | الرقم | الوحدة | الشهر | شهري | سنوي | الصفحة | التحقق |');
   L.push('|---|---|---|---|---|---|---|---|');
   for (const f of rows) {
-    L.push(`| ${f.item} | ${n2(f.value)} | ${f.unit} | ${f.month || set.edition} | ${sign(f.momDir)}${pct(f.mom)}% | ${sign(f.yoyDir)}${pct(f.yoy)}% | ${f.page} | ${f.verified ? 'متحقق' : 'مش متحقق — متشال'} |`);
+    L.push(`| ${f.item} | ${n2(f.value)} | ${f.unit} | ${f.month || set.edition} | ${sign(f.momDir)}${pct(f.mom)}% | ${sign(f.yoyDir)}${pct(f.yoy)}% | ${f.page} | ${f.verified ? 'متحقق' : (f.why ? f.why : 'مش متحقق — متشال')} |`);
   }
-  for (const r of v.rates) {
-    L.push(`| ${r.item} | ${rateNum(r.value)} | ${r.unit} | ${r.asOf || set.edition} | — | — | ${r.page} | ${r.verified ? 'متحقق' : 'مش متحقق'} |`);
+  for (const r of v.rates.filter((x) => x.verified)) {
+    L.push(`| ${r.item} | ${rateNum(r.value)} | ${r.unit} | ${r.asOf || set.edition} | — | — | ${r.page} | متحقق |`);
+  }
+  if (dropped.length) {
+    L.push('');
+    L.push(`**متشال من البلوك (${dropped.length}):** ${dropped.map((f) => `${f.item}${f.why ? ` — ${f.why}` : ''}`).join('، ')}.`);
   }
   L.push('');
   L.push(`مصدر الأسعار: ${set.source} — ${set.bulletin} — ${set.edition}. أرقام الفايدة: البنك المركزي المصري — بيان لجنة السياسة النقدية — ٢٩ أكتوبر ٢٠٢٦.`);
