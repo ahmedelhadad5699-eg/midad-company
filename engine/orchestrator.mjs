@@ -76,18 +76,37 @@ const REAL_BRIEF = /سكريبت|قناة|شورت|ريلز|مرتب|راتب|أ
 const CITE_BRACKET = /\[[^\]]{4,}\]|صفحة\s*[٠-٩\d]+|page\s*\d+/i;
 const NUM_MONEY_OR_PCT = /(\d+(?:[.,]\d+)?\s*[%٪])|(\d+(?:[.,]\d+)?\s*(?:جنيه|ج\.م|مليار|مليون|ألف))|([٠-٩]+(?:[.,][٠-٩]+)?\s*[%٪])|([٠-٩]+\s*(?:جنيه|مليار|مليون|ألف))/;
 
+// الجملة اللي مافيهاش غير قوس مصدر من غير أي ادعاء قبله = يتيم. القوس اليتيم أخطر من الرقم
+// بلا مصدر، لأن التسليم بيبان مستشهد بيه وهو فاضي. الاتنين بيتشالوا مع بعض.
+const CITE_ONLY = /^[\s\p{P}\p{S}]*\[[^\]]{3,}\][\s\p{P}\p{S}]*$/u;
+const SENT_LABEL = /^(التعليق الصوتي|النص على الشاشة|اللقطة|المشهد)\s*[:：]\s*/u;
+
+// قوس مصدر على جملة مفيهاش رقم وشكلها اسم بند بس = قوس يتيم: بيوعد برقم ومفيش رقم.
+function isOrphanCite(sent) {
+  if (!CITE_BRACKET.test(sent)) return false;
+  if (NUM_MONEY_OR_PCT.test(sent)) return false;
+  if (CITE_ONLY.test(sent)) return true;
+  const bare = sent.replace(SENT_LABEL, '').replace(CITE_BRACKET, '').replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
+  const words = bare ? bare.split(' ').filter(Boolean) : [];
+  return words.length <= 6;
+}
+
 function stripUncitedSentences(text) {
   const parts = String(text || '').split(/(?<=[.!؟\n])\s+/);
   const kept = [];
   const dropped = [];
+  const orphans = [];
   for (const raw of parts) {
     const sent = raw.trim();
     if (!sent) continue;
+    if (isOrphanCite(sent)) { orphans.push(sent.slice(0, 160)); continue; }
     const hasNum = NUM_MONEY_OR_PCT.test(sent);
     if (!hasNum || CITE_BRACKET.test(sent)) { kept.push(raw); continue; }
     dropped.push(sent.slice(0, 160));
   }
-  return { text: kept.join(' ').replace(/[ \t]+\n/g, '\n').trim(), dropped };
+  const out = kept.join(' ').replace(/[ \t]+\n/g, '\n').trim();
+  const keptSentences = kept.filter((k) => k.trim().length > 0).length;
+  return { text: out, dropped, orphans, keptSentences };
 }
 
 
@@ -1167,6 +1186,7 @@ if (looksCut && stepsChars > synth.length) {
 // بوابة الحذف: جملة فيها نسبة أو فلوس من غير قوس مصدر بتتشال من التسليم، وبعدها نداء إصلاح
 // واحد بيعيد كتابة الجمل دي من غير رقم. لو الإصلاح رجّع رقم من غير مصدر تاني، بناخد النص المحذوف
 // زي ما هو — الحذف أضمن من إعادة الكتابة، والرقم اللي اتقال بصوت عالي مش بيتصلح بتحذير.
+let gateRefused = false;
 const gate = stripUncitedSentences(finalRes.text);
 const placeholder = /(بند|حاجة|سلعة)\s+(آخر|تاني|أخرى|تانية)/.exec(finalRes.text);
 let gateNote = null;
@@ -1217,7 +1237,13 @@ ${finalRes.text}
     finalRes.text = gate.text;
     gateNote = `اتشالت ${gate.dropped.length} جملة فيها أرقام من غير مصدر`;
   }
-  finalRes.gate = { dropped: gate.dropped, note: gateNote };
+  // لو الحذف فرّغ التسليم (جمل قليلة فاضلة وأكتر من ٣ اتشالوا، ومفيش إصلاح)، التسليم بيترفض
+  // بدل ما يتسلّم شكل مستشهد بيه وهو فاضي.
+  if (!repaired && gate.dropped.length >= 3 && gate.keptSentences < 4) {
+    gateRefused = true;
+    gateNote = `التسليم اتفرغ بعد الحذف: ${gate.dropped.length} جملة أرقام بلا مصدر و${gate.orphans.length} قوس يتيم — التشغيلة مرفوضة`;
+  }
+  finalRes.gate = { dropped: gate.dropped, orphans: gate.orphans, refused: gateRefused, note: gateNote };
   log(`  ✂ ${gateNote}`);
 }
 
@@ -1282,15 +1308,17 @@ const finalTail = String(run.final.output || '').trim();
 const truncatedFinal = finalTail.length > 0 && !'».!:؟)'.includes(finalTail.slice(-1));
 // خطوة مقطوعة واحدة كفاية تفشّل التشغيلة.
 const cutStep = steps.find((s) => s.cut);
-const floorFailed = onlyStep ? false : (
+const floorFailed = gateRefused || (onlyStep ? false : (
   producedSteps.length < 2 ||
   Boolean(cutStep) ||
   run.stats.words < 300 ||
   truncatedFinal ||
-  (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2));
+  (run.stats.step_failures || 0) >= Math.ceil(steps.length / 2)));
 if (floorFailed) {
   run.status = 'failed';
-  run.fail_reason = truncatedFinal
+  run.fail_reason = gateRefused
+    ? `بوابة الحذف فرّغت التسليم (${gate.dropped.length} جملة بلا مصدر، ${gate.orphans.length} قوس يتيم) — مفيش تسليم`
+    : truncatedFinal
     ? `التسليم مقطوع (آخر حرف: «${finalTail.slice(-1)}») — مش بيتسلّمد`
     : `مخرج أقل من الأرضية: ${producedSteps.length}/${steps.length} خطوة ليها مخرج، ${run.stats.words} كلمة، ${run.stats.step_failures} خطوة فاشلة`;
   run.final = { ...run.final, output: '', note: 'التشغيلة فشلت قبل التسليم — مفيش final.md' };
