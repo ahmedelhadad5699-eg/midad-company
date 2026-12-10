@@ -736,8 +736,18 @@ const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toLatin = (x) => String(x || '').replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
 
 function stepAskSeconds(step) {
-  const m = /(\d+)\s*(?:ثانية|ثانيه|ث)\b/.exec(step.task || '') || /(\d+)\s*(?:ثانية|ثانيه)\b/.exec(directive || '');
-  return m ? Number(m[1]) : 0;
+  // الأرقام في النص العربي هندية (٦٠ مش 60)، و\d مش بيقراها — لازم تتحول قبل القراءة،
+  // وإلا المدة بتتقرا صفر والبوابة بتبقى نايمة على كل مهمة عربية.
+  // مفيش \b هنا: حدود الكلمة في JS للاتيني بس، فـ«٦٠ ثانية» مش بتتلاقى مع \b.
+  const ASK = /(\d+)\s*(?:ثانية|ثانيه|ث)(?![\u0621-\u064A])/;
+  const own = ASK.exec(toLatin(step.task || ''));
+  if (own) return Number(own[1]);
+  // التوجيه بيتقرا كاحتياطي لخطوات المحتوى بس: خطوة جدول ٧ أيام مش سكريبت ٦٠ ثانية،
+  // ومينفعش البوابة تطالبها بمؤشر زمني للثانية ٦٠.
+  const scriptLike = /سكريبت|مشاهد|تعليق صوتي|shot/i.test(step.task || '') || ['karim', 'adham'].includes(step.agent);
+  if (!scriptLike) return 0;
+  const fromDirective = ASK.exec(toLatin(directive || ''));
+  return fromDirective ? Number(fromDirective[1]) : 0;
 }
 
 function stepGate(step) {
@@ -753,6 +763,10 @@ function stepGate(step) {
     const ends = [];
     for (const m of flat.matchAll(/(\d{1,3})\s*(?:–|—|-|لـ|to)\s*(\d{1,3})\s*ث/g)) ends.push(Number(m[2]));
     for (const m of flat.matchAll(/(\d{1,3})\s*ث(?!\S)/g)) ends.push(Number(m[1]));
+    // أشكال تانية للمؤشر الزمني: «الثانية ٤٥»، «[٤٥–٦٠]»، «٤٥-٦٠ ثانية»
+    for (const m of flat.matchAll(/الثانية\s*(\d{1,3})/g)) ends.push(Number(m[1]));
+    for (const m of flat.matchAll(/\[\s*(\d{1,3})\s*(?:–|—|-)\s*(\d{1,3})\s*\]/g)) ends.push(Number(m[2]));
+    for (const m of flat.matchAll(/(\d{1,3})\s*(?:–|—|-)\s*(\d{1,3})\s*ثانية/g)) ends.push(Number(m[2]));
     const maxEnd = ends.length ? Math.max(...ends) : 0;
     if (maxEnd && maxEnd < need * 0.85) {
       return { problem: `المخرج وقف عند الثانية ${maxEnd} من ${need}`, fix: `كمّل لحد الثانية ${need} بقفلة، ومتسيبش المشاهد ناقصة.` };
