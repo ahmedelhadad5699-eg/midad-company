@@ -484,6 +484,31 @@ log(`▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 if (job) log(`  مهمة دورية: ${job.name} (${job.id})`);
 log(`  التوجيه: ${clip(directive, 120)}\n`);
 
+// وضع البريف: مفيش توزيع ومفيش موديل بيكتب نص. الأرقام بتتقرا من البيان الرسمي، بتتحقق
+// واحدة واحدة (نفس القيمة ونفس الصفحة)، والبريف بيتحسب من ملف أرقام مراجَع بالعين.
+// ده المسار اللي بيضمن تسليم كامل كل مرة، لأنه مش بيعتمد على موديل في الكتابة خالص.
+if ((process.env.MODE || '').toLowerCase() === 'brief') {
+  const { writeBriefRun } = await import('./brief.mjs');
+  const bstamp = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(new Date()).replace(' ', 'T').replace(':', '');
+  const briefRunId = `${bstamp}-brf`;
+  log('① وضع البريف: قراءة البيان الرسمي، مفيش توزيع ومفيش كتابة بموديل');
+  let bdocs = [];
+  if ((SOURCES.documents || []).length) {
+    log('  ⇢ مستندات رسمية: قراءة الأرقام من البيان نفسه');
+    bdocs = await readDocuments(SOURCES.documents);
+    const okD = bdocs.filter((d) => d.figures.length).length;
+    log(`    ${okD}/${bdocs.length} مستند اتقرا · ${bdocs.reduce((a, d) => a + d.figures.length, 0)} رقم مقتبس`);
+  } else {
+    log('  … مفيش مستندات مربوطة بالمصادر — التحقق هيفشل');
+  }
+  const briefRun = writeBriefRun({ runId: briefRunId, RUNS, directive, docs: bdocs, job, org, log });
+  log(`  النتيجة: runs/${briefRunId}/brief.md`);
+  process.exit(briefRun.status === 'complete' ? 0 : 1);
+}
+
 log('① التوجيه بيتم توزيعه…');
 const servedBy = new Set();
 const modelsUsed = new Set();
@@ -774,6 +799,27 @@ ${clip(step.output, 1800)}
   };
 }
 
+// التكرار مش عيب في الصياغة، هو موديل واقع: تشغيلة رجّعت ٣١٧ كلمة كلها نفس الجملة.
+// النص ده بيتسجّل فاشل بسبب مسمّى، مش بيتسلّم ولا بيتبعت لمراجعة تصلحه.
+function degenerate(text) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  if (words.length < 80) return null;
+  const grams = new Map();
+  for (let i = 0; i + 4 <= words.length; i += 1) {
+    const g = words.slice(i, i + 4).join(' ');
+    grams.set(g, (grams.get(g) || 0) + 1);
+  }
+  let top = { g: '', n: 0 };
+  for (const [g, n] of grams) if (n > top.n) top = { g, n };
+  const unique = new Set(words).size / words.length;
+  // الحدود متعيّرة على عيّنة حقيقية: سكريبت سليم (٥١٤ كلمة) طلع ٨ تكرارات و٤٩٪ كلمات مختلفة،
+  // والرد المتكرر (٤١٩ كلمة) طلع ١٦ تكرار و٣٣٪. الشرطين مع بعض، مش واحد منهم.
+  if ((top.n >= 12 && unique < 0.4) || unique < 0.25) {
+    return `تكرار (${top.n} مرة لنفس الأربع كلمات${unique < 0.3 ? ` · ${Math.round(unique * 100)}% كلمات مختلفة` : ''})`;
+  }
+  return null;
+}
+
 // بوابة مخرج الخطوة: نفس قاعدة الحذف، بس على مخرج كل وكيل مش على التجميع بس.
 // تشغيلة قبل كده سجّلت نجاح وسكريبت ٦٠ ثانية وقف عند الثانية ٥، والمدير قبِله — الفلتر لازم
 // يبقى هنا كمان، مش في التجميع بس.
@@ -797,6 +843,8 @@ function stepAskSeconds(step) {
 
 function stepGate(step) {
   const t = String(step.output || '').trim();
+  const degWhy = degenerate(step.output);
+  if (degWhy) return { problem: `المخرج ${degWhy}`, fix: 'اكتب من الأول: كل جملة مختلفة عن اللي قبلها، وممنوع تعيد نفس التركيب.' };
   if (step.incomplete) return { problem: `المخرج ناقص: ${step.incomplete}`, fix: 'كمّل الجزء التاني لحد آخر الثانية المطلوبة.' };
   if (t.length < 200) return { problem: 'المخرج أقصر من إنه ينفع', fix: 'كمّل المخرج كامل.' };
   const last = t.slice(-1);

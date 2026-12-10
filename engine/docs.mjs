@@ -196,7 +196,9 @@ async function readNewsApi(doc) {
 // بنجيب ملفه من نفس المضيف، وبنقرا الأسعار بالجنيه بالصفحة. المعرّف ثابت والعدد هو اللي بيتغيّر.
 async function readPublicationApi(doc) {
   const cached = readCache(doc.id);
-  if (cached) return cached;
+  // الكاش القديم اتحفظ قبل ما نحفظ نص الصفحات، والتحقق محتاج النص. كاش مالوش صفحات
+  // بيتقرا من جديد بدل ما يفضل يرجّع أرقام من غير إثبات.
+  if (cached && cached[0]?.pages?.length) return cached;
   const metaRes = await fetch(`https://www.capmas.gov.eg:8080/api/Publication/SearchPublicationDetail?PublicationId=${doc.publicationId}`, {
     headers: { 'User-Agent': UA, Accept: 'application/json', Origin: 'https://www.capmas.gov.eg', Referer: 'https://www.capmas.gov.eg/' },
     signal: AbortSignal.timeout(45000),
@@ -215,10 +217,13 @@ async function readPublicationApi(doc) {
     locator: 'صفحة',
     figures: [],
   };
-  text.split('\f').forEach((page, i) => {
+  const ppages = text.split('\f');
+  ppages.forEach((page, i) => {
     if (!page.trim()) return;
     entry.figures.push(...figuresFromPage(page, i + 1));
   });
+  // نص الصفحات بيتحفظ للتحقق: الرقم لازم يكون مطبوع على الصفحة نفسها.
+  entry.pages = ppages.map((p) => norm(p).replace(/\s+/g, ' ').trim());
   if (!entry.figures.length) entry.error = 'النشرة اتقرت بس مفيش أسعار في نصها';
   const out = [entry];
   writeCache(doc.id, out);
@@ -262,6 +267,9 @@ export async function readDocuments(docs = []) {
         if (!p.trim()) return;
         entry.figures.push(...figuresFromPage(p, i + 1));
       });
+      // نص كل صفحة بيتحفظ عشان التحقق: الرقم بيتأكد إنه مطبوع على الصفحة نفسها،
+      // مش بس إن المستخرج شافه. ده بيمسك الصفحات اللي المستخرج بيقراها ناقص.
+      entry.pages = pages.map((p) => norm(p).replace(/\s+/g, ' ').trim());
       if (!entry.figures.length) entry.error = 'المستند اتقرا بس مفيش أرقام في النص';
     } catch (err) {
       entry.error = String(err.message).slice(0, 90);
