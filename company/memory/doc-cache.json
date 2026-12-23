@@ -1,6 +1,6 @@
 {
  "capmas-cpi": {
-  "day": "2026-12-14",
+  "day": "2026-12-23",
   "docs": [
    {
     "id": "capmas-cpi",
@@ -303,7 +303,7 @@
   ]
  },
  "capmas-food-prices": {
-  "day": "2026-12-14",
+  "day": "2026-12-23",
   "docs": [
    {
     "id": "capmas-food-prices",
